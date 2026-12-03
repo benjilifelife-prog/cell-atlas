@@ -18,8 +18,9 @@ const REACTION_PANEL_WIDTH = 432
 const VIEW_CAMERA: Record<Exclude<ViewId, 'cell'>, Vec3> = {
   mitosis: [0, 7, 30],
   lobule: [0, 41, 24],
-  scales: [16, 10, 24],
+  scales: [15, 11, 27.3],
 }
+const SCALES_DISTANCE = new Vector3(...VIEW_CAMERA.scales).length()
 // A bottom panel never squeezes the subject into less than this fraction of the view's height.
 const MIN_FREE_HEIGHT = 0.35
 
@@ -80,5 +81,14 @@ export function CameraRig() {
     void rig.setFocalOffset(-shift * unitsPerPixel, lift * unitsPerPixel, 0, true)
   }, [focus, view, sidebarOpen, panelOpen, height, bottomInset, fitDistance, free])
 
-  return <CameraControls ref={controls} makeDefault minDistance={1} maxDistance={view === 'cell' ? 70 : 110} smoothTime={0.45} />
+  return (
+    <CameraControls
+      ref={controls}
+      makeDefault
+      // In the powers-of-ten view the wheel zooms the world itself, so the camera keeps its distance.
+      minDistance={view === 'scales' ? SCALES_DISTANCE : 1}
+      maxDistance={view === 'scales' ? SCALES_DISTANCE : view === 'cell' ? 70 : 110}
+      smoothTime={0.45}
+    />
+  )
 }

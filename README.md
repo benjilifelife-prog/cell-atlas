@@ -1,9 +1,11 @@
 # Cell Atlas
 
-An interactive 3D atlas of a human liver cell (hepatocyte) and 100 of the reactions that
+An interactive 3D atlas of a human liver cell (hepatocyte) and 105 of the reactions that
 keep it alive. Click an organelle to fly inside it, see which reactions happen in which
 compartment, and open any reaction for its equation, enzyme, regulators and a short
-explanation.
+explanation. Then experiment: grow and poison microtubules, break a step and watch what
+fails, switch between fed and fasted, ride a kinesin, stain the cell, watch it divide,
+zoom out to the liver lobule or in to a single GTP molecule.
 
 It is an educational visualisation, not a physical simulation. Everything is drawn with
 procedural geometry; nothing is downloaded at run time and there is no backend.
@@ -31,7 +33,53 @@ npm run build          # typecheck and build to /dist
 - **Sidebar.** Search by reaction, enzyme, gene symbol, database ID or metabolite. Filter
   by pathway or organelle. With a pathway selected, arcs show where it passes from one
   organelle to another.
-- **Toolbar.** Switch motion and labels on and off.
+- **Toolbar.** Switch motion and labels on and off, and set the cell's metabolic state.
+
+### Study tools (the sidebar's tabs)
+
+- **Journeys.** Follow one molecule from stop to stop, with a line of narration at each:
+  a glucose into glycogen, a fatty acid during a fast, a secreted protein from gene to
+  bloodstream, and others.
+- **Break it.** Apply a toxin, a drug or an inherited disease. The step it hits turns
+  red, the organelles caught up in the consequences pulse while the rest are ghosted, and
+  the consequences are listed in order as places to fly to. A reaction's panel also lists
+  what can break it.
+- **Quiz.** Questions generated from the data. Set a pathway or organelle filter to be
+  quizzed on that alone. "Where does this happen?" can be answered by clicking the
+  organelle in the cell.
+- **Fed / Fasted** (toolbar). Reaction markers grow or shrink, pathways and steps are
+  marked up or down with the reason, and the glycogen store fills or empties.
+
+### The cytoskeleton lab
+
+Click the cytoskeleton. Instead of a still picture it opens three live experiments:
+
+- **Microtubule dynamics:** growth under a GTP cap, catastrophe, shrinking and rescue.
+  Change free tubulin and the hydrolysis rate; add paclitaxel, nocodazole or colchicine.
+- **Actin at the leading edge:** filaments growing against a membrane, Arp2/3 branching,
+  capping, ageing from ATP- to ADP-actin, and disassembly from the back. Remove
+  regulators one at a time; add cytochalasin, latrunculin or phalloidin.
+- **Motor proteins:** kinesin-1, dynein and myosin V stepping on tracks drawn to one
+  scale, with the current stage of each one's ATP cycle highlighted.
+
+These are small stochastic models tuned to show textbook behaviour. Their rate constants
+are not measurements.
+
+### Other ways of looking
+
+- **Ride a kinesin** (toolbar): a first-person trip along a microtubule from the
+  centrosome to the cell edge, at the motor's real speed. Escape ends it.
+- **Microscope** (toolbar): the cell as a fluorescence image. Switch stains on and off
+  (DAPI, anti-tubulin, phalloidin, MitoTracker and others), and turn on the confocal
+  section to see one thin slice at a time.
+- **Views** (the name in the title bar is a menu):
+  - *Dividing cell:* mitosis and cytokinesis on a timeline you can play or drag, with
+    what microtubules and actin are doing at each stage, and a switch that makes
+    cytokinesis fail and leaves a binucleate cell.
+  - *Liver lobule:* thousands of hepatocytes between the portal triads and the central
+    vein, coloured by any of ten functions that differ along that route.
+  - *Powers of ten:* one continuous zoom from the whole cell to a GTP molecule in
+    β-tubulin, with a scale bar.
 
 Three switches can be added to the address:
 
@@ -48,25 +96,36 @@ data/                      All the biology. Nothing biological is written in com
   organelles.json          Organelles, their descriptions and their sub-compartments
   pathways.json            Pathways and the order of their steps
   reactions/<pathway>.json One file per pathway
+  perturbations.json       Toxins, drugs and inherited diseases, and what follows from each
+  states.json              How the fed and fasted states change pathways and steps
+  journeys.json            Guided journeys
+  labs/cytoskeleton.json   The cytoskeleton lab: drugs, regulators, motors, model constants
+  mitosis.json             Stages of cell division
+  lobule.json              The liver lobule and its zoned functions
+  scales.json              Stops of the powers-of-ten zoom
+  views.json               View names, kinesin ride facts, fluorescent stains
   NEEDS_REVIEW.md          Every missing ID and judgement call, for checking by hand
 src/
-  data/                    Schema (zod), loader, validation, derived links
-  lib/search.ts            Search and filtering
-  state/                   One zustand store: what is focused, selected, filtered
+  data/                    Schemas (zod), loaders, validation, derived links
+  lib/                     Search, and the quiz question generator
+  labs/                    The three cytoskeleton models (no rendering)
+  state/                   zustand stores: the atlas, study tools, views, quiz
   scene/                   The 3D scene (React Three Fiber)
     cellLayout.ts          Where every organelle sits in the overview
     geometry/              Procedural shapes
     organelles/            Overview organelles
     interiors/             The opened-up view of each organelle
+    labs/                  The cytoskeleton experiments, drawn
     reactions/             Reaction markers and the links between compartments
-  ui/                      Sidebar, reaction panel, labels, toolbar
+    views/                 Kinesin ride, optical section, mitosis, lobule, powers of ten
+  ui/                      Sidebar, reaction panel, labels, toolbar, view panels
 ```
 
 ## Data rules
 
 - All biology lives in `/data` as JSON.
-- Every reaction starts with `"verified": false`. Flip it to `true` only after checking
-  the entry by hand.
+- Every reaction, perturbation and journey starts with `"verified": false`. Flip it to
+  `true` only after checking the entry by hand.
 - Database IDs are never guessed. If you are not certain of an ID, set it to `null` and
   list the reaction in `data/NEEDS_REVIEW.md`.
 - The loader rejects malformed data when the app starts, and `npm run validate:data`
@@ -161,6 +220,49 @@ reactions of a sub-compartment are spread along its slots in pathway order.
 If a reaction names a sub-compartment that has no slots, it is still shown, borrowing
 another sub-compartment's slots, and a warning is printed in the browser console.
 
+### Adding a toxin, drug or disease
+
+Append an entry to `data/perturbations.json`:
+
+```json
+{
+  "id": "antimycin",
+  "name": "Antimycin A",
+  "kind": "toxin",
+  "targets": [{ "reactionId": "complex-iii", "effect": "blocks" }],
+  "mechanism": "One or two sentences on what it binds and does.",
+  "cascade": [
+    { "reactionId": "complex-iii", "text": "What happens here first." },
+    { "organelle": "cytosol", "text": "A consequence somewhere with no matching reaction." }
+  ],
+  "accumulates": ["Ubiquinol"],
+  "depleted": ["ATP"],
+  "verified": false
+}
+```
+
+`kind` is `toxin`, `drug` or `disease`; a disease also takes `gene`, `inheritance` and
+`omimId` (a number, or `null` if you have not looked it up). `effect` is `blocks` or
+`disrupts`. Each cascade step names a `reactionId` or an `organelle`. Optional:
+`note`, and `cellEffects`, a list from `swelling`, `microtubules-lost`,
+`glycogen-overload` and `lipid-overload`. It appears under "Break it", in the panel of
+each reaction it targets, and in the quiz.
+
+### Adding a journey, a stain or a zoned function
+
+- **Journey:** append to `data/journeys.json` an entry with `id`, `name`, `description`,
+  `verified: false` and `stops`, each a `reactionId` or an `organelle` plus `text`.
+- **Fed/fasted effect:** add a line to `pathways` or `reactions` in `data/states.json`
+  with `fed`, `fasted` (`up`, `down` or `same`) and `why`. A reaction's own line overrides
+  its pathway's.
+- **Stain:** append to `stains` in `data/views.json`. `targets` are organelle ids, or
+  `organelle:part` for the parts that are named in the scene (`cytoskeleton:microtubules`,
+  `cytoskeleton:actin`, `plasma-membrane:microvilli`, `plasma-membrane:shell`).
+- **Zoned function:** append to `functions` in `data/lobule.json` with a `profile` of
+  `periportal`, `pericentral` or `pericentral-rim`.
+
+All of these are checked by `npm run validate:data` and when the app starts.
+
 ### Verifying an entry
 
 Check the equation, enzyme, IDs, cofactors, regulators and summary against a source you
@@ -198,6 +300,14 @@ the toolbar then shows "Performance mode", which can be clicked to switch them b
   Reaction markers are placed by sub-compartment, not at the enzyme's exact position.
 - **The cytoskeleton** is drawn as microtubules radiating from the centrosome. In real
   hepatocytes many microtubules are organised from elsewhere.
-- **Motion** is illustrative. Nothing is simulated.
+- **Motion** in the overview is illustrative.
+- **The cytoskeleton lab** runs simple stochastic models whose constants were tuned by
+  eye; they show the right behaviour, not the right numbers. Motors are slowed fifty-fold.
+- **Microscope mode** lights up surfaces, since the model has no volumes: a confocal
+  section through a mitochondrion shows a ring rather than a filled shape.
+- **The dividing cell** has 12 chromosomes rather than 46 and its timing is compressed.
+- **The lobule** is a tidy hexagon three cells deep with qualitative gradients.
+- **Powers of ten** shows proteins as rounded shapes and GTP as a schematic. Neither is
+  an experimentally determined structure.
 
 See `data/NEEDS_REVIEW.md` for the simplifications made in the data.

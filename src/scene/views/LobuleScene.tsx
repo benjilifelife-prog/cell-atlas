@@ -37,7 +37,7 @@ anchorPosition('lobule:you').copy(featured.position).setY(HEIGHT / 2)
 function Hepatocytes() {
   const mesh = useRef<InstancedMesh>(null)
   const functionId = useLobuleStore((state) => state.functionId)
-  const box = useMemo(() => new RoundedBoxGeometry(CELL_PITCH * 0.94, CELL_PITCH * 0.94, CELL_PITCH * 0.8, 2, 0.1), [])
+  const box = useMemo(() => new RoundedBoxGeometry(CELL_PITCH * 0.94, CELL_PITCH * 0.94, CELL_PITCH * 0.8, 1, 0.1), [])
 
   useLayoutEffect(() => {
     if (!mesh.current) return

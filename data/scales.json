@@ -1,0 +1,63 @@
+{
+  "note": "Sizes and distances are to scale with one another, with one exception: when zoomed far out, filaments are drawn thicker than they are so that they stay visible. Proteins are shown as simple rounded shapes and the GTP molecule as a schematic without hydrogens; neither is an experimentally determined structure.",
+  "stops": [
+    {
+      "id": "cell",
+      "name": "A hepatocyte",
+      "widthNm": 34000,
+      "size": "About 25 µm across",
+      "description": "The whole cell. At this scale a microtubule is a hair-thin line running from the centrosome to the cell edge, and mitochondria are specks. You could fit about three hepatocytes across the width of a human hair."
+    },
+    {
+      "id": "cytoplasm",
+      "name": "A stretch of cytoplasm",
+      "widthNm": 4200,
+      "size": "Mitochondria: 0.5 to 1 µm wide",
+      "description": "Ten times closer. Mitochondria are now clearly sausage-shaped. This is roughly the finest detail a light microscope can resolve: two things closer together than about 200 nm blur into one."
+    },
+    {
+      "id": "traffic",
+      "name": "Traffic on a microtubule",
+      "widthNm": 420,
+      "size": "Vesicle: 100 nm. Ribosome: 25 nm",
+      "description": "Ten times closer again, and beyond the reach of ordinary light microscopy. A vesicle is being carried along the microtubule by a kinesin. Ribosomes crowd the cytoplasm, each as wide as the microtubule itself. An actin filament, less than a third as thick, crosses nearby."
+    },
+    {
+      "id": "lattice",
+      "name": "The wall of the microtubule",
+      "widthNm": 70,
+      "size": "25 nm across, 13 protofilaments",
+      "description": "The microtubule is a hollow tube whose wall is made of thirteen protofilaments, each a chain of tubulin dimers placed head to tail. Because every dimer points the same way, the tube has two different ends: α-tubulin faces the minus end and β-tubulin the plus end."
+    },
+    {
+      "id": "dimer",
+      "name": "One tubulin dimer",
+      "widthNm": 17,
+      "size": "8 nm long: α and β, 4 nm each",
+      "description": "One α-tubulin and one β-tubulin, locked together for life. Each binds a GTP. The GTP held by α is buried between the two and is never used. The GTP held by β sits on the exposed plus-end face, and it is this one that matters for dynamics."
+    },
+    {
+      "id": "gtp",
+      "name": "GTP at the plus end of β-tubulin",
+      "widthNm": 3.4,
+      "size": "About 1 nm long",
+      "description": "Guanosine triphosphate: a guanine base, a ribose sugar and three phosphates, with a magnesium ion. When the next dimer docks on top, its α-tubulin supplies the residue that splits off the last phosphate. That hydrolysis is the clock behind dynamic instability: a microtubule whose tip dimers have all hydrolysed their GTP falls apart."
+    }
+  ],
+  "labels": {
+    "nucleus": "Nucleus",
+    "mitochondrion": "Mitochondrion",
+    "microtubule": "Microtubule",
+    "vesicle": "Vesicle carried by kinesin",
+    "ribosome": "Ribosome",
+    "actin": "Actin filament",
+    "alpha": "α-tubulin",
+    "beta": "β-tubulin",
+    "nextAlpha": "α-tubulin of the next dimer",
+    "gtp": "GTP",
+    "guanine": "Guanine",
+    "ribose": "Ribose",
+    "phosphates": "Three phosphates",
+    "magnesium": "Mg²⁺"
+  }
+}

@@ -222,3 +222,30 @@ Narration is written for a first-year course. "Burning a glucose" quotes "about 
 ATP" per glucose. "A secreted protein" names α1-antitrypsin as the example because
 albumin, the liver's main export, is not glycosylated and would not use the
 glycosylation stops.
+
+## Views: ride, stains, mitosis, lobule, powers of ten
+
+None of these carry database IDs. All of the text is from general knowledge and should
+be read through once.
+
+- **`views.json`, ride:** kinesin-1 at 0.8 µm/s with 8 nm steps. The "several hundred
+  kilometres an hour" comparison is a rough scaling and could simply be removed.
+- **`views.json`, stains:** check what each stain binds, especially the ER-Tracker note
+  (a dye coupled to a drug that binds ER potassium channels) and the choice of GM130 and
+  PMP70 as Golgi and peroxisome markers. The colours are display choices, not the dyes'
+  real emission colours.
+- **`mitosis.json`:** stage descriptions are textbook-level. Statements to check: that
+  kinetochore microtubules shorten "mostly" at the kinetochore in anaphase A; the roles
+  given to kinesin-5 and cortical dynein; RhoA positioning the furrow; and the claim
+  about binucleate hepatocytes, which is deliberately unquantified.
+- **`lobule.json`:** zonation assignments follow the usual scheme (periportal:
+  gluconeogenesis, β-oxidation, urea synthesis, cholesterol synthesis; pericentral:
+  glycolysis, lipogenesis, cytochrome P450, bile acid synthesis, glutamine synthetase in
+  the last one to three layers). "About a million lobules", "roughly a millimetre" and
+  "about half the oxygen" are round figures.
+- **`scales.json`:** sizes are standard round figures (hepatocyte 25 µm, microtubule
+  25 nm, tubulin monomer 4 nm, ribosome 25 nm, actin filament 7 nm). Check the statement
+  that the next dimer's α-tubulin supplies the residue that completes the GTPase site,
+  and the "three hepatocytes across a human hair" comparison.
+- The schematic GTP in `src/scene/views/gtpModel.ts` has the right heavy atoms and
+  connectivity (tested: C10 N5 O14 P3 plus Mg) but its geometry is drawn, not measured.

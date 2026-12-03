@@ -15,6 +15,7 @@ import { KinesinRide } from './views/KinesinRide'
 import { LobuleScene } from './views/LobuleScene'
 import { MitosisScene } from './views/MitosisScene'
 import { OpticalSection } from './views/OpticalSection'
+import { ScalesScene } from './views/ScalesScene'
 
 /**
  * A white key light, plus coloured light panels for reflections: cyan from one side and
@@ -79,6 +80,7 @@ export function AtlasCanvas() {
         {view === 'cell' && <CellOverview />}
         {view === 'mitosis' && <MitosisScene />}
         {view === 'lobule' && <LobuleScene />}
+        {view === 'scales' && <ScalesScene />}
         {riding && <KinesinRide />}
         {sectioning && <OpticalSection />}
         <LabelProjector />

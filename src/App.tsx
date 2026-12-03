@@ -16,6 +16,7 @@ import { LobulePanel } from './ui/views/LobulePanel'
 import { MicroscopePanel } from './ui/views/MicroscopePanel'
 import { MitosisPanel } from './ui/views/MitosisPanel'
 import { RidePanel } from './ui/views/RidePanel'
+import { ScalesPanel } from './ui/views/ScalesPanel'
 
 export function App() {
   const stepBack = useAtlasStore((state) => state.stepBack)
@@ -56,6 +57,7 @@ export function App() {
       <MicroscopePanel />
       {view === 'mitosis' && <MitosisPanel />}
       {view === 'lobule' && <LobulePanel />}
+      {view === 'scales' && <ScalesPanel />}
       <Toolbar />
       {showStats && <StatsOverlay />}
     </div>
