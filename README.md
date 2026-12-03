@@ -10,7 +10,7 @@ procedural geometry; nothing is downloaded at run time and there is no backend.
 
 ## Run it
 
-Needs Node 20 or later.
+Built and tested with Node 24.
 
 ```sh
 npm install
