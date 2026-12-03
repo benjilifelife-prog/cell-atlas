@@ -6,12 +6,17 @@ you have checked the entry by hand.
 ## How the data was produced
 
 - **Database IDs** (UniProt, EC, Rhea, KEGG, Reactome) were looked up against the public
-  databases on 2026-12-02, not written from memory. An ID is filled in only where the
-  database entry matched the reaction as written here; otherwise it is `null` and listed
-  below.
-- **Everything else** (equations, cofactors, regulators, summaries, enzyme notes) was
-  written from general biochemistry knowledge and has not been checked against a source.
-  Treat it as a draft.
+  databases on 2026-12-02, not written from memory:
+  - UniProt accession and EC number come from the reviewed human UniProt entry for the gene.
+  - A Rhea ID is used only if it is listed in that UniProt entry's catalytic activity. The
+    two exceptions are the pyruvate and α-ketoglutarate dehydrogenase complexes, whose
+    overall reactions were found by searching Rhea for the complex's EC number.
+  - A KEGG reaction is used only if its definition matches and KEGG links it to the same EC number.
+  - A Reactome ID is used only if the human reaction's name matches the step shown here.
+  An ID that could not be confirmed this way is `null` and listed below.
+- **Everything else** (equations, cofactors, regulators, summaries, enzyme notes, and the
+  organelle descriptions) was written from general biochemistry knowledge and has not been
+  checked against a source. Treat it as a draft.
 
 ## Conventions to confirm
 
@@ -21,28 +26,128 @@ you have checked the entry by hand.
   (heme, Fe-S clusters, FAD, TPP, Mg²⁺).
 - For a multi-subunit enzyme, `enzyme.gene` and `enzyme.uniprotId` hold one representative
   subunit and `enzyme.note` names the others.
-- Rhea IDs refer to the undirected master reaction, so a few are written in the opposite
-  direction in Rhea from the direction shown here.
+- Rhea IDs refer to the undirected master reaction, so some are written in the opposite
+  direction in Rhea from the direction shown here. Reactome IDs were chosen to match the
+  direction shown.
+- Where the liver has its own isoform, that one is listed (GCK, PFKL, ALDOB, PKLR, CPT1A,
+  GYS2, PYGL, SLC25A13, SUCLG2). Otherwise the common isoform is listed (PGK1, PGAM1, ENO1).
+- `regulators` mixes physiological regulators with toxins and drugs that are used to
+  study or treat the step (rotenone, cyanide, statins, bortezomib and so on).
+- Several entries are processes rather than single chemical reactions (the helicase, the
+  spliceosome, the translocon, the chaperone, the motor and the GTPase switches). Their
+  equations are descriptive, and where a Rhea ID is given it is for the ATP or GTP
+  hydrolysis that drives the process.
+- A transporter has a `transport` field naming the two compartments it connects.
+  Transporters of the plasma membrane have none, because the outside of the cell is not
+  a compartment in this data.
 
 ## Missing IDs
 
-| Reaction | Field | Why it is null |
-| --- | --- | --- |
-| `alpha-ketoglutarate-dehydrogenase` | `sources.reactomeId` | Reactome models the complex as separate steps (for example R-HSA-71401 "OGDH dimer decarboxylates 2-OG" and R-HSA-9853512 "DLST transfers succinyl to CoA"). No single entry was found for the overall reaction. |
-| `atp-synthase` | `sources.reactomeId` | Reactome splits ATP synthesis into steps (for example R-HSA-164840 "ADP and Pi bind to ATPase"). No single entry was found for the overall reaction. |
-| `atp-synthase` | `sources.keggId` | No KEGG reaction specific to EC 7.1.2.2 was found; R00086 is generic ATP hydrolysis and was not used. |
+54 of the 100 reactions have at least one `null`. Where no note is given, the
+reason is simply that the lookup returned nothing: UniProt lists no Rhea reaction or EC
+number for the protein (typical for transporters and non-enzymatic factors), KEGG has no
+matching reaction, or the Reactome search did not return a matching human reaction.
 
-## Representative subunits and other judgement calls
+| Reaction | Null fields | Note |
+| --- | --- | --- |
+| `acid-alpha-glucosidase` | Rhea, KEGG | UniProt lists no Rhea ID; KEGG reactions for EC 3.2.1.20 are for maltose and sucrose, not glycogen. |
+| `acyl-coa-dehydrogenase` | Reactome |  |
+| `adipose-triglyceride-lipase` | Reactome |  |
+| `adp-atp-translocase` | EC, KEGG | Transporters have no EC number, and KEGG has no reaction for the exchange. |
+| `akt` | KEGG |  |
+| `aldolase` | Reactome | Reactome search returned only the reverse (gluconeogenic) reaction, R-HSA-71495. |
+| `alpha-ketoglutarate-dehydrogenase` | Reactome | Reactome models the complex as separate steps (for example R-HSA-71401 and R-HSA-9853512); no single entry for the overall reaction. |
+| `aspartate-glutamate-carrier` | EC, KEGG |  |
+| `atp-synthase` | Reactome, KEGG | Reactome splits ATP synthesis into steps (for example R-HSA-164840). KEGG has only generic ATP hydrolysis (R00086), which was not used. |
+| `bile-salt-export-pump` | KEGG |  |
+| `bip-chaperone` | Reactome, KEGG |  |
+| `catalase` | Reactome | Reactome search did not return the human catalase reaction. |
+| `cathepsin-d` | Reactome, Rhea, KEGG | Proteases have no Rhea or KEGG reaction; no general Reactome entry was found. |
+| `citrate-carrier` | EC, KEGG |  |
+| `copii-vesicle-budding` | Reactome, KEGG |  |
+| `d-bifunctional-protein` | Reactome, Rhea, KEGG | Two consecutive reactions shown as one. Step IDs: hydration RHEA:26526, KEGG R09698, R-HSA-390252; dehydrogenation RHEA:32711, R-HSA-390251. |
+| `dna-ligase` | Rhea |  |
+| `dna-polymerase-epsilon` | Reactome, KEGG | KEGG has one reaction per nucleotide (R00375 to R00378) rather than a general one. No specific Reactome entry was found. |
+| `dna-primase` | Rhea, KEGG |  |
+| `e3-ubiquitin-ligase` | Reactome, Rhea, KEGG | Reactome entries for CHIP are all for one specific substrate (for example R-HSA-2187368, SMAD3). |
+| `enolase` | Reactome |  |
+| `enoyl-coa-hydratase` | Reactome | Reactome has chain-length-specific entries only (for example R-HSA-77314 for crotonoyl-CoA). |
+| `fatty-acid-synthase` | Rhea | UniProt lists Rhea IDs for the seven partial reactions but none for the overall synthesis of palmitate. |
+| `glcnac-1-phosphotransferase` | Reactome |  |
+| `glucokinase` | Reactome | Reactome search returned only the disease entry "Defective GCK does not phosphorylate Glc". |
+| `glucose-6-phosphate-isomerase` | Reactome |  |
+| `glucose-transporter-2` | EC, KEGG |  |
+| `glyceraldehyde-3-phosphate-dehydrogenase` | Reactome | Reactome search returned only the reverse (gluconeogenic) reaction, R-HSA-70482. |
+| `glycogen-branching-enzyme` | Rhea |  |
+| `hydroxyacyl-coa-dehydrogenase` | Reactome |  |
+| `ketoacyl-coa-thiolase` | Reactome | Reactome search returned only the reverse (condensation) reaction, R-HSA-8874745. |
+| `kinesin-1` | EC, Reactome, Rhea, KEGG |  |
+| `malate-ketoglutarate-carrier` | EC, KEGG |  |
+| `ornithine-citrulline-carrier` | EC, KEGG |  |
+| `pdk1` | KEGG |  |
+| `peptidyl-transferase` | gene, Rhea, KEGG | The catalyst is ribosomal RNA, so there is no gene or UniProt accession. EC 2.3.2.12 was confirmed in KEGG. |
+| `pi3-kinase` | Reactome | Reactome has many context-specific copies of "PI3K phosphorylates PIP2 to PIP3" (for example R-HSA-2316434); none specific to insulin signalling was identified. |
+| `proteasome` | Reactome, Rhea, KEGG | Reactome entries are all for one specific substrate. Proteases have no Rhea or KEGG reaction. |
+| `protein-disulfide-isomerase` | Reactome, Rhea, KEGG |  |
+| `pyruvate-dehydrogenase` | Reactome | Reactome models the complex as separate steps (R-HSA-9861734, R-HSA-9861667); no single entry for the overall reaction. |
+| `rab5-gtpase` | Reactome, KEGG |  |
+| `replicative-helicase` | KEGG |  |
+| `rna-polymerase-i` | KEGG | KEGG has one reaction per nucleotide rather than a general one. |
+| `rna-polymerase-ii` | KEGG | KEGG has one reaction per nucleotide rather than a general one. |
+| `sec61-translocon` | EC, Reactome, Rhea, KEGG |  |
+| `sialyltransferase` | KEGG | KEGG has several substrate-specific reactions for EC 2.4.3.1 (for example R04532, R05990) and no general one. |
+| `sodium-potassium-atpase` | KEGG | KEGG has no reaction for EC 7.2.2.13. |
+| `spliceosome` | EC, Rhea, KEGG | Catalysed by RNA within a very large complex: no EC number, Rhea or KEGG reaction. |
+| `squalene-synthase` | Reactome | Reactome models this as two steps (R-HSA-191405 and R-HSA-191402). |
+| `translation-initiation` | KEGG |  |
+| `translation-termination` | EC, Rhea, KEGG |  |
+| `translocation` | KEGG |  |
+| `ubiquitin-activating-enzyme` | Reactome, Rhea, KEGG | Reactome models this as two steps (R-HSA-8852134 adenylation, R-HSA-8852133 thioester formation). UniProt lists no Rhea ID. |
+| `v-atpase` | Reactome, KEGG | Reactome search returned only the phagosome reaction (R-HSA-1222516). KEGG has only generic ATP hydrolysis. |
+
+## Judgement calls to check
+
+### Energy metabolism
 
 | Reaction | What to check |
 | --- | --- |
 | `isocitrate-dehydrogenase` | IDH3A chosen to represent the α/β/γ enzyme. |
-| `alpha-ketoglutarate-dehydrogenase` | OGDH (E1) chosen to represent the complex. `ecNumber` is 1.2.1.105 for the overall reaction, although OGDH itself is EC 1.2.4.2. |
-| `succinyl-coa-synthetase` | The GDP-forming enzyme (SUCLG2) is shown because it predominates in liver. Confirm you want this rather than the ADP-forming SUCLA2 form. |
-| `succinate-dehydrogenase` | SDHA chosen to represent the four-subunit complex. Placed on the inner membrane, and listed under the TCA cycle only. |
-| `complex-i` | NDUFV1 chosen to represent about 45 subunits. |
-| `complex-iii` | UQCRFS1 chosen as representative. Cytochrome b (MT-CYB) is the larger catalytic subunit but has no EC number assigned in UniProt. |
-| `complex-iv` | MT-CO1 chosen as representative. |
-| `atp-synthase` | ATP5F1B chosen as representative. The equation uses 8 H⁺ per 3 ATP, which assumes the eight-subunit c-ring reported for mammals; Rhea writes the reaction with a different, generic proton count. |
-| `malate-dehydrogenase` | The regulator "High NADH/NAD⁺ ratio" is product inhibition, not an allosteric effector. |
-| `complex-i`, `complex-iii`, `complex-iv`, `atp-synthase` | Most listed regulators are toxins or drugs used experimentally (rotenone, antimycin A, cyanide, oligomycin), not physiological regulators. |
+| `alpha-ketoglutarate-dehydrogenase`, `pyruvate-dehydrogenase` | E1 subunit chosen to represent each complex. `ecNumber` is that of the overall reaction (1.2.1.105 and 1.2.1.104), although the E1 subunits themselves are EC 1.2.4.2 and 1.2.4.1. |
+| `succinyl-coa-synthetase` | The GDP-forming enzyme (SUCLG2) is shown because it predominates in liver. |
+| `succinate-dehydrogenase` | Placed on the inner membrane and listed under the TCA cycle only. |
+| `complex-i`, `complex-iii`, `complex-iv`, `atp-synthase` | Representative subunits NDUFV1, UQCRFS1, MT-CO1 and ATP5F1B. The ATP synthase equation uses 8 H⁺ per 3 ATP (eight-subunit c-ring); Rhea writes a generic proton count. |
+| `adp-atp-translocase` | SLC25A5 (ANT2) is listed as the liver isoform. Placed last in the electron-transport pathway so that it links the matrix to the cytosol. |
+| `adipose-triglyceride-lipase` | Placed as the first step of fatty acid oxidation, on the lipid droplet. The steps between it and CPT1 (the other lipases, acyl-CoA synthetase) are not in the list, nor is the carnitine–acylcarnitine translocase between CPT1 and CPT2. |
+| `acyl-coa-dehydrogenase`, `enoyl-coa-hydratase`, `hydroxyacyl-coa-dehydrogenase`, `ketoacyl-coa-thiolase` | The soluble matrix enzymes are listed, with MCAD representing the acyl-CoA dehydrogenase family. Long-chain substrates are handled by the membrane-bound trifunctional protein instead. Equations are written for a generic chain length. |
+| `glucose-6-phosphatase` | Placed in the smooth ER lumen (active site faces the lumen; the protein is in the membrane). |
+| `malate-aspartate-shuttle` pathway | Has four steps here. The loop also needs MDH2 (listed under the TCA cycle) and cytosolic GOT1 (not in the list). |
+| `glycogen-branching-enzyme` | The equation is descriptive rather than balanced. |
+
+### Information flow and protein handling
+
+| Reaction | What to check |
+| --- | --- |
+| `replicative-helicase` | MCM2 represents the six-subunit ring. |
+| `dna-polymerase-epsilon` | Only the leading-strand polymerase is in the list; polymerase δ is mentioned in the note. |
+| `rna-polymerase-i` | Placed in the fibrillar centre. Transcription is usually described as happening at the border between the fibrillar centre and the dense fibrillar component. |
+| `spliceosome` | PRPF8 chosen as the representative protein of an RNA-catalysed reaction. The Reactome ID is for the second catalytic step only. |
+| `aminoacyl-trna-synthetase` | The alanine enzyme stands for all twenty. |
+| `translation-initiation`, `translocation`, `translation-termination` | Placed on the small subunit, large subunit and small subunit respectively, by where the factor mainly acts. |
+| `sec61-translocon`, `oligosaccharyltransferase` | Both placed in the rough ER membrane. |
+| `copii-vesicle-budding`, `kinesin-1`, `rab5-gtpase` | Each stands for a trafficking step and is placed on the transport vesicle, the cytoskeleton and the endosome respectively. They are listed in the secretory pathway, although Rab5 belongs to the endocytic route. |
+| `e3-ubiquitin-ligase` | CHIP (STUB1) is one example among several hundred E3 ligases. No E2 enzyme is listed. |
+| `proteasome` | PSMB5 represents the complex. |
+
+### Degradation, membrane and signalling
+
+| Reaction | What to check |
+| --- | --- |
+| `v-atpase` | UniProt gives the V-ATPase the same Rhea ID and EC number as the mitochondrial ATP synthase (RHEA:57720, EC 7.1.2.2). |
+| `cathepsin-d`, `acid-alpha-glucosidase` | Equations are generic (protein to peptides; glycogen shortened by one glucose). |
+| `acyl-coa-oxidase`, `peroxisomal-thiolase` | The Reactome IDs are for one example substrate (26 carbons). |
+| `d-bifunctional-protein` | Two enzymatic steps are shown as one reaction. |
+| `bile-salt-export-pump` | The Rhea ID is for taurocholate. `ecNumber` is the incomplete 7.6.2.- that UniProt gives. |
+| `translocation` | `ecNumber` is the incomplete 3.6.5.- that UniProt gives. |
+| `insulin-receptor`, `pdk1`, `akt` | The Rhea IDs are the generic protein tyrosine, threonine and serine phosphorylation reactions. |
+| `akt` | AKT2 is listed as the main liver isoform; the substrate shown is GSK3β. |
+| Centrosome | No reaction in the list; its interior view is anatomy only. |

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "pyruvate-carboxylase",
+    "name": "Pyruvate carboxylase",
+    "pathway": "gluconeogenesis",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Pyruvate + HCO₃⁻ + ATP → oxaloacetate + ADP + Pᵢ",
+    "enzyme": {
+      "name": "Pyruvate carboxylase",
+      "gene": "PC",
+      "uniprotId": "P11498",
+      "ecNumber": "6.4.1.1"
+    },
+    "substrates": [
+      "Pyruvate",
+      "HCO₃⁻",
+      "ATP"
+    ],
+    "products": [
+      "Oxaloacetate",
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Biotin",
+      "Mn²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Acetyl-CoA",
+        "effect": "activator"
+      }
+    ],
+    "summary": "First step of gluconeogenesis, and the main way the TCA cycle is topped up with oxaloacetate. The enzyme is almost inactive without acetyl-CoA. During fasting, fat oxidation floods the matrix with acetyl-CoA, which both switches on pyruvate carboxylase and switches off pyruvate dehydrogenase, steering pyruvate toward glucose production instead of being burned.",
+    "sources": {
+      "reactomeId": "R-HSA-70501",
+      "rheaId": "RHEA:20844",
+      "keggId": "R00344"
+    },
+    "verified": false
+  },
+  {
+    "id": "pep-carboxykinase",
+    "name": "PEP carboxykinase",
+    "pathway": "gluconeogenesis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Oxaloacetate + GTP → phosphoenolpyruvate + GDP + CO₂",
+    "enzyme": {
+      "name": "Phosphoenolpyruvate carboxykinase, cytosolic (PEPCK-C)",
+      "gene": "PCK1",
+      "uniprotId": "P35558",
+      "ecNumber": "4.1.1.32"
+    },
+    "substrates": [
+      "Oxaloacetate",
+      "GTP"
+    ],
+    "products": [
+      "Phosphoenolpyruvate",
+      "GDP",
+      "CO₂"
+    ],
+    "cofactors": [
+      "Mn²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Glucagon (induces expression)",
+        "effect": "activator"
+      },
+      {
+        "name": "Cortisol (induces expression)",
+        "effect": "activator"
+      },
+      {
+        "name": "Insulin (represses expression)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Together with pyruvate carboxylase, this bypasses the irreversible pyruvate kinase step of glycolysis. Oxaloacetate is decarboxylated and phosphorylated to phosphoenolpyruvate at the cost of one GTP. The enzyme is controlled almost entirely by how much of it is made: glucagon and cortisol raise its expression during fasting and insulin shuts it down after a meal.",
+    "sources": {
+      "reactomeId": "R-HSA-70241",
+      "rheaId": "RHEA:10388",
+      "keggId": "R00431"
+    },
+    "verified": false
+  },
+  {
+    "id": "fructose-1-6-bisphosphatase",
+    "name": "Fructose-1,6-bisphosphatase",
+    "pathway": "gluconeogenesis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Fructose 1,6-bisphosphate + H₂O → fructose 6-phosphate + Pᵢ",
+    "enzyme": {
+      "name": "Fructose-1,6-bisphosphatase 1",
+      "gene": "FBP1",
+      "uniprotId": "P09467",
+      "ecNumber": "3.1.3.11"
+    },
+    "substrates": [
+      "Fructose 1,6-bisphosphate",
+      "H₂O"
+    ],
+    "products": [
+      "Fructose 6-phosphate",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Fructose 2,6-bisphosphate",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "AMP",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Bypasses phosphofructokinase-1, the committed step of glycolysis. The two enzymes are controlled in opposite directions by the same signals: fructose 2,6-bisphosphate and AMP inhibit this enzyme while activating phosphofructokinase. This reciprocal control keeps glycolysis and gluconeogenesis from running at the same time and wasting ATP.",
+    "sources": {
+      "reactomeId": "R-HSA-70479",
+      "rheaId": "RHEA:11064",
+      "keggId": "R00762"
+    },
+    "verified": false
+  },
+  {
+    "id": "glucose-6-phosphatase",
+    "name": "Glucose-6-phosphatase",
+    "pathway": "gluconeogenesis",
+    "organelle": "smooth-er",
+    "subCompartment": "lumen",
+    "equation": "Glucose 6-phosphate + H₂O → glucose + Pᵢ",
+    "enzyme": {
+      "name": "Glucose-6-phosphatase catalytic subunit 1",
+      "gene": "G6PC1",
+      "uniprotId": "P35575",
+      "ecNumber": "3.1.3.9",
+      "note": "The enzyme is embedded in the ER membrane with its active site facing the lumen. Glucose 6-phosphate is brought in from the cytosol by a separate transporter (SLC37A4)."
+    },
+    "substrates": [
+      "Glucose 6-phosphate",
+      "H₂O"
+    ],
+    "products": [
+      "Glucose",
+      "Pᵢ"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Glucagon (induces expression)",
+        "effect": "activator"
+      },
+      {
+        "name": "Insulin (represses expression)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The last step in releasing glucose to the blood, shared by gluconeogenesis and glycogen breakdown. Only liver and kidney, and to a small extent intestine, have this enzyme, which is why only they can export glucose; muscle cannot. Its absence causes glycogen storage disease type I (von Gierke disease), with severe fasting hypoglycaemia.",
+    "sources": {
+      "reactomeId": "R-HSA-71825",
+      "rheaId": "RHEA:16689",
+      "keggId": "R00303"
+    },
+    "verified": false
+  }
+]

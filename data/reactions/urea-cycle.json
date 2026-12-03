@@ -1,0 +1,210 @@
+[
+  {
+    "id": "carbamoyl-phosphate-synthetase-1",
+    "name": "Carbamoyl phosphate synthetase 1",
+    "pathway": "urea-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "NH₄⁺ + HCO₃⁻ + 2 ATP → carbamoyl phosphate + 2 ADP + Pᵢ",
+    "enzyme": {
+      "name": "Carbamoyl-phosphate synthase [ammonia], mitochondrial",
+      "gene": "CPS1",
+      "uniprotId": "P31327",
+      "ecNumber": "6.3.4.16"
+    },
+    "substrates": [
+      "NH₄⁺",
+      "HCO₃⁻",
+      "2 ATP"
+    ],
+    "products": [
+      "Carbamoyl phosphate",
+      "2 ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "N-Acetylglutamate",
+        "effect": "activator"
+      }
+    ],
+    "summary": "The entry point and rate-limiting step of the urea cycle. Ammonia released from amino acids is toxic, especially to the brain, and this enzyme captures it in the mitochondrial matrix. It is one of the most abundant proteins in liver mitochondria and is inactive without N-acetylglutamate, whose level rises when amino acids are being broken down. Deficiency causes life-threatening hyperammonaemia.",
+    "sources": {
+      "reactomeId": "R-HSA-70555",
+      "rheaId": "RHEA:18029",
+      "keggId": "R00149"
+    },
+    "verified": false
+  },
+  {
+    "id": "ornithine-transcarbamylase",
+    "name": "Ornithine transcarbamylase",
+    "pathway": "urea-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Carbamoyl phosphate + ornithine → citrulline + Pᵢ",
+    "enzyme": {
+      "name": "Ornithine transcarbamylase",
+      "gene": "OTC",
+      "uniprotId": "P00480",
+      "ecNumber": "2.1.3.3"
+    },
+    "substrates": [
+      "Carbamoyl phosphate",
+      "Ornithine"
+    ],
+    "products": [
+      "Citrulline",
+      "Pᵢ"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Joins the carbamoyl group to ornithine to make citrulline, the form in which the captured nitrogen leaves the mitochondrion. Deficiency of this enzyme, which is X-linked, is the most common inherited urea cycle disorder.",
+    "sources": {
+      "reactomeId": "R-HSA-70560",
+      "rheaId": "RHEA:19513",
+      "keggId": "R01398"
+    },
+    "verified": false
+  },
+  {
+    "id": "ornithine-citrulline-carrier",
+    "name": "Ornithine/citrulline carrier",
+    "pathway": "urea-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "Citrulline (matrix) + ornithine (cytosol) ⇌ citrulline (cytosol) + ornithine (matrix)",
+    "enzyme": {
+      "name": "Mitochondrial ornithine transporter 1 (ORNT1)",
+      "gene": "SLC25A15",
+      "uniprotId": "Q9Y619",
+      "ecNumber": null
+    },
+    "substrates": [
+      "Citrulline (matrix)",
+      "Ornithine (cytosol)"
+    ],
+    "products": [
+      "Citrulline (cytosol)",
+      "Ornithine (matrix)"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Links the two halves of the urea cycle across the inner mitochondrial membrane. It exports the citrulline made in the matrix and brings back the ornithine regenerated in the cytosol. When the carrier is defective, ornithine builds up in the cytosol and the cycle stalls, causing hyperornithinaemia–hyperammonaemia–homocitrullinuria syndrome.",
+    "sources": {
+      "reactomeId": "R-HSA-70634",
+      "rheaId": "RHEA:70787",
+      "keggId": null
+    },
+    "transport": {
+      "from": {
+        "organelle": "mitochondrion",
+        "subCompartment": "matrix"
+      },
+      "to": {
+        "organelle": "cytosol",
+        "subCompartment": "cytosol"
+      }
+    },
+    "verified": false
+  },
+  {
+    "id": "argininosuccinate-synthetase",
+    "name": "Argininosuccinate synthetase",
+    "pathway": "urea-cycle",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Citrulline + aspartate + ATP → argininosuccinate + AMP + PPᵢ",
+    "enzyme": {
+      "name": "Argininosuccinate synthase",
+      "gene": "ASS1",
+      "uniprotId": "P00966",
+      "ecNumber": "6.3.4.5"
+    },
+    "substrates": [
+      "Citrulline",
+      "Aspartate",
+      "ATP"
+    ],
+    "products": [
+      "Argininosuccinate",
+      "AMP",
+      "PPᵢ"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Brings in the second nitrogen atom of urea, carried by aspartate. The reaction is driven by splitting ATP to AMP and pyrophosphate, the equivalent of two ATP. Deficiency causes citrullinaemia type I.",
+    "sources": {
+      "reactomeId": "R-HSA-70577",
+      "rheaId": "RHEA:10932",
+      "keggId": "R01954"
+    },
+    "verified": false
+  },
+  {
+    "id": "argininosuccinate-lyase",
+    "name": "Argininosuccinate lyase",
+    "pathway": "urea-cycle",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Argininosuccinate ⇌ arginine + fumarate",
+    "enzyme": {
+      "name": "Argininosuccinate lyase",
+      "gene": "ASL",
+      "uniprotId": "P04424",
+      "ecNumber": "4.3.2.1"
+    },
+    "substrates": [
+      "Argininosuccinate"
+    ],
+    "products": [
+      "Arginine",
+      "Fumarate"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Splits argininosuccinate, keeping the nitrogen on arginine and releasing the carbon skeleton of aspartate as fumarate. The fumarate is converted to malate and oxaloacetate in the cytosol, which ties the urea cycle to the TCA cycle and to gluconeogenesis.",
+    "sources": {
+      "reactomeId": "R-HSA-70573",
+      "rheaId": "RHEA:24020",
+      "keggId": "R01086"
+    },
+    "verified": false
+  },
+  {
+    "id": "arginase",
+    "name": "Arginase",
+    "pathway": "urea-cycle",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Arginine + H₂O → urea + ornithine",
+    "enzyme": {
+      "name": "Arginase-1",
+      "gene": "ARG1",
+      "uniprotId": "P05089",
+      "ecNumber": "3.5.3.1"
+    },
+    "substrates": [
+      "Arginine",
+      "H₂O"
+    ],
+    "products": [
+      "Urea",
+      "Ornithine"
+    ],
+    "cofactors": [
+      "Mn²⁺"
+    ],
+    "regulators": [],
+    "summary": "Releases urea and regenerates ornithine, closing the cycle. Urea is non-toxic and highly soluble, and leaves in the blood to be excreted by the kidneys. Arginase 1 is found almost only in liver, which is why the liver is the only organ that can complete the cycle.",
+    "sources": {
+      "reactomeId": "R-HSA-70569",
+      "rheaId": "RHEA:20569",
+      "keggId": "R00551"
+    },
+    "verified": false
+  }
+]

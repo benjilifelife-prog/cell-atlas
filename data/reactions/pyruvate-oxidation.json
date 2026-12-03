@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pyruvate-dehydrogenase",
+    "name": "Pyruvate dehydrogenase",
+    "pathway": "pyruvate-oxidation",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Pyruvate + NAD⁺ + CoA-SH → acetyl-CoA + CO₂ + NADH",
+    "enzyme": {
+      "name": "Pyruvate dehydrogenase complex",
+      "gene": "PDHA1",
+      "uniprotId": "P08559",
+      "ecNumber": "1.2.1.104",
+      "note": "Multi-enzyme complex of E1 (PDHA1 and PDHB, EC 1.2.4.1), E2 (DLAT, P10515, EC 2.3.1.12) and E3 (DLD, P09622, EC 1.8.1.4). PDHA1 is listed as the representative subunit; EC 1.2.1.104 describes the overall reaction."
+    },
+    "substrates": [
+      "Pyruvate",
+      "NAD⁺",
+      "CoA-SH"
+    ],
+    "products": [
+      "Acetyl-CoA",
+      "CO₂",
+      "NADH"
+    ],
+    "cofactors": [
+      "Thiamine pyrophosphate (TPP)",
+      "Lipoamide",
+      "FAD",
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Acetyl-CoA",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "NADH",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "PDH kinase (phosphorylation)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "PDH phosphatase (dephosphorylation)",
+        "effect": "activator"
+      },
+      {
+        "name": "Ca²⁺",
+        "effect": "activator"
+      }
+    ],
+    "summary": "The link between glycolysis and the TCA cycle. A large three-enzyme complex removes one carbon from pyruvate as CO₂ and attaches the remaining two to coenzyme A. The step is irreversible in animals, which is why fatty acids, which are broken down to acetyl-CoA, cannot be turned back into glucose. Because it commits carbohydrate to being burned or stored as fat, the complex is switched off by phosphorylation when acetyl-CoA, NADH and ATP are plentiful.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:28042",
+      "keggId": "R00209"
+    },
+    "verified": false
+  }
+]

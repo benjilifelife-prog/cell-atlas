@@ -1,0 +1,162 @@
+[
+  {
+    "id": "udp-glucose-pyrophosphorylase",
+    "name": "UDP-glucose pyrophosphorylase",
+    "pathway": "glycogen-metabolism",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Glucose 1-phosphate + UTP ⇌ UDP-glucose + PPᵢ",
+    "enzyme": {
+      "name": "UTP–glucose-1-phosphate uridylyltransferase",
+      "gene": "UGP2",
+      "uniprotId": "Q16851",
+      "ecNumber": "2.7.7.9"
+    },
+    "substrates": [
+      "Glucose 1-phosphate",
+      "UTP"
+    ],
+    "products": [
+      "UDP-glucose",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "Activates glucose for glycogen synthesis by attaching it to UDP. The glucose 1-phosphate comes from glucose 6-phosphate, through phosphoglucomutase. The pyrophosphate released is immediately hydrolysed, which pulls the reaction forward. UDP-glucose is also the donor for other sugar-transfer reactions.",
+    "sources": {
+      "reactomeId": "R-HSA-70286",
+      "rheaId": "RHEA:19889",
+      "keggId": "R00289"
+    },
+    "verified": false
+  },
+  {
+    "id": "glycogen-synthase",
+    "name": "Glycogen synthase",
+    "pathway": "glycogen-metabolism",
+    "organelle": "glycogen",
+    "subCompartment": "granule-surface",
+    "equation": "UDP-glucose + glycogen (n residues) → UDP + glycogen (n + 1 residues)",
+    "enzyme": {
+      "name": "Glycogen synthase, liver",
+      "gene": "GYS2",
+      "uniprotId": "P54840",
+      "ecNumber": "2.4.1.11"
+    },
+    "substrates": [
+      "UDP-glucose",
+      "Glycogen (n residues)"
+    ],
+    "products": [
+      "UDP",
+      "Glycogen (n + 1 residues)"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Glucose 6-phosphate",
+        "effect": "activator"
+      },
+      {
+        "name": "Insulin",
+        "effect": "activator"
+      },
+      {
+        "name": "GSK3 (phosphorylation)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Glucagon",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Adds glucose units to the ends of glycogen chains through α-1,4 links; the rate-limiting step of glycogen synthesis. After a meal, insulin leads to the enzyme being dephosphorylated and activated, and the liver stores glucose as glycogen. During fasting, glucagon keeps it phosphorylated and inactive.",
+    "sources": {
+      "reactomeId": "R-HSA-3322009",
+      "rheaId": "RHEA:18549",
+      "keggId": "R00292"
+    },
+    "verified": false
+  },
+  {
+    "id": "glycogen-branching-enzyme",
+    "name": "Glycogen branching enzyme",
+    "pathway": "glycogen-metabolism",
+    "organelle": "glycogen",
+    "subCompartment": "granule-surface",
+    "equation": "Linear α-1,4-glucan chain → glycogen with a new α-1,6 branch",
+    "enzyme": {
+      "name": "1,4-α-Glucan-branching enzyme",
+      "gene": "GBE1",
+      "uniprotId": "Q04446",
+      "ecNumber": "2.4.1.18"
+    },
+    "substrates": [
+      "Glycogen (linear chain)"
+    ],
+    "products": [
+      "Glycogen (branched)"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Cuts a short run of glucose units from the end of a chain and reattaches it further back through an α-1,6 link, creating a branch. Branching makes glycogen compact and soluble, and multiplies the number of chain ends, so that glucose can be added or released at many points at once.",
+    "sources": {
+      "reactomeId": "R-HSA-3322016",
+      "rheaId": null,
+      "keggId": "R02110"
+    },
+    "verified": false
+  },
+  {
+    "id": "glycogen-phosphorylase",
+    "name": "Glycogen phosphorylase",
+    "pathway": "glycogen-metabolism",
+    "organelle": "glycogen",
+    "subCompartment": "granule-surface",
+    "equation": "Glycogen (n residues) + Pᵢ → glycogen (n − 1 residues) + glucose 1-phosphate",
+    "enzyme": {
+      "name": "Glycogen phosphorylase, liver form",
+      "gene": "PYGL",
+      "uniprotId": "P06737",
+      "ecNumber": "2.4.1.1"
+    },
+    "substrates": [
+      "Glycogen (n residues)",
+      "Pᵢ"
+    ],
+    "products": [
+      "Glycogen (n − 1 residues)",
+      "Glucose 1-phosphate"
+    ],
+    "cofactors": [
+      "Pyridoxal phosphate"
+    ],
+    "regulators": [
+      {
+        "name": "Phosphorylase kinase (phosphorylation)",
+        "effect": "activator"
+      },
+      {
+        "name": "Glucagon",
+        "effect": "activator"
+      },
+      {
+        "name": "Glucose",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Insulin",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Releases glucose from glycogen; the rate-limiting step of glycogen breakdown. It removes glucose units one at a time from the chain ends using phosphate rather than water, so the product is already phosphorylated. Glucagon and adrenaline activate it through a kinase cascade, and in liver free glucose itself switches it off. The glucose released keeps blood glucose steady between meals.",
+    "sources": {
+      "reactomeId": "R-HSA-71590",
+      "rheaId": "RHEA:41732",
+      "keggId": "R02111"
+    },
+    "verified": false
+  }
+]

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "insulin-receptor",
+    "name": "Insulin receptor",
+    "pathway": "insulin-signalling",
+    "organelle": "plasma-membrane",
+    "subCompartment": "sinusoidal-membrane",
+    "equation": "Insulin receptor (tyrosine) + ATP → insulin receptor (phosphotyrosine) + ADP",
+    "enzyme": {
+      "name": "Insulin receptor",
+      "gene": "INSR",
+      "uniprotId": "P06213",
+      "ecNumber": "2.7.10.1"
+    },
+    "substrates": [
+      "Insulin-bound receptor",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated receptor",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Insulin",
+        "effect": "activator"
+      },
+      {
+        "name": "PTP1B (dephosphorylation)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The start of the insulin signal. Insulin binding outside the cell changes the shape of the receptor so that its two kinase domains inside phosphorylate each other on tyrosine residues. That activates the kinase fully and creates docking sites for the insulin receptor substrate (IRS) proteins, which it then phosphorylates in turn. Everything insulin does in the liver, from storing glycogen to shutting down glucose production, follows from this step.",
+    "sources": {
+      "reactomeId": "R-HSA-74715",
+      "rheaId": "RHEA:10596",
+      "keggId": "R02584"
+    },
+    "verified": false
+  },
+  {
+    "id": "pi3-kinase",
+    "name": "PI3-kinase",
+    "pathway": "insulin-signalling",
+    "organelle": "plasma-membrane",
+    "subCompartment": "cytosolic-face",
+    "equation": "PIP₂ + ATP → PIP₃ + ADP",
+    "enzyme": {
+      "name": "Phosphoinositide 3-kinase, class IA",
+      "gene": "PIK3CA",
+      "uniprotId": "P42336",
+      "ecNumber": "2.7.1.153",
+      "note": "A catalytic subunit (p110α, PIK3CA, listed as the representative) with a regulatory subunit (p85) that docks onto phosphorylated IRS proteins."
+    },
+    "substrates": [
+      "PIP₂ (phosphatidylinositol 4,5-bisphosphate)",
+      "ATP"
+    ],
+    "products": [
+      "PIP₃ (phosphatidylinositol 3,4,5-trisphosphate)",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Phosphorylated IRS proteins",
+        "effect": "activator"
+      },
+      {
+        "name": "PTEN (removes the 3-phosphate)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Wortmannin",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Converts the signal from a protein modification into a lipid in the membrane. Recruited by phosphorylated IRS proteins, the kinase adds a phosphate to the membrane lipid PIP₂ to make PIP₃. PIP₃ stays in the inner face of the plasma membrane and acts as a landing pad that gathers PDK1 and Akt together. The phosphatase PTEN reverses the reaction and ends the signal.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:21292",
+      "keggId": "R04545"
+    },
+    "verified": false
+  },
+  {
+    "id": "pdk1",
+    "name": "PDK1",
+    "pathway": "insulin-signalling",
+    "organelle": "plasma-membrane",
+    "subCompartment": "cytosolic-face",
+    "equation": "Akt (activation-loop threonine) + ATP → phospho-Akt + ADP",
+    "enzyme": {
+      "name": "3-Phosphoinositide-dependent protein kinase 1",
+      "gene": "PDPK1",
+      "uniprotId": "O15530",
+      "ecNumber": "2.7.11.1"
+    },
+    "substrates": [
+      "Akt",
+      "ATP"
+    ],
+    "products": [
+      "Phospho-Akt",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "PIP₃",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Switches Akt on. Both PDK1 and Akt are drawn to the membrane by PIP₃, and there PDK1 phosphorylates Akt in its activation loop (threonine 308 in Akt1, threonine 309 in Akt2). A second phosphorylation, by mTORC2, makes Akt fully active. Akt then leaves the membrane to act on targets throughout the cell.",
+    "sources": {
+      "reactomeId": "R-HSA-109702",
+      "rheaId": "RHEA:46608",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "akt",
+    "name": "Akt",
+    "pathway": "insulin-signalling",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "GSK3β (serine 9) + ATP → phospho-GSK3β + ADP",
+    "enzyme": {
+      "name": "RAC-beta serine/threonine-protein kinase (Akt2)",
+      "gene": "AKT2",
+      "uniprotId": "P31751",
+      "ecNumber": "2.7.11.1"
+    },
+    "substrates": [
+      "GSK3β",
+      "ATP"
+    ],
+    "products": [
+      "Phospho-GSK3β (inactive)",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "PDK1 and mTORC2 (phosphorylation)",
+        "effect": "activator"
+      },
+      {
+        "name": "PP2A and PHLPP (dephosphorylation)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "One of the main ways insulin promotes glycogen storage. GSK3 normally phosphorylates glycogen synthase and keeps it inactive; when Akt phosphorylates GSK3, that brake is released and glycogen synthesis proceeds. Akt2 is the form most important in liver, and it has many other targets: it suppresses the genes for gluconeogenesis through FOXO1 and promotes fat synthesis through SREBP-1c.",
+    "sources": {
+      "reactomeId": "R-HSA-198371",
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  }
+]

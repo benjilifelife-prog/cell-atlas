@@ -1,0 +1,74 @@
+[
+  {
+    "id": "glucose-6-phosphate-dehydrogenase",
+    "name": "Glucose-6-phosphate dehydrogenase",
+    "pathway": "pentose-phosphate-pathway",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Glucose 6-phosphate + NADP⁺ → 6-phosphogluconolactone + NADPH + H⁺",
+    "enzyme": {
+      "name": "Glucose-6-phosphate 1-dehydrogenase",
+      "gene": "G6PD",
+      "uniprotId": "P11413",
+      "ecNumber": "1.1.1.49"
+    },
+    "substrates": [
+      "Glucose 6-phosphate",
+      "NADP⁺"
+    ],
+    "products": [
+      "6-Phosphogluconolactone",
+      "NADPH"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "NADPH",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "NADP⁺",
+        "effect": "activator"
+      }
+    ],
+    "summary": "The committed and rate-limiting step of the pentose phosphate pathway, and the cell's main source of NADPH. NADPH supplies the reducing power for making fatty acids and cholesterol, and for keeping glutathione reduced so that it can neutralise peroxides. The enzyme simply responds to demand: it is held back by NADPH and released as NADPH is used. Deficiency, the most common human enzyme defect, leaves red blood cells vulnerable to oxidative damage.",
+    "sources": {
+      "reactomeId": "R-HSA-70377",
+      "rheaId": "RHEA:15841",
+      "keggId": "R00835"
+    },
+    "verified": false
+  },
+  {
+    "id": "6-phosphogluconate-dehydrogenase",
+    "name": "6-Phosphogluconate dehydrogenase",
+    "pathway": "pentose-phosphate-pathway",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "6-Phosphogluconate + NADP⁺ → ribulose 5-phosphate + CO₂ + NADPH",
+    "enzyme": {
+      "name": "6-Phosphogluconate dehydrogenase, decarboxylating",
+      "gene": "PGD",
+      "uniprotId": "P52209",
+      "ecNumber": "1.1.1.44"
+    },
+    "substrates": [
+      "6-Phosphogluconate",
+      "NADP⁺"
+    ],
+    "products": [
+      "Ribulose 5-phosphate",
+      "CO₂",
+      "NADPH"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "The second NADPH-producing step. 6-Phosphogluconate, formed when the lactone from the previous step is opened by a lactonase, is oxidised and loses a carbon as CO₂. The product, ribulose 5-phosphate, is the precursor of the ribose 5-phosphate needed to build nucleotides, DNA and RNA.",
+    "sources": {
+      "reactomeId": "R-HSA-71299",
+      "rheaId": "RHEA:10116",
+      "keggId": "R01528"
+    },
+    "verified": false
+  }
+]

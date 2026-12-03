@@ -38,8 +38,27 @@ export const mitochondrionPalette = {
 }
 
 const pathwayPalette: Record<string, string> = {
+  glycolysis: '#ff8a5c',
+  'pyruvate-oxidation': '#ffb347',
   'tca-cycle': '#ffd84d',
   'electron-transport': '#5fe3ff',
+  'fatty-acid-oxidation': '#ff6b9d',
+  gluconeogenesis: '#7ee081',
+  'pentose-phosphate-pathway': '#c9f277',
+  'urea-cycle': '#b79cff',
+  'malate-aspartate-shuttle': '#ff9de2',
+  'fatty-acid-synthesis': '#f4a261',
+  'cholesterol-synthesis': '#e9c46a',
+  'glycogen-metabolism': '#e6d5a8',
+  'dna-replication': '#6fa8ff',
+  transcription: '#8ce0c0',
+  translation: '#f6e58d',
+  'secretory-pathway': '#ffc078',
+  'ubiquitin-proteasome': '#a5b4fc',
+  'lysosomal-degradation': '#f783ac',
+  'peroxisomal-oxidation': '#b2f2bb',
+  'membrane-transport': '#74c0fc',
+  'insulin-signalling': '#ffa8a8',
 }
 
 /** Colour used for a pathway's reaction markers and links. */

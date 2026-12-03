@@ -1,0 +1,170 @@
+[
+  {
+    "id": "rna-polymerase-ii",
+    "name": "RNA polymerase II",
+    "pathway": "transcription",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "RNA (n nucleotides) + NTP → RNA (n + 1 nucleotides) + PPᵢ",
+    "enzyme": {
+      "name": "DNA-directed RNA polymerase II",
+      "gene": "POLR2A",
+      "uniprotId": "P24928",
+      "ecNumber": "2.7.7.6",
+      "note": "Twelve subunits. POLR2A (RPB1) forms the active site and carries the C-terminal domain whose phosphorylation coordinates capping, splicing and polyadenylation; it is listed as the representative subunit."
+    },
+    "substrates": [
+      "RNA (n nucleotides)",
+      "NTP"
+    ],
+    "products": [
+      "RNA (n + 1 nucleotides)",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺",
+      "Zn²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "General transcription factors and Mediator",
+        "effect": "activator"
+      },
+      {
+        "name": "Phosphorylation of its C-terminal domain",
+        "effect": "activator"
+      },
+      {
+        "name": "α-Amanitin",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Reads protein-coding genes into messenger RNA. Every protein the cell makes starts here, so which genes this enzyme transcribes, and how often, largely determines what the cell is and does. The death-cap mushroom toxin α-amanitin kills by blocking it, and the liver is the organ most affected.",
+    "sources": {
+      "reactomeId": "R-HSA-112385",
+      "rheaId": "RHEA:21248",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "mrna-capping-enzyme",
+    "name": "mRNA capping enzyme",
+    "pathway": "transcription",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "5′-Diphosphate-mRNA + GTP → G(5′)ppp(5′)-mRNA + PPᵢ",
+    "enzyme": {
+      "name": "mRNA-capping enzyme",
+      "gene": "RNGTT",
+      "uniprotId": "O60942",
+      "ecNumber": "2.7.7.50",
+      "note": "One protein with two activities: an RNA triphosphatase (EC 3.6.1.74) that removes the end phosphate, and the guanylyltransferase shown here. A separate methyltransferase (RNMT) then methylates the guanine."
+    },
+    "substrates": [
+      "5′-Diphosphate-mRNA",
+      "GTP"
+    ],
+    "products": [
+      "Capped mRNA",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "Adds a guanine cap to the 5′ end of the new transcript almost as soon as it emerges from the polymerase. The cap protects the mRNA from being degraded, is needed for its export from the nucleus, and is what the ribosome's initiation factors recognise to begin translation.",
+    "sources": {
+      "reactomeId": "R-HSA-77083",
+      "rheaId": "RHEA:67012",
+      "keggId": "R03828"
+    },
+    "verified": false
+  },
+  {
+    "id": "spliceosome",
+    "name": "Spliceosome",
+    "pathway": "transcription",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Pre-mRNA → spliced mRNA + intron lariat",
+    "enzyme": {
+      "name": "Spliceosome",
+      "gene": "PRPF8",
+      "uniprotId": "Q6P2Q9",
+      "ecNumber": null,
+      "note": "A machine of five small nuclear RNAs (U1, U2, U4, U5, U6) and well over a hundred proteins. The catalysis is done by RNA (U2 and U6); PRPF8, the large protein at the catalytic centre, is listed as the representative. The Reactome ID is for the second catalytic step, exon ligation."
+    },
+    "substrates": [
+      "Pre-mRNA"
+    ],
+    "products": [
+      "Spliced mRNA",
+      "Intron lariat"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "SR proteins",
+        "effect": "activator"
+      },
+      {
+        "name": "hnRNP proteins",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Cuts the non-coding introns out of the transcript and joins the exons, through two successive transesterification reactions. Human genes average about eight introns, so nearly every mRNA depends on it. By choosing different splice sites the same gene can give several proteins, and splicing errors account for a large share of inherited disease.",
+    "sources": {
+      "reactomeId": "R-HSA-9770236",
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "rna-polymerase-i",
+    "name": "RNA polymerase I",
+    "pathway": "transcription",
+    "organelle": "nucleolus",
+    "subCompartment": "fibrillar-centre",
+    "equation": "rRNA precursor (n nucleotides) + NTP → rRNA precursor (n + 1 nucleotides) + PPᵢ",
+    "enzyme": {
+      "name": "DNA-directed RNA polymerase I",
+      "gene": "POLR1A",
+      "uniprotId": "O95602",
+      "ecNumber": "2.7.7.6",
+      "note": "A multi-subunit enzyme. POLR1A, its largest subunit, forms the active site together with POLR1B and is listed as the representative."
+    },
+    "substrates": [
+      "rRNA precursor (n nucleotides)",
+      "NTP"
+    ],
+    "products": [
+      "rRNA precursor (n + 1 nucleotides)",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺",
+      "Zn²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Growth signals through mTOR",
+        "effect": "activator"
+      },
+      {
+        "name": "Actinomycin D",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Makes one product in enormous amounts: the 47S precursor of ribosomal RNA, which is cut and modified into the 18S, 5.8S and 28S rRNAs. This single activity can account for more than half of all transcription in a growing cell, and it is what builds the nucleolus around the rRNA genes. Its rate sets how many ribosomes the cell can make, and so how fast it can grow.",
+    "sources": {
+      "reactomeId": "R-HSA-74986",
+      "rheaId": "RHEA:21248",
+      "keggId": null
+    },
+    "verified": false
+  }
+]

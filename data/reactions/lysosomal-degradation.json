@@ -1,0 +1,149 @@
+[
+  {
+    "id": "v-atpase",
+    "name": "V-type H⁺-ATPase",
+    "pathway": "lysosomal-degradation",
+    "organelle": "lysosome",
+    "subCompartment": "membrane",
+    "equation": "ATP + H₂O + H⁺ (cytosol) → ADP + Pᵢ + H⁺ (lysosome lumen)",
+    "enzyme": {
+      "name": "V-type proton ATPase",
+      "gene": "ATP6V1A",
+      "uniprotId": "P38606",
+      "ecNumber": "7.1.2.2",
+      "note": "A rotary pump built from more than a dozen different subunits, related to ATP synthase but running in reverse. ATP6V1A, the catalytic subunit of the V₁ head, is listed as the representative."
+    },
+    "substrates": [
+      "ATP",
+      "H⁺ (cytosol)"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ",
+      "H⁺ (lysosome lumen)"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Bafilomycin A1",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Keeps the inside of the lysosome acidic, at about pH 4.5 to 5, by pumping protons in at the cost of ATP. The lysosome's digestive enzymes work only at this pH, which also protects the rest of the cell if a lysosome leaks. The proton gradient also drives the export of the products of digestion.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:57720",
+      "keggId": null
+    },
+    "transport": {
+      "from": {
+        "organelle": "cytosol",
+        "subCompartment": "cytosol"
+      },
+      "to": {
+        "organelle": "lysosome",
+        "subCompartment": "lumen"
+      }
+    },
+    "verified": false
+  },
+  {
+    "id": "cathepsin-d",
+    "name": "Cathepsin D",
+    "pathway": "lysosomal-degradation",
+    "organelle": "lysosome",
+    "subCompartment": "lumen",
+    "equation": "Protein + H₂O → peptides",
+    "enzyme": {
+      "name": "Cathepsin D",
+      "gene": "CTSD",
+      "uniprotId": "P07339",
+      "ecNumber": "3.4.23.5"
+    },
+    "substrates": [
+      "Protein",
+      "H₂O"
+    ],
+    "products": [
+      "Peptides"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Pepstatin A",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "One of the main proteases of the lysosome. It cuts proteins delivered by endocytosis and autophagy into peptides, which other lysosomal enzymes reduce to amino acids for reuse. It is active only at acid pH, so it does no damage on its way through the ER and Golgi. During starvation, lysosomal breakdown of the cell's own proteins is an important source of amino acids for the liver.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "acid-alpha-glucosidase",
+    "name": "Acid α-glucosidase",
+    "pathway": "lysosomal-degradation",
+    "organelle": "lysosome",
+    "subCompartment": "lumen",
+    "equation": "Glycogen (n residues) + H₂O → glycogen (n − 1 residues) + glucose",
+    "enzyme": {
+      "name": "Lysosomal α-glucosidase",
+      "gene": "GAA",
+      "uniprotId": "P10253",
+      "ecNumber": "3.2.1.20"
+    },
+    "substrates": [
+      "Glycogen (n residues)",
+      "H₂O"
+    ],
+    "products": [
+      "Glycogen (n − 1 residues)",
+      "Glucose"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Breaks down the glycogen that reaches lysosomes through autophagy, releasing free glucose. It cuts both the α-1,4 and the α-1,6 links. Without it, in Pompe disease, glycogen accumulates inside lysosomes and damages muscle and heart; this was the first lysosomal storage disease to be identified.",
+    "sources": {
+      "reactomeId": "R-HSA-9036727",
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "lysosomal-acid-lipase",
+    "name": "Lysosomal acid lipase",
+    "pathway": "lysosomal-degradation",
+    "organelle": "lysosome",
+    "subCompartment": "lumen",
+    "equation": "Cholesteryl ester + H₂O → cholesterol + fatty acid",
+    "enzyme": {
+      "name": "Lysosomal acid lipase / cholesteryl ester hydrolase",
+      "gene": "LIPA",
+      "uniprotId": "P38571",
+      "ecNumber": "3.1.1.13"
+    },
+    "substrates": [
+      "Cholesteryl ester",
+      "H₂O"
+    ],
+    "products": [
+      "Cholesterol",
+      "Fatty acid"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Releases cholesterol and fatty acids from the lipoproteins that the hepatocyte takes up from the blood, such as LDL and chylomicron remnants. The freed cholesterol signals the cell to make less of its own and to take up less LDL. Deficiency causes Wolman disease and cholesteryl ester storage disease, with fat accumulating in the liver.",
+    "sources": {
+      "reactomeId": "R-HSA-8865667",
+      "rheaId": "RHEA:10100",
+      "keggId": "R01462"
+    },
+    "verified": false
+  }
+]

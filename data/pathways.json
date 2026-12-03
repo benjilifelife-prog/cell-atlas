@@ -1,5 +1,32 @@
 [
   {
+    "id": "glycolysis",
+    "name": "Glycolysis",
+    "description": "Ten steps in the cytosol that split glucose into two pyruvate, with a net gain of two ATP and two NADH. It needs no oxygen and feeds carbon to the TCA cycle, to fat synthesis and to many other pathways.",
+    "cyclic": false,
+    "steps": [
+      "glucokinase",
+      "glucose-6-phosphate-isomerase",
+      "phosphofructokinase-1",
+      "aldolase",
+      "triose-phosphate-isomerase",
+      "glyceraldehyde-3-phosphate-dehydrogenase",
+      "phosphoglycerate-kinase",
+      "phosphoglycerate-mutase",
+      "enolase",
+      "pyruvate-kinase"
+    ]
+  },
+  {
+    "id": "pyruvate-oxidation",
+    "name": "Pyruvate oxidation",
+    "description": "The link between glycolysis and the TCA cycle: pyruvate is taken into the mitochondrion and converted to acetyl-CoA, with loss of one carbon as CO₂.",
+    "cyclic": false,
+    "steps": [
+      "pyruvate-dehydrogenase"
+    ]
+  },
+  {
     "id": "tca-cycle",
     "name": "TCA cycle",
     "description": "Also called the citric acid or Krebs cycle. Eight steps that oxidise the acetyl group of acetyl-CoA to two CO₂, capturing the energy as three NADH, one FADH₂ (as ubiquinol) and one GTP per turn, and regenerating oxaloacetate to start again.",
@@ -18,8 +45,226 @@
   {
     "id": "electron-transport",
     "name": "Electron transport and ATP synthesis",
-    "description": "Oxidative phosphorylation. Electrons from NADH and ubiquinol pass along complexes in the inner mitochondrial membrane to oxygen, the energy released pumps protons out of the matrix, and ATP synthase uses the return flow of protons to make ATP.",
+    "description": "Oxidative phosphorylation. Electrons from NADH and ubiquinol pass along complexes in the inner mitochondrial membrane to oxygen, the energy released pumps protons out of the matrix, ATP synthase uses the return flow of protons to make ATP, and the ADP/ATP translocase delivers it to the rest of the cell.",
     "cyclic": false,
-    "steps": ["complex-i", "complex-iii", "complex-iv", "atp-synthase"]
+    "steps": [
+      "complex-i",
+      "complex-iii",
+      "complex-iv",
+      "atp-synthase",
+      "adp-atp-translocase"
+    ]
+  },
+  {
+    "id": "fatty-acid-oxidation",
+    "name": "Fatty acid oxidation",
+    "description": "Release of fatty acids from stored fat, their transfer into the mitochondrion on carnitine, and the β-oxidation spiral that cuts them into acetyl-CoA two carbons at a time, yielding FADH₂ and NADH at each turn.",
+    "cyclic": false,
+    "steps": [
+      "adipose-triglyceride-lipase",
+      "carnitine-palmitoyltransferase-1",
+      "carnitine-palmitoyltransferase-2",
+      "acyl-coa-dehydrogenase",
+      "enoyl-coa-hydratase",
+      "hydroxyacyl-coa-dehydrogenase",
+      "ketoacyl-coa-thiolase"
+    ]
+  },
+  {
+    "id": "gluconeogenesis",
+    "name": "Gluconeogenesis",
+    "description": "Synthesis of glucose from pyruvate, lactate, glycerol and amino acids, mainly in the liver during fasting. It reuses the reversible steps of glycolysis and bypasses the three irreversible ones with the enzymes shown here.",
+    "cyclic": false,
+    "steps": [
+      "pyruvate-carboxylase",
+      "pep-carboxykinase",
+      "fructose-1-6-bisphosphatase",
+      "glucose-6-phosphatase"
+    ]
+  },
+  {
+    "id": "pentose-phosphate-pathway",
+    "name": "Pentose phosphate pathway",
+    "description": "A branch from glucose 6-phosphate that makes NADPH for biosynthesis and antioxidant defence, and ribose 5-phosphate for nucleotides. The two NADPH-producing steps of its oxidative phase are shown.",
+    "cyclic": false,
+    "steps": [
+      "glucose-6-phosphate-dehydrogenase",
+      "6-phosphogluconate-dehydrogenase"
+    ]
+  },
+  {
+    "id": "urea-cycle",
+    "name": "Urea cycle",
+    "description": "The liver's route for disposing of nitrogen. Toxic ammonia from amino acid breakdown is combined with CO₂ and a second nitrogen from aspartate to make urea. The cycle starts in the mitochondrial matrix and finishes in the cytosol.",
+    "cyclic": true,
+    "steps": [
+      "carbamoyl-phosphate-synthetase-1",
+      "ornithine-transcarbamylase",
+      "ornithine-citrulline-carrier",
+      "argininosuccinate-synthetase",
+      "argininosuccinate-lyase",
+      "arginase"
+    ]
+  },
+  {
+    "id": "malate-aspartate-shuttle",
+    "name": "Malate–aspartate shuttle",
+    "description": "Carries the electrons of cytosolic NADH into the mitochondrion, which NADH itself cannot enter. Two carriers and two pairs of enzymes pass the electrons across as malate and return the carbon as aspartate. The loop is closed by mitochondrial malate dehydrogenase (listed under the TCA cycle) and the cytosolic aminotransferase GOT1.",
+    "cyclic": true,
+    "steps": [
+      "cytosolic-malate-dehydrogenase",
+      "malate-ketoglutarate-carrier",
+      "mitochondrial-aspartate-aminotransferase",
+      "aspartate-glutamate-carrier"
+    ]
+  },
+  {
+    "id": "fatty-acid-synthesis",
+    "name": "Fatty acid synthesis",
+    "description": "Building of the 16-carbon fatty acid palmitate from acetyl-CoA in the cytosol when energy and carbohydrate are plentiful. The carbon leaves the mitochondrion as citrate, and the reducing power comes from NADPH.",
+    "cyclic": false,
+    "steps": [
+      "citrate-carrier",
+      "atp-citrate-lyase",
+      "acetyl-coa-carboxylase",
+      "fatty-acid-synthase"
+    ]
+  },
+  {
+    "id": "cholesterol-synthesis",
+    "name": "Cholesterol synthesis",
+    "description": "Synthesis of cholesterol from acetyl-CoA by way of mevalonate, squalene and lanosterol. Four of its roughly thirty steps are shown: the formation of HMG-CoA, the rate-limiting reductase, and the two steps that create the first sterol.",
+    "cyclic": false,
+    "steps": [
+      "hmg-coa-synthase",
+      "hmg-coa-reductase",
+      "squalene-synthase",
+      "lanosterol-synthase"
+    ]
+  },
+  {
+    "id": "glycogen-metabolism",
+    "name": "Glycogen metabolism",
+    "description": "Storage of glucose as glycogen after a meal and its release between meals, which is how the liver keeps blood glucose steady. Synthesis and breakdown use different enzymes and are controlled in opposite directions by insulin and glucagon.",
+    "cyclic": false,
+    "steps": [
+      "udp-glucose-pyrophosphorylase",
+      "glycogen-synthase",
+      "glycogen-branching-enzyme",
+      "glycogen-phosphorylase"
+    ]
+  },
+  {
+    "id": "dna-replication",
+    "name": "DNA replication",
+    "description": "Copying of the genome before cell division. At each replication fork a helicase opens the double helix, primase lays down RNA primers, polymerases extend them, and ligase joins the pieces of the lagging strand.",
+    "cyclic": false,
+    "steps": [
+      "replicative-helicase",
+      "dna-primase",
+      "dna-polymerase-epsilon",
+      "dna-ligase"
+    ]
+  },
+  {
+    "id": "transcription",
+    "name": "Transcription and RNA processing",
+    "description": "Synthesis of RNA from a DNA template and its processing into a mature message: RNA polymerase II makes the transcript, which is capped and spliced as it is made. RNA polymerase I separately makes ribosomal RNA in the nucleolus.",
+    "cyclic": false,
+    "steps": [
+      "rna-polymerase-ii",
+      "mrna-capping-enzyme",
+      "spliceosome",
+      "rna-polymerase-i"
+    ]
+  },
+  {
+    "id": "translation",
+    "name": "Translation",
+    "description": "Synthesis of protein on the ribosome. Amino acids are attached to their tRNAs, the ribosome finds the start codon, forms one peptide bond after another as it moves along the mRNA, and releases the finished chain at a stop codon.",
+    "cyclic": false,
+    "steps": [
+      "aminoacyl-trna-synthetase",
+      "translation-initiation",
+      "peptidyl-transferase",
+      "translocation",
+      "translation-termination"
+    ]
+  },
+  {
+    "id": "secretory-pathway",
+    "name": "Secretory pathway",
+    "description": "The route taken by proteins that are secreted or sent to membranes and lysosomes: entry into the rough ER, glycosylation and folding there, transport in vesicles along microtubules, and remodelling and sorting in the Golgi.",
+    "cyclic": false,
+    "steps": [
+      "sec61-translocon",
+      "oligosaccharyltransferase",
+      "bip-chaperone",
+      "protein-disulfide-isomerase",
+      "copii-vesicle-budding",
+      "kinesin-1",
+      "glcnac-1-phosphotransferase",
+      "glcnac-transferase-i",
+      "sialyltransferase",
+      "rab5-gtpase"
+    ]
+  },
+  {
+    "id": "ubiquitin-proteasome",
+    "name": "Ubiquitin–proteasome system",
+    "description": "Selective destruction of proteins. A chain of ubiquitin is attached to the target by an E1, E2 and E3 enzyme in turn, and the tagged protein is unfolded and cut up by the proteasome.",
+    "cyclic": false,
+    "steps": [
+      "ubiquitin-activating-enzyme",
+      "e3-ubiquitin-ligase",
+      "proteasome"
+    ]
+  },
+  {
+    "id": "lysosomal-degradation",
+    "name": "Lysosomal degradation",
+    "description": "Bulk digestion of material delivered by endocytosis and autophagy. A proton pump keeps the lysosome acidic, and acid hydrolases break proteins, glycogen and lipids down to building blocks for reuse.",
+    "cyclic": false,
+    "steps": [
+      "v-atpase",
+      "cathepsin-d",
+      "acid-alpha-glucosidase",
+      "lysosomal-acid-lipase"
+    ]
+  },
+  {
+    "id": "peroxisomal-oxidation",
+    "name": "Peroxisomal oxidation",
+    "description": "β-Oxidation of the very-long-chain and branched fatty acids that mitochondria cannot handle. The first step passes electrons directly to oxygen, making hydrogen peroxide, which catalase then destroys.",
+    "cyclic": false,
+    "steps": [
+      "acyl-coa-oxidase",
+      "d-bifunctional-protein",
+      "peroxisomal-thiolase",
+      "catalase"
+    ]
+  },
+  {
+    "id": "membrane-transport",
+    "name": "Membrane transport",
+    "description": "Movement of ions and nutrients across the plasma membrane: the sodium–potassium pump that sets the cell's ion gradients, the glucose transporter of the sinusoidal membrane, and the pump that secretes bile salts into the canaliculus.",
+    "cyclic": false,
+    "steps": [
+      "sodium-potassium-atpase",
+      "glucose-transporter-2",
+      "bile-salt-export-pump"
+    ]
+  },
+  {
+    "id": "insulin-signalling",
+    "name": "Insulin signalling",
+    "description": "How insulin at the cell surface changes metabolism inside. The receptor phosphorylates itself, PI3-kinase makes the membrane lipid PIP₃, PDK1 activates Akt there, and Akt phosphorylates targets such as GSK3 to promote glycogen and fat storage.",
+    "cyclic": false,
+    "steps": [
+      "insulin-receptor",
+      "pi3-kinase",
+      "pdk1",
+      "akt"
+    ]
   }
 ]

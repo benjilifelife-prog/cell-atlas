@@ -1,0 +1,149 @@
+[
+  {
+    "id": "replicative-helicase",
+    "name": "Replicative helicase",
+    "pathway": "dna-replication",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Double-stranded DNA + ATP + H₂O → two single strands + ADP + Pᵢ",
+    "enzyme": {
+      "name": "CMG helicase (CDC45–MCM2-7–GINS)",
+      "gene": "MCM2",
+      "uniprotId": "P49736",
+      "ecNumber": "3.6.4.12",
+      "note": "The motor is a ring of six different subunits, MCM2 to MCM7, working as part of the CMG complex with CDC45 and GINS. MCM2 is listed as the representative subunit. The Rhea ID is for the ATP hydrolysis that drives unwinding."
+    },
+    "substrates": [
+      "Double-stranded DNA",
+      "ATP"
+    ],
+    "products": [
+      "Two single DNA strands",
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "DDK and CDK (phosphorylation at the start of S phase)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Opens the double helix at the replication fork. The ring-shaped motor encircles one strand and moves along it, using ATP to separate the two strands so that polymerases can copy them. The helicase is loaded onto DNA only in G1 and activated only in S phase, which ensures that every part of the genome is copied exactly once per cell cycle.",
+    "sources": {
+      "reactomeId": "R-HSA-169468",
+      "rheaId": "RHEA:13065",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "dna-primase",
+    "name": "DNA primase",
+    "pathway": "dna-replication",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Single-stranded DNA template + NTPs → RNA primer + PPᵢ",
+    "enzyme": {
+      "name": "DNA primase (part of DNA polymerase α–primase)",
+      "gene": "PRIM1",
+      "uniprotId": "P49642",
+      "ecNumber": "2.7.7.102",
+      "note": "DNA polymerase α–primase has four subunits: the primase PRIM1 (catalytic) and PRIM2, and the polymerase POLA1 and POLA2. PRIM1 is listed as the representative subunit."
+    },
+    "substrates": [
+      "Single-stranded DNA template",
+      "Ribonucleoside triphosphates (NTPs)"
+    ],
+    "products": [
+      "RNA primer",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "DNA polymerases cannot start a chain from nothing; they can only extend one. Primase makes a short RNA primer of about ten nucleotides, which polymerase α extends with a little DNA before handing over to the main polymerases. A primer is needed once on the leading strand and again for every Okazaki fragment on the lagging strand.",
+    "sources": {
+      "reactomeId": "R-HSA-68913",
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "dna-polymerase-epsilon",
+    "name": "DNA polymerase ε",
+    "pathway": "dna-replication",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "DNA (n nucleotides) + dNTP → DNA (n + 1 nucleotides) + PPᵢ",
+    "enzyme": {
+      "name": "DNA polymerase epsilon",
+      "gene": "POLE",
+      "uniprotId": "Q07864",
+      "ecNumber": "2.7.7.7",
+      "note": "Four subunits (POLE, POLE2, POLE3, POLE4). POLE carries both the polymerase and the 3′→5′ proofreading exonuclease and is listed as the representative. DNA polymerase δ (POLD1) does the same job on the lagging strand."
+    },
+    "substrates": [
+      "DNA (n nucleotides)",
+      "dNTP"
+    ],
+    "products": [
+      "DNA (n + 1 nucleotides)",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "PCNA (sliding clamp)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Copies the leading strand. It adds nucleotides to the 3′ end of the new chain, choosing each one by base pairing with the template, and travels with the helicase for long distances. A built-in proofreading activity removes most mistakes, bringing the error rate to about one in ten million bases before mismatch repair improves it further.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:22508",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "dna-ligase",
+    "name": "DNA ligase I",
+    "pathway": "dna-replication",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Nicked DNA (3′-OH and 5′-phosphate) + ATP → sealed DNA + AMP + PPᵢ",
+    "enzyme": {
+      "name": "DNA ligase 1",
+      "gene": "LIG1",
+      "uniprotId": "P18858",
+      "ecNumber": "6.5.1.1"
+    },
+    "substrates": [
+      "Nicked DNA",
+      "ATP"
+    ],
+    "products": [
+      "Sealed DNA",
+      "AMP",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "Seals the last gap. On the lagging strand, DNA is made in short Okazaki fragments; once their RNA primers have been removed and replaced with DNA, ligase joins each fragment to the next. Millions of these joins are made in every S phase, and any that are missed leave breaks in the chromosome.",
+    "sources": {
+      "reactomeId": "R-HSA-69173",
+      "rheaId": null,
+      "keggId": "R00381"
+    },
+    "verified": false
+  }
+]

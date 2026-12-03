@@ -1,0 +1,247 @@
+[
+  {
+    "id": "adipose-triglyceride-lipase",
+    "name": "Adipose triglyceride lipase",
+    "pathway": "fatty-acid-oxidation",
+    "organelle": "lipid-droplet",
+    "subCompartment": "surface",
+    "equation": "Triacylglycerol + H₂O → diacylglycerol + fatty acid",
+    "enzyme": {
+      "name": "Adipose triglyceride lipase (ATGL)",
+      "gene": "PNPLA2",
+      "uniprotId": "Q96AD5",
+      "ecNumber": "3.1.1.3"
+    },
+    "substrates": [
+      "Triacylglycerol",
+      "H₂O"
+    ],
+    "products": [
+      "Diacylglycerol",
+      "Fatty acid"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "CGI-58 (ABHD5)",
+        "effect": "activator"
+      },
+      {
+        "name": "G0S2",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The first and rate-limiting step in releasing stored fat. At the surface of the lipid droplet, the lipase cuts the first fatty acid from a triacylglycerol. In hepatocytes the fatty acids freed are sent to mitochondria for β-oxidation or repackaged into lipoproteins for export. When this lipase is deficient, fat accumulates in the liver and other tissues.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:12044",
+      "keggId": "R02250"
+    },
+    "verified": false
+  },
+  {
+    "id": "carnitine-palmitoyltransferase-1",
+    "name": "Carnitine palmitoyltransferase 1",
+    "pathway": "fatty-acid-oxidation",
+    "organelle": "mitochondrion",
+    "subCompartment": "outer-membrane",
+    "equation": "Palmitoyl-CoA + carnitine ⇌ palmitoylcarnitine + CoA-SH",
+    "enzyme": {
+      "name": "Carnitine O-palmitoyltransferase 1, liver isoform",
+      "gene": "CPT1A",
+      "uniprotId": "P50416",
+      "ecNumber": "2.3.1.21"
+    },
+    "substrates": [
+      "Palmitoyl-CoA",
+      "Carnitine"
+    ],
+    "products": [
+      "Palmitoylcarnitine",
+      "CoA-SH"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Malonyl-CoA",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The gate for fat burning. Long-chain fatty acyl-CoA cannot cross the inner mitochondrial membrane, so on the outer membrane its acyl group is moved onto carnitine. This is the rate-limiting step of β-oxidation. It is blocked by malonyl-CoA, the first intermediate of fatty acid synthesis, which stops the cell from making and burning fat at the same time.",
+    "sources": {
+      "reactomeId": "R-HSA-200406",
+      "rheaId": "RHEA:12661",
+      "keggId": "R01923"
+    },
+    "verified": false
+  },
+  {
+    "id": "carnitine-palmitoyltransferase-2",
+    "name": "Carnitine palmitoyltransferase 2",
+    "pathway": "fatty-acid-oxidation",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "Palmitoylcarnitine + CoA-SH ⇌ palmitoyl-CoA + carnitine",
+    "enzyme": {
+      "name": "Carnitine O-palmitoyltransferase 2",
+      "gene": "CPT2",
+      "uniprotId": "P23786",
+      "ecNumber": "2.3.1.21"
+    },
+    "substrates": [
+      "Palmitoylcarnitine",
+      "CoA-SH"
+    ],
+    "products": [
+      "Palmitoyl-CoA",
+      "Carnitine"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Completes the carnitine shuttle. After acylcarnitine has been carried across the inner membrane by the carnitine–acylcarnitine translocase, this enzyme on the matrix side passes the acyl group back to coenzyme A. The fatty acyl-CoA is then ready for β-oxidation, and the freed carnitine returns to fetch another.",
+    "sources": {
+      "reactomeId": "R-HSA-200410",
+      "rheaId": "RHEA:12661",
+      "keggId": "R01923"
+    },
+    "verified": false
+  },
+  {
+    "id": "acyl-coa-dehydrogenase",
+    "name": "Acyl-CoA dehydrogenase",
+    "pathway": "fatty-acid-oxidation",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Acyl-CoA + FAD → trans-Δ²-enoyl-CoA + FADH₂",
+    "enzyme": {
+      "name": "Medium-chain acyl-CoA dehydrogenase (MCAD)",
+      "gene": "ACADM",
+      "uniprotId": "P11310",
+      "ecNumber": "1.3.8.7",
+      "note": "One of a family of acyl-CoA dehydrogenases with different chain-length preferences (ACADVL, ACADL, ACADM, ACADS). ACADM is listed as the representative. The FADH₂ stays bound to the enzyme; its electrons pass to the electron-transfer flavoprotein."
+    },
+    "substrates": [
+      "Acyl-CoA",
+      "FAD"
+    ],
+    "products": [
+      "trans-Δ²-Enoyl-CoA",
+      "FADH₂"
+    ],
+    "cofactors": [
+      "FAD (bound)"
+    ],
+    "regulators": [],
+    "summary": "First step of each round of the β-oxidation spiral. Two hydrogens are removed to make a double bond between carbons 2 and 3, and the electrons pass through FAD and the electron-transfer flavoprotein to ubiquinone in the respiratory chain. Deficiency of this enzyme is the most common inherited defect of fat oxidation and causes dangerous hypoglycaemia during fasting, when the body relies on fat.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:14477",
+      "keggId": "R00392"
+    },
+    "verified": false
+  },
+  {
+    "id": "enoyl-coa-hydratase",
+    "name": "Enoyl-CoA hydratase",
+    "pathway": "fatty-acid-oxidation",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "trans-Δ²-Enoyl-CoA + H₂O ⇌ L-3-hydroxyacyl-CoA",
+    "enzyme": {
+      "name": "Enoyl-CoA hydratase, mitochondrial",
+      "gene": "ECHS1",
+      "uniprotId": "P30084",
+      "ecNumber": "4.2.1.17",
+      "note": "Acts on short- and medium-chain substrates; long chains are handled by the membrane-bound mitochondrial trifunctional protein (HADHA and HADHB)."
+    },
+    "substrates": [
+      "trans-Δ²-Enoyl-CoA",
+      "H₂O"
+    ],
+    "products": [
+      "L-3-Hydroxyacyl-CoA"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Second step of the spiral. Water is added across the new double bond, placing a hydroxyl group on carbon 3. This prepares that carbon for the oxidation that follows.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:16105",
+      "keggId": "R02685"
+    },
+    "verified": false
+  },
+  {
+    "id": "hydroxyacyl-coa-dehydrogenase",
+    "name": "3-Hydroxyacyl-CoA dehydrogenase",
+    "pathway": "fatty-acid-oxidation",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "L-3-Hydroxyacyl-CoA + NAD⁺ ⇌ 3-ketoacyl-CoA + NADH + H⁺",
+    "enzyme": {
+      "name": "Hydroxyacyl-CoA dehydrogenase, mitochondrial",
+      "gene": "HADH",
+      "uniprotId": "Q16836",
+      "ecNumber": "1.1.1.35",
+      "note": "Acts on short- and medium-chain substrates; long chains are handled by the membrane-bound mitochondrial trifunctional protein (HADHA and HADHB)."
+    },
+    "substrates": [
+      "L-3-Hydroxyacyl-CoA",
+      "NAD⁺"
+    ],
+    "products": [
+      "3-Ketoacyl-CoA",
+      "NADH"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "High NADH/NAD⁺ ratio",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Third step of the spiral. The hydroxyl group is oxidised to a ketone and the electrons are captured as NADH, which feeds Complex I. The reaction depends on NAD⁺ being regenerated by the respiratory chain, so β-oxidation slows when the chain is backed up.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:22432",
+      "keggId": "R01778"
+    },
+    "verified": false
+  },
+  {
+    "id": "ketoacyl-coa-thiolase",
+    "name": "3-Ketoacyl-CoA thiolase",
+    "pathway": "fatty-acid-oxidation",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "3-Ketoacyl-CoA + CoA-SH → acetyl-CoA + acyl-CoA (two carbons shorter)",
+    "enzyme": {
+      "name": "3-Ketoacyl-CoA thiolase, mitochondrial",
+      "gene": "ACAA2",
+      "uniprotId": "P42765",
+      "ecNumber": "2.3.1.16"
+    },
+    "substrates": [
+      "3-Ketoacyl-CoA",
+      "CoA-SH"
+    ],
+    "products": [
+      "Acetyl-CoA",
+      "Acyl-CoA (two carbons shorter)"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Acetyl-CoA",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Final step of the spiral. Coenzyme A cuts off the first two carbons as acetyl-CoA, leaving a fatty acyl-CoA two carbons shorter that goes round again. Seven turns convert palmitate into eight acetyl-CoA. In the liver during fasting, much of this acetyl-CoA is turned into ketone bodies for the brain and muscle.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:21564",
+      "keggId": "R00391"
+    },
+    "verified": false
+  }
+]

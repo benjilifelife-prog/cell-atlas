@@ -1,0 +1,155 @@
+[
+  {
+    "id": "cytosolic-malate-dehydrogenase",
+    "name": "Cytosolic malate dehydrogenase",
+    "pathway": "malate-aspartate-shuttle",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Oxaloacetate + NADH + H⁺ ⇌ L-malate + NAD⁺",
+    "enzyme": {
+      "name": "Malate dehydrogenase 1 (cytoplasmic)",
+      "gene": "MDH1",
+      "uniprotId": "P40925",
+      "ecNumber": "1.1.1.37"
+    },
+    "substrates": [
+      "Oxaloacetate",
+      "NADH"
+    ],
+    "products": [
+      "L-Malate",
+      "NAD⁺"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "First step of the shuttle. NADH made by glycolysis cannot cross the inner mitochondrial membrane, so its electrons are handed to oxaloacetate to make malate, which can. This also regenerates the NAD⁺ that glycolysis needs to keep going.",
+    "sources": {
+      "reactomeId": "R-HSA-9856871",
+      "rheaId": "RHEA:21432",
+      "keggId": "R00342"
+    },
+    "verified": false
+  },
+  {
+    "id": "malate-ketoglutarate-carrier",
+    "name": "Malate/α-ketoglutarate carrier",
+    "pathway": "malate-aspartate-shuttle",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "Malate (cytosol) + α-ketoglutarate (matrix) ⇌ malate (matrix) + α-ketoglutarate (cytosol)",
+    "enzyme": {
+      "name": "Mitochondrial 2-oxoglutarate/malate carrier (OGC)",
+      "gene": "SLC25A11",
+      "uniprotId": "Q02978",
+      "ecNumber": null
+    },
+    "substrates": [
+      "Malate (cytosol)",
+      "α-Ketoglutarate (matrix)"
+    ],
+    "products": [
+      "Malate (matrix)",
+      "α-Ketoglutarate (cytosol)"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Carries malate, with its pair of electrons, into the matrix in exchange for α-ketoglutarate. Inside, mitochondrial malate dehydrogenase (the TCA cycle enzyme) re-oxidises the malate and passes the electrons to NAD⁺, which delivers them to Complex I.",
+    "sources": {
+      "reactomeId": "R-HSA-198440",
+      "rheaId": "RHEA:71587",
+      "keggId": null
+    },
+    "transport": {
+      "from": {
+        "organelle": "cytosol",
+        "subCompartment": "cytosol"
+      },
+      "to": {
+        "organelle": "mitochondrion",
+        "subCompartment": "matrix"
+      }
+    },
+    "verified": false
+  },
+  {
+    "id": "mitochondrial-aspartate-aminotransferase",
+    "name": "Mitochondrial aspartate aminotransferase",
+    "pathway": "malate-aspartate-shuttle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Oxaloacetate + glutamate ⇌ aspartate + α-ketoglutarate",
+    "enzyme": {
+      "name": "Aspartate aminotransferase, mitochondrial",
+      "gene": "GOT2",
+      "uniprotId": "P00505",
+      "ecNumber": "2.6.1.1"
+    },
+    "substrates": [
+      "Oxaloacetate",
+      "Glutamate"
+    ],
+    "products": [
+      "Aspartate",
+      "α-Ketoglutarate"
+    ],
+    "cofactors": [
+      "Pyridoxal phosphate"
+    ],
+    "regulators": [],
+    "summary": "Oxaloacetate cannot cross the inner membrane, so it is converted to aspartate, which can. The amino group comes from glutamate, leaving α-ketoglutarate to be exchanged for the next malate. This enzyme and its cytosolic twin are the transaminases measured in blood as AST, a marker of liver cell damage.",
+    "sources": {
+      "reactomeId": "R-HSA-70613",
+      "rheaId": "RHEA:21824",
+      "keggId": "R00355"
+    },
+    "verified": false
+  },
+  {
+    "id": "aspartate-glutamate-carrier",
+    "name": "Aspartate/glutamate carrier",
+    "pathway": "malate-aspartate-shuttle",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "Aspartate (matrix) + glutamate (cytosol) + H⁺ (cytosol) → aspartate (cytosol) + glutamate (matrix) + H⁺ (matrix)",
+    "enzyme": {
+      "name": "Aspartate/glutamate carrier 2 (citrin)",
+      "gene": "SLC25A13",
+      "uniprotId": "Q9UJS0",
+      "ecNumber": null
+    },
+    "substrates": [
+      "Aspartate (matrix)",
+      "Glutamate (cytosol)",
+      "H⁺ (cytosol)"
+    ],
+    "products": [
+      "Aspartate (cytosol)",
+      "Glutamate (matrix)",
+      "H⁺ (matrix)"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Ca²⁺",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Exports aspartate in exchange for glutamate plus a proton. Because the proton moves down the gradient made by the respiratory chain, this step is effectively one-way and gives the whole shuttle its direction. In the cytosol, aspartate is converted back to oxaloacetate by the cytosolic aminotransferase, completing the loop, and it also supplies aspartate to the urea cycle. Citrin is the main liver isoform; its deficiency causes citrullinaemia type II.",
+    "sources": {
+      "reactomeId": "R-HSA-372448",
+      "rheaId": "RHEA:70783",
+      "keggId": null
+    },
+    "transport": {
+      "from": {
+        "organelle": "mitochondrion",
+        "subCompartment": "matrix"
+      },
+      "to": {
+        "organelle": "cytosol",
+        "subCompartment": "cytosol"
+      }
+    },
+    "verified": false
+  }
+]

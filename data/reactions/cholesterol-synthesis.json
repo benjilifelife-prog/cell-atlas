@@ -1,0 +1,152 @@
+[
+  {
+    "id": "hmg-coa-synthase",
+    "name": "HMG-CoA synthase",
+    "pathway": "cholesterol-synthesis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Acetoacetyl-CoA + acetyl-CoA + H₂O → HMG-CoA + CoA-SH",
+    "enzyme": {
+      "name": "Hydroxymethylglutaryl-CoA synthase, cytoplasmic",
+      "gene": "HMGCS1",
+      "uniprotId": "Q01581",
+      "ecNumber": "2.3.3.10"
+    },
+    "substrates": [
+      "Acetoacetyl-CoA",
+      "Acetyl-CoA",
+      "H₂O"
+    ],
+    "products": [
+      "HMG-CoA",
+      "CoA-SH"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Cholesterol (represses expression through SREBP-2)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Builds the six-carbon HMG-CoA from three acetyl units. This cytosolic enzyme feeds cholesterol synthesis; a separate mitochondrial enzyme (HMGCS2) makes the same compound for ketone bodies. The gene is switched on by the transcription factor SREBP-2 when the cell's cholesterol is low.",
+    "sources": {
+      "reactomeId": "R-HSA-191323",
+      "rheaId": "RHEA:10188",
+      "keggId": "R01978"
+    },
+    "verified": false
+  },
+  {
+    "id": "hmg-coa-reductase",
+    "name": "HMG-CoA reductase",
+    "pathway": "cholesterol-synthesis",
+    "organelle": "smooth-er",
+    "subCompartment": "membrane",
+    "equation": "HMG-CoA + 2 NADPH + 2 H⁺ → mevalonate + 2 NADP⁺ + CoA-SH",
+    "enzyme": {
+      "name": "3-Hydroxy-3-methylglutaryl-CoA reductase",
+      "gene": "HMGCR",
+      "uniprotId": "P04035",
+      "ecNumber": "1.1.1.34",
+      "note": "Anchored in the ER membrane by eight transmembrane helices, with the catalytic domain in the cytosol."
+    },
+    "substrates": [
+      "HMG-CoA",
+      "2 NADPH"
+    ],
+    "products": [
+      "Mevalonate",
+      "2 NADP⁺",
+      "CoA-SH"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Cholesterol and oxysterols",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Statins",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "AMPK (phosphorylation)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Insulin",
+        "effect": "activator"
+      }
+    ],
+    "summary": "The rate-limiting step of cholesterol synthesis and one of the most tightly regulated enzymes in the body. When cholesterol is plentiful, less of the enzyme is made and what exists is destroyed faster; when energy is low it is switched off by phosphorylation. Statins lower blood cholesterol by blocking this enzyme, which makes liver cells take up more LDL from the blood.",
+    "sources": {
+      "reactomeId": "R-HSA-191352",
+      "rheaId": "RHEA:15989",
+      "keggId": "R02082"
+    },
+    "verified": false
+  },
+  {
+    "id": "squalene-synthase",
+    "name": "Squalene synthase",
+    "pathway": "cholesterol-synthesis",
+    "organelle": "smooth-er",
+    "subCompartment": "membrane",
+    "equation": "2 Farnesyl diphosphate + NADPH + H⁺ → squalene + 2 PPᵢ + NADP⁺",
+    "enzyme": {
+      "name": "Squalene synthase (farnesyl-diphosphate farnesyltransferase)",
+      "gene": "FDFT1",
+      "uniprotId": "P37268",
+      "ecNumber": "2.5.1.21"
+    },
+    "substrates": [
+      "2 Farnesyl diphosphate",
+      "NADPH"
+    ],
+    "products": [
+      "Squalene",
+      "2 PPᵢ",
+      "NADP⁺"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "The first step committed to sterols. Two 15-carbon farnesyl units are joined head to head to make the 30-carbon squalene. Farnesyl diphosphate can also be used for other products, such as ubiquinone, dolichol and the lipid anchors of some proteins, so this enzyme decides how much goes to cholesterol.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:32295",
+      "keggId": "R06223"
+    },
+    "verified": false
+  },
+  {
+    "id": "lanosterol-synthase",
+    "name": "Lanosterol synthase",
+    "pathway": "cholesterol-synthesis",
+    "organelle": "smooth-er",
+    "subCompartment": "membrane",
+    "equation": "(S)-2,3-Epoxysqualene → lanosterol",
+    "enzyme": {
+      "name": "Lanosterol synthase",
+      "gene": "LSS",
+      "uniprotId": "P48449",
+      "ecNumber": "5.4.99.7"
+    },
+    "substrates": [
+      "(S)-2,3-Epoxysqualene"
+    ],
+    "products": [
+      "Lanosterol"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Folds the linear squalene epoxide and closes it into the four fused rings of the steroid nucleus in a single reaction, one of the most complex carried out by any one enzyme. Lanosterol is the first sterol; about nineteen further steps in the ER trim and adjust it into cholesterol, which the liver uses for membranes, bile acids and lipoproteins.",
+    "sources": {
+      "reactomeId": "R-HSA-191366",
+      "rheaId": "RHEA:14621",
+      "keggId": "R03199"
+    },
+    "verified": false
+  }
+]

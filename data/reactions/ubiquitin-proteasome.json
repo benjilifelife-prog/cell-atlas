@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ubiquitin-activating-enzyme",
+    "name": "Ubiquitin-activating enzyme (E1)",
+    "pathway": "ubiquitin-proteasome",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Ubiquitin + ATP + E1 → E1~ubiquitin (thioester) + AMP + PPᵢ",
+    "enzyme": {
+      "name": "Ubiquitin-like modifier-activating enzyme 1",
+      "gene": "UBA1",
+      "uniprotId": "P22314",
+      "ecNumber": "6.2.1.45"
+    },
+    "substrates": [
+      "Ubiquitin",
+      "ATP"
+    ],
+    "products": [
+      "E1~ubiquitin (thioester)",
+      "AMP",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "The first step in marking a protein for destruction. E1 uses ATP to activate ubiquitin, a small 76-residue protein, and binds it through a high-energy thioester bond. The ubiquitin is then passed to one of a few dozen E2 enzymes. Almost all ubiquitin in the cell enters the system through this one enzyme.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "e3-ubiquitin-ligase",
+    "name": "E3 ubiquitin ligase",
+    "pathway": "ubiquitin-proteasome",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "E2~ubiquitin + substrate protein (lysine) → E2 + ubiquitinated protein",
+    "enzyme": {
+      "name": "E3 ubiquitin-protein ligase CHIP",
+      "gene": "STUB1",
+      "uniprotId": "Q9UNE7",
+      "ecNumber": "2.3.2.27",
+      "note": "One of several hundred E3 ligases, each recognising particular substrates. CHIP is shown as the example because it works with chaperones on misfolded proteins."
+    },
+    "substrates": [
+      "E2~ubiquitin",
+      "Substrate protein"
+    ],
+    "products": [
+      "E2",
+      "Ubiquitinated protein"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Hsp70 and Hsp90 (present the substrate)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "E3 ligases choose what gets destroyed. CHIP binds to the chaperones Hsp70 and Hsp90 and, when a protein they are holding cannot be folded, transfers ubiquitin from an E2 enzyme onto it. Repeating the reaction builds a chain of ubiquitins, which is the signal recognised by the proteasome. This links protein quality control to protein degradation.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "proteasome",
+    "name": "26S proteasome",
+    "pathway": "ubiquitin-proteasome",
+    "organelle": "cytosol",
+    "subCompartment": "proteasome",
+    "equation": "Polyubiquitinated protein + H₂O + ATP → peptides + ubiquitin + ADP + Pᵢ",
+    "enzyme": {
+      "name": "26S proteasome",
+      "gene": "PSMB5",
+      "uniprotId": "P28074",
+      "ecNumber": "3.4.25.1",
+      "note": "A 20S core of four rings, with three catalytic β subunits in each inner ring (PSMB5 chymotrypsin-like, PSMB6 caspase-like, PSMB7 trypsin-like), capped by 19S regulatory particles whose ATPases unfold the substrate. PSMB5 is listed as the representative subunit."
+    },
+    "substrates": [
+      "Polyubiquitinated protein",
+      "ATP"
+    ],
+    "products": [
+      "Peptides",
+      "Ubiquitin",
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Bortezomib",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The cell's main machine for destroying individual proteins. The caps recognise the ubiquitin chain, remove it for reuse, unfold the protein using ATP and feed it into the central chamber, where it is cut into short peptides. This removes damaged and misfolded proteins and, just as importantly, destroys regulatory proteins at the right moment, which is how the cell cycle and many signalling pathways are timed.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  }
+]

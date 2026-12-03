@@ -1,0 +1,370 @@
+[
+  {
+    "id": "glucokinase",
+    "name": "Glucokinase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Glucose + ATP → glucose 6-phosphate + ADP + H⁺",
+    "enzyme": {
+      "name": "Glucokinase (hexokinase IV)",
+      "gene": "GCK",
+      "uniprotId": "P35557",
+      "ecNumber": "2.7.1.1"
+    },
+    "substrates": [
+      "Glucose",
+      "ATP"
+    ],
+    "products": [
+      "Glucose 6-phosphate",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Glucokinase regulatory protein (GKRP)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Fructose 1-phosphate",
+        "effect": "activator"
+      },
+      {
+        "name": "Insulin (induces expression)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Traps glucose in the cell by phosphorylating it. Liver uses glucokinase rather than the hexokinases of other tissues: it has a low affinity for glucose and is not inhibited by its product, so the liver takes up glucose in proportion to the blood level after a meal and leaves it for other tissues when glucose is scarce. Glucose 6-phosphate is the branch point for glycolysis, glycogen synthesis and the pentose phosphate pathway.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17825",
+      "keggId": "R00299"
+    },
+    "verified": false
+  },
+  {
+    "id": "glucose-6-phosphate-isomerase",
+    "name": "Glucose-6-phosphate isomerase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Glucose 6-phosphate ⇌ fructose 6-phosphate",
+    "enzyme": {
+      "name": "Glucose-6-phosphate isomerase",
+      "gene": "GPI",
+      "uniprotId": "P06744",
+      "ecNumber": "5.3.1.9"
+    },
+    "substrates": [
+      "Glucose 6-phosphate"
+    ],
+    "products": [
+      "Fructose 6-phosphate"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Rearranges the aldose glucose 6-phosphate into the ketose fructose 6-phosphate. This moves the carbonyl group so that the next enzyme can add a second phosphate at carbon 1, and so that the six-carbon sugar can later be split into two three-carbon halves. The reaction is freely reversible and runs backward during gluconeogenesis.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:11816",
+      "keggId": "R00771"
+    },
+    "verified": false
+  },
+  {
+    "id": "phosphofructokinase-1",
+    "name": "Phosphofructokinase-1",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Fructose 6-phosphate + ATP → fructose 1,6-bisphosphate + ADP + H⁺",
+    "enzyme": {
+      "name": "ATP-dependent 6-phosphofructokinase, liver type",
+      "gene": "PFKL",
+      "uniprotId": "P17858",
+      "ecNumber": "2.7.1.11"
+    },
+    "substrates": [
+      "Fructose 6-phosphate",
+      "ATP"
+    ],
+    "products": [
+      "Fructose 1,6-bisphosphate",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Fructose 2,6-bisphosphate",
+        "effect": "activator"
+      },
+      {
+        "name": "AMP",
+        "effect": "activator"
+      },
+      {
+        "name": "ATP",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Citrate",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The committed step of glycolysis and its main control point. Once this second phosphate is added, the sugar is destined to be broken down. The enzyme senses the cell's energy charge: ATP and citrate slow it and AMP speeds it up. In liver the strongest activator is fructose 2,6-bisphosphate, whose level rises with insulin and falls with glucagon, which lets hormones switch the liver between burning glucose and making it.",
+    "sources": {
+      "reactomeId": "R-HSA-70467",
+      "rheaId": "RHEA:16109",
+      "keggId": "R00756"
+    },
+    "verified": false
+  },
+  {
+    "id": "aldolase",
+    "name": "Aldolase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Fructose 1,6-bisphosphate ⇌ dihydroxyacetone phosphate + glyceraldehyde 3-phosphate",
+    "enzyme": {
+      "name": "Fructose-bisphosphate aldolase B",
+      "gene": "ALDOB",
+      "uniprotId": "P05062",
+      "ecNumber": "4.1.2.13"
+    },
+    "substrates": [
+      "Fructose 1,6-bisphosphate"
+    ],
+    "products": [
+      "Dihydroxyacetone phosphate",
+      "Glyceraldehyde 3-phosphate"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Splits the six-carbon sugar into two three-carbon sugar phosphates. Liver's aldolase B also cleaves fructose 1-phosphate, which is how dietary fructose enters glycolysis; inherited deficiency of the enzyme causes hereditary fructose intolerance.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:14729",
+      "keggId": "R01068"
+    },
+    "verified": false
+  },
+  {
+    "id": "triose-phosphate-isomerase",
+    "name": "Triose-phosphate isomerase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Dihydroxyacetone phosphate ⇌ glyceraldehyde 3-phosphate",
+    "enzyme": {
+      "name": "Triosephosphate isomerase",
+      "gene": "TPI1",
+      "uniprotId": "P60174",
+      "ecNumber": "5.3.1.1"
+    },
+    "substrates": [
+      "Dihydroxyacetone phosphate"
+    ],
+    "products": [
+      "Glyceraldehyde 3-phosphate"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Converts dihydroxyacetone phosphate into glyceraldehyde 3-phosphate, so that both halves of the original glucose continue down the same path. Without it, half the energy of glucose would be stranded. It is among the fastest enzymes known, limited only by how quickly its substrate can diffuse to it.",
+    "sources": {
+      "reactomeId": "R-HSA-70454",
+      "rheaId": "RHEA:18585",
+      "keggId": "R01015"
+    },
+    "verified": false
+  },
+  {
+    "id": "glyceraldehyde-3-phosphate-dehydrogenase",
+    "name": "Glyceraldehyde-3-phosphate dehydrogenase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Glyceraldehyde 3-phosphate + NAD⁺ + Pᵢ ⇌ 1,3-bisphosphoglycerate + NADH + H⁺",
+    "enzyme": {
+      "name": "Glyceraldehyde-3-phosphate dehydrogenase",
+      "gene": "GAPDH",
+      "uniprotId": "P04406",
+      "ecNumber": "1.2.1.12"
+    },
+    "substrates": [
+      "Glyceraldehyde 3-phosphate",
+      "NAD⁺",
+      "Pᵢ"
+    ],
+    "products": [
+      "1,3-Bisphosphoglycerate",
+      "NADH"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "The only oxidation in glycolysis. The aldehyde is oxidised and the energy is captured twice over: as NADH, and as a high-energy acyl phosphate bond formed with inorganic phosphate rather than ATP. The NAD⁺ it consumes must be regenerated, by the mitochondrial shuttles when oxygen is present or by lactate dehydrogenase when it is not, or glycolysis stops.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:10300",
+      "keggId": "R01061"
+    },
+    "verified": false
+  },
+  {
+    "id": "phosphoglycerate-kinase",
+    "name": "Phosphoglycerate kinase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "1,3-Bisphosphoglycerate + ADP ⇌ 3-phosphoglycerate + ATP",
+    "enzyme": {
+      "name": "Phosphoglycerate kinase 1",
+      "gene": "PGK1",
+      "uniprotId": "P00558",
+      "ecNumber": "2.7.2.3"
+    },
+    "substrates": [
+      "1,3-Bisphosphoglycerate",
+      "ADP"
+    ],
+    "products": [
+      "3-Phosphoglycerate",
+      "ATP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "The first ATP-making step. The high-energy phosphate created in the previous step is passed directly to ADP, an example of substrate-level phosphorylation. Because each glucose gives two of these molecules, this step repays the two ATP invested at the start of the pathway.",
+    "sources": {
+      "reactomeId": "R-HSA-71850",
+      "rheaId": "RHEA:14801",
+      "keggId": "R01512"
+    },
+    "verified": false
+  },
+  {
+    "id": "phosphoglycerate-mutase",
+    "name": "Phosphoglycerate mutase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "3-Phosphoglycerate ⇌ 2-phosphoglycerate",
+    "enzyme": {
+      "name": "Phosphoglycerate mutase 1",
+      "gene": "PGAM1",
+      "uniprotId": "P18669",
+      "ecNumber": "5.4.2.11"
+    },
+    "substrates": [
+      "3-Phosphoglycerate"
+    ],
+    "products": [
+      "2-Phosphoglycerate"
+    ],
+    "cofactors": [
+      "2,3-Bisphosphoglycerate"
+    ],
+    "regulators": [],
+    "summary": "Moves the phosphate from carbon 3 to carbon 2, working through a 2,3-bisphosphoglycerate intermediate and a phosphorylated histidine in the enzyme. The shift sets up the next step, which turns a low-energy phosphate ester into a high-energy one.",
+    "sources": {
+      "reactomeId": "R-HSA-71654",
+      "rheaId": "RHEA:15901",
+      "keggId": "R01518"
+    },
+    "verified": false
+  },
+  {
+    "id": "enolase",
+    "name": "Enolase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "2-Phosphoglycerate ⇌ phosphoenolpyruvate + H₂O",
+    "enzyme": {
+      "name": "Alpha-enolase",
+      "gene": "ENO1",
+      "uniprotId": "P06733",
+      "ecNumber": "4.2.1.11"
+    },
+    "substrates": [
+      "2-Phosphoglycerate"
+    ],
+    "products": [
+      "Phosphoenolpyruvate",
+      "H₂O"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Fluoride",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Removes water from 2-phosphoglycerate. The dehydration rearranges the molecule's electrons so that the phosphate ends up on an unstable enol, giving phosphoenolpyruvate one of the highest phosphate-transfer potentials in the cell. That stored energy is cashed in at the next step.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:10164",
+      "keggId": "R00658"
+    },
+    "verified": false
+  },
+  {
+    "id": "pyruvate-kinase",
+    "name": "Pyruvate kinase",
+    "pathway": "glycolysis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Phosphoenolpyruvate + ADP + H⁺ → pyruvate + ATP",
+    "enzyme": {
+      "name": "Pyruvate kinase, liver and red-cell type",
+      "gene": "PKLR",
+      "uniprotId": "P30613",
+      "ecNumber": "2.7.1.40"
+    },
+    "substrates": [
+      "Phosphoenolpyruvate",
+      "ADP"
+    ],
+    "products": [
+      "Pyruvate",
+      "ATP"
+    ],
+    "cofactors": [
+      "Mg²⁺",
+      "K⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Fructose 1,6-bisphosphate",
+        "effect": "activator"
+      },
+      {
+        "name": "ATP",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Alanine",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Glucagon (phosphorylation by PKA)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The second ATP-making step and the last step of glycolysis, giving the pathway its net gain of two ATP per glucose. It is irreversible and tightly controlled. Fructose 1,6-bisphosphate made earlier in the pathway activates it, a feed-forward signal. In liver, glucagon causes the enzyme to be phosphorylated and switched off during fasting, so that phosphoenolpyruvate made for gluconeogenesis is not wastefully converted back to pyruvate.",
+    "sources": {
+      "reactomeId": "R-HSA-71670",
+      "rheaId": "RHEA:18157",
+      "keggId": "R00200"
+    },
+    "verified": false
+  }
+]

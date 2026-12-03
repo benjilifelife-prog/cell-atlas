@@ -1,0 +1,202 @@
+[
+  {
+    "id": "aminoacyl-trna-synthetase",
+    "name": "Aminoacyl-tRNA synthetase",
+    "pathway": "translation",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Alanine + tRNA(Ala) + ATP → alanyl-tRNA(Ala) + AMP + PPᵢ",
+    "enzyme": {
+      "name": "Alanine–tRNA ligase, cytoplasmic",
+      "gene": "AARS1",
+      "uniprotId": "P49588",
+      "ecNumber": "6.1.1.7",
+      "note": "There is one synthetase for each of the twenty amino acids. The alanine enzyme is shown as the example."
+    },
+    "substrates": [
+      "Alanine",
+      "tRNA(Ala)",
+      "ATP"
+    ],
+    "products": [
+      "Alanyl-tRNA(Ala)",
+      "AMP",
+      "PPᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺",
+      "Zn²⁺"
+    ],
+    "regulators": [],
+    "summary": "Attaches each amino acid to its matching tRNA. This is where the genetic code is actually enforced: the ribosome checks only that the tRNA's anticodon fits the mRNA, so a wrongly loaded tRNA would put the wrong amino acid into the protein. Many synthetases therefore proofread and remove incorrect amino acids. The reaction also activates the amino acid, storing the energy later used to form the peptide bond.",
+    "sources": {
+      "reactomeId": "R-HSA-379864",
+      "rheaId": "RHEA:12540",
+      "keggId": "R03038"
+    },
+    "verified": false
+  },
+  {
+    "id": "translation-initiation",
+    "name": "Translation initiation",
+    "pathway": "translation",
+    "organelle": "ribosome",
+    "subCompartment": "small-subunit",
+    "equation": "eIF2·GTP·Met-tRNAᵢ + H₂O → eIF2·GDP + Pᵢ, on recognition of the start codon",
+    "enzyme": {
+      "name": "Eukaryotic translation initiation factor 2 (eIF2)",
+      "gene": "EIF2S3",
+      "uniprotId": "P41091",
+      "ecNumber": "3.6.5.3",
+      "note": "eIF2 has three subunits (α EIF2S1, β EIF2S2, γ EIF2S3). The γ subunit binds and hydrolyses GTP and is listed as the representative."
+    },
+    "substrates": [
+      "eIF2·GTP·Met-tRNAᵢ",
+      "mRNA start codon (AUG)"
+    ],
+    "products": [
+      "Met-tRNAᵢ in the P site",
+      "eIF2·GDP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "eIF2B (exchanges GDP for GTP)",
+        "effect": "activator"
+      },
+      {
+        "name": "Phosphorylation of eIF2α by stress kinases",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Finds where the protein begins. The small ribosomal subunit, carrying the initiator tRNA bound to eIF2 and GTP, scans along the mRNA from the cap until the tRNA pairs with the AUG start codon. GTP is then hydrolysed, eIF2 leaves and the large subunit joins. Cells under stress phosphorylate eIF2 to shut down most protein synthesis within minutes.",
+    "sources": {
+      "reactomeId": "R-HSA-72697",
+      "rheaId": "RHEA:19669",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "peptidyl-transferase",
+    "name": "Peptidyl transferase",
+    "pathway": "translation",
+    "organelle": "ribosome",
+    "subCompartment": "large-subunit",
+    "equation": "Peptidyl-tRNA (P site) + aminoacyl-tRNA (A site) → tRNA (P site) + peptidyl-tRNA one residue longer (A site)",
+    "enzyme": {
+      "name": "Peptidyl transferase centre of the ribosome (28S rRNA)",
+      "gene": null,
+      "uniprotId": null,
+      "ecNumber": "2.3.2.12",
+      "note": "The catalyst is RNA, not protein: the active site is formed by the 28S ribosomal RNA of the large subunit, so there is no single gene or protein accession to list."
+    },
+    "substrates": [
+      "Peptidyl-tRNA (P site)",
+      "Aminoacyl-tRNA (A site)"
+    ],
+    "products": [
+      "Deacylated tRNA (P site)",
+      "Peptidyl-tRNA, one residue longer (A site)"
+    ],
+    "cofactors": [
+      "Mg²⁺",
+      "K⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Anisomycin",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The reaction that makes proteins. The growing chain is transferred from the tRNA in the P site onto the amino acid carried by the tRNA in the A site, forming a new peptide bond. The catalyst is the ribosomal RNA itself, which makes the ribosome a ribozyme. Each ribosome forms several bonds a second, and the liver's ribosomes together make some 10–15 g of albumin every day.",
+    "sources": {
+      "reactomeId": "R-HSA-156912",
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "translocation",
+    "name": "Translocation",
+    "pathway": "translation",
+    "organelle": "ribosome",
+    "subCompartment": "large-subunit",
+    "equation": "eEF2·GTP + H₂O → eEF2·GDP + Pᵢ, moving the mRNA and tRNAs by one codon",
+    "enzyme": {
+      "name": "Eukaryotic elongation factor 2 (eEF2)",
+      "gene": "EEF2",
+      "uniprotId": "P13639",
+      "ecNumber": "3.6.5.-"
+    },
+    "substrates": [
+      "eEF2·GTP",
+      "Ribosome with peptidyl-tRNA in the A site"
+    ],
+    "products": [
+      "eEF2·GDP",
+      "Pᵢ",
+      "Ribosome advanced by one codon"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "eEF2 kinase (phosphorylation)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Diphtheria toxin (ADP-ribosylation)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Cycloheximide",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Moves the ribosome on by exactly three nucleotides after each peptide bond. The tRNA now holding the chain shifts from the A site to the P site, the empty tRNA moves to the E site to leave, and the next codon is exposed. eEF2 drives this with GTP. Diphtheria toxin kills cells by chemically inactivating eEF2, which stops all protein synthesis.",
+    "sources": {
+      "reactomeId": "R-HSA-156915",
+      "rheaId": "RHEA:19669",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "translation-termination",
+    "name": "Translation termination",
+    "pathway": "translation",
+    "organelle": "ribosome",
+    "subCompartment": "small-subunit",
+    "equation": "Peptidyl-tRNA + H₂O → completed protein + tRNA",
+    "enzyme": {
+      "name": "Eukaryotic peptide chain release factor subunit 1 (eRF1)",
+      "gene": "ETF1",
+      "uniprotId": "P62495",
+      "ecNumber": null,
+      "note": "eRF1 recognises all three stop codons and triggers release. Its partner eRF3 (GSPT1) is a GTPase that speeds the process."
+    },
+    "substrates": [
+      "Peptidyl-tRNA at a stop codon",
+      "H₂O"
+    ],
+    "products": [
+      "Completed protein",
+      "tRNA"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Ends the protein. No tRNA matches a stop codon; instead eRF1, a protein shaped like a tRNA, enters the A site and reaches into the peptidyl transferase centre, where it causes water to cut the finished chain from its tRNA. Mutations that create a stop codon too early cause many genetic diseases, because the protein is released incomplete.",
+    "sources": {
+      "reactomeId": "R-HSA-141671",
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  }
+]

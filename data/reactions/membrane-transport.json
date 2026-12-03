@@ -1,0 +1,125 @@
+[
+  {
+    "id": "sodium-potassium-atpase",
+    "name": "Na⁺/K⁺-ATPase",
+    "pathway": "membrane-transport",
+    "organelle": "plasma-membrane",
+    "subCompartment": "sinusoidal-membrane",
+    "equation": "3 Na⁺ (cytosol) + 2 K⁺ (outside) + ATP + H₂O → 3 Na⁺ (outside) + 2 K⁺ (cytosol) + ADP + Pᵢ",
+    "enzyme": {
+      "name": "Sodium/potassium-transporting ATPase",
+      "gene": "ATP1A1",
+      "uniprotId": "P05023",
+      "ecNumber": "7.2.2.13",
+      "note": "A catalytic α subunit (ATP1A1, listed as the representative) with a β subunit (ATP1B1) and a small regulatory FXYD subunit."
+    },
+    "substrates": [
+      "3 Na⁺ (cytosol)",
+      "2 K⁺ (outside)",
+      "ATP"
+    ],
+    "products": [
+      "3 Na⁺ (outside)",
+      "2 K⁺ (cytosol)",
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Ouabain",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Digoxin",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Insulin",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Maintains the low-sodium, high-potassium interior that every animal cell depends on. Each cycle uses one ATP to move three sodium ions out and two potassium ions in. The resulting gradients set the membrane potential, control cell volume and power other transporters; in hepatocytes the sodium gradient drives the uptake of bile acids and amino acids from the blood. The pump uses a substantial share of the cell's ATP.",
+    "sources": {
+      "reactomeId": "R-HSA-936897",
+      "rheaId": "RHEA:18353",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "glucose-transporter-2",
+    "name": "Glucose transporter GLUT2",
+    "pathway": "membrane-transport",
+    "organelle": "plasma-membrane",
+    "subCompartment": "sinusoidal-membrane",
+    "equation": "Glucose (blood) ⇌ glucose (cytosol)",
+    "enzyme": {
+      "name": "Solute carrier family 2, facilitated glucose transporter member 2 (GLUT2)",
+      "gene": "SLC2A2",
+      "uniprotId": "P11168",
+      "ecNumber": null
+    },
+    "substrates": [
+      "Glucose (blood)"
+    ],
+    "products": [
+      "Glucose (cytosol)"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Lets glucose cross the hepatocyte membrane in either direction, down its concentration gradient. GLUT2 has a low affinity and high capacity and does not depend on insulin, so glucose inside the liver cell follows the blood level: the cell takes glucose up after a meal and releases it during fasting through the same transporter. Its loss causes Fanconi–Bickel syndrome.",
+    "sources": {
+      "reactomeId": "R-HSA-499981",
+      "rheaId": "RHEA:60376",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "bile-salt-export-pump",
+    "name": "Bile salt export pump",
+    "pathway": "membrane-transport",
+    "organelle": "plasma-membrane",
+    "subCompartment": "canalicular-membrane",
+    "equation": "Bile salt (cytosol) + ATP + H₂O → bile salt (bile canaliculus) + ADP + Pᵢ",
+    "enzyme": {
+      "name": "Bile salt export pump (BSEP)",
+      "gene": "ABCB11",
+      "uniprotId": "O95342",
+      "ecNumber": "7.6.2.-",
+      "note": "The Rhea ID is for taurocholate, one of several bile salts the pump carries."
+    },
+    "substrates": [
+      "Bile salt (cytosol)",
+      "ATP"
+    ],
+    "products": [
+      "Bile salt (bile canaliculus)",
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "FXR (induces expression when bile acids rise)",
+        "effect": "activator"
+      },
+      {
+        "name": "Cyclosporin A",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Pumps bile salts out of the hepatocyte into the bile canaliculus against a steep concentration gradient. This is the rate-limiting step of bile formation and the main force that draws water into bile. Bile salts are needed in the gut to absorb fats and fat-soluble vitamins, and they are toxic if they build up in the liver; inherited loss of the pump causes progressive familial intrahepatic cholestasis type 2.",
+    "sources": {
+      "reactomeId": "R-HSA-193362",
+      "rheaId": "RHEA:50052",
+      "keggId": null
+    },
+    "verified": false
+  }
+]

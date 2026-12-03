@@ -1,0 +1,186 @@
+[
+  {
+    "id": "citrate-carrier",
+    "name": "Citrate carrier",
+    "pathway": "fatty-acid-synthesis",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "Citrate (matrix) + malate (cytosol) ⇌ citrate (cytosol) + malate (matrix)",
+    "enzyme": {
+      "name": "Mitochondrial citrate carrier (tricarboxylate transport protein)",
+      "gene": "SLC25A1",
+      "uniprotId": "P53007",
+      "ecNumber": null
+    },
+    "substrates": [
+      "Citrate (matrix)",
+      "Malate (cytosol)"
+    ],
+    "products": [
+      "Citrate (cytosol)",
+      "Malate (matrix)"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Acetyl-CoA is made inside mitochondria, but fatty acids and cholesterol are made in the cytosol, and acetyl-CoA cannot cross the inner membrane. Instead it leaves as citrate, in exchange for malate. Citrate is exported when the cell is well fed and the TCA cycle is backed up, which makes it a signal of plenty as well as a carbon carrier.",
+    "sources": {
+      "reactomeId": "R-HSA-75849",
+      "rheaId": "RHEA:72483",
+      "keggId": null
+    },
+    "transport": {
+      "from": {
+        "organelle": "mitochondrion",
+        "subCompartment": "matrix"
+      },
+      "to": {
+        "organelle": "cytosol",
+        "subCompartment": "cytosol"
+      }
+    },
+    "verified": false
+  },
+  {
+    "id": "atp-citrate-lyase",
+    "name": "ATP-citrate lyase",
+    "pathway": "fatty-acid-synthesis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Citrate + ATP + CoA-SH → acetyl-CoA + oxaloacetate + ADP + Pᵢ",
+    "enzyme": {
+      "name": "ATP-citrate synthase (ATP-citrate lyase)",
+      "gene": "ACLY",
+      "uniprotId": "P53396",
+      "ecNumber": "2.3.3.8"
+    },
+    "substrates": [
+      "Citrate",
+      "ATP",
+      "CoA-SH"
+    ],
+    "products": [
+      "Acetyl-CoA",
+      "Oxaloacetate",
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Insulin (phosphorylation by Akt)",
+        "effect": "activator"
+      },
+      {
+        "name": "Bempedoic acid",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Regenerates acetyl-CoA in the cytosol from exported citrate, at the cost of one ATP. This is the source of the two-carbon units for both fatty acid and cholesterol synthesis. The oxaloacetate left over is reduced to malate and returned to the mitochondrion.",
+    "sources": {
+      "reactomeId": "R-HSA-75848",
+      "rheaId": "RHEA:21160",
+      "keggId": "R00352"
+    },
+    "verified": false
+  },
+  {
+    "id": "acetyl-coa-carboxylase",
+    "name": "Acetyl-CoA carboxylase",
+    "pathway": "fatty-acid-synthesis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Acetyl-CoA + HCO₃⁻ + ATP → malonyl-CoA + ADP + Pᵢ",
+    "enzyme": {
+      "name": "Acetyl-CoA carboxylase 1",
+      "gene": "ACACA",
+      "uniprotId": "Q13085",
+      "ecNumber": "6.4.1.2"
+    },
+    "substrates": [
+      "Acetyl-CoA",
+      "HCO₃⁻",
+      "ATP"
+    ],
+    "products": [
+      "Malonyl-CoA",
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Biotin"
+    ],
+    "regulators": [
+      {
+        "name": "Citrate",
+        "effect": "activator"
+      },
+      {
+        "name": "Insulin",
+        "effect": "activator"
+      },
+      {
+        "name": "Palmitoyl-CoA",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "AMPK (phosphorylation)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Glucagon",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The committed and rate-limiting step of fatty acid synthesis. Citrate activates the enzyme by making it polymerise, the end product palmitoyl-CoA inhibits it, and AMP-activated protein kinase switches it off when energy is low. The malonyl-CoA it makes is also the signal that blocks carnitine palmitoyltransferase 1, so turning on fat synthesis automatically turns off fat burning.",
+    "sources": {
+      "reactomeId": "R-HSA-200555",
+      "rheaId": "RHEA:11308",
+      "keggId": "R00742"
+    },
+    "verified": false
+  },
+  {
+    "id": "fatty-acid-synthase",
+    "name": "Fatty acid synthase",
+    "pathway": "fatty-acid-synthesis",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Acetyl-CoA + 7 malonyl-CoA + 14 NADPH + 14 H⁺ → palmitate + 7 CO₂ + 8 CoA-SH + 14 NADP⁺ + 6 H₂O",
+    "enzyme": {
+      "name": "Fatty acid synthase",
+      "gene": "FASN",
+      "uniprotId": "P49327",
+      "ecNumber": "2.3.1.85",
+      "note": "A single polypeptide that works as a homodimer and carries all seven activities; EC 2.3.1.85 describes the overall reaction."
+    },
+    "substrates": [
+      "Acetyl-CoA",
+      "7 Malonyl-CoA",
+      "14 NADPH"
+    ],
+    "products": [
+      "Palmitate",
+      "7 CO₂",
+      "8 CoA-SH",
+      "14 NADP⁺"
+    ],
+    "cofactors": [
+      "4′-Phosphopantetheine (on the acyl carrier domain)"
+    ],
+    "regulators": [
+      {
+        "name": "Insulin (induces expression)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "One very large enzyme with seven catalytic activities builds the 16-carbon fatty acid palmitate. The growing chain stays attached to the enzyme's acyl carrier domain and is lengthened two carbons at a time, each round using one malonyl-CoA and two NADPH. The NADPH comes largely from the pentose phosphate pathway. In liver, the fatty acids made are packaged into triglycerides and exported in VLDL.",
+    "sources": {
+      "reactomeId": "R-HSA-75872",
+      "rheaId": null,
+      "keggId": "R05188"
+    },
+    "verified": false
+  }
+]

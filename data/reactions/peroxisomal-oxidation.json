@@ -1,0 +1,139 @@
+[
+  {
+    "id": "acyl-coa-oxidase",
+    "name": "Acyl-CoA oxidase",
+    "pathway": "peroxisomal-oxidation",
+    "organelle": "peroxisome",
+    "subCompartment": "matrix",
+    "equation": "Very-long-chain acyl-CoA + O₂ → trans-Δ²-enoyl-CoA + H₂O₂",
+    "enzyme": {
+      "name": "Peroxisomal acyl-CoA oxidase 1",
+      "gene": "ACOX1",
+      "uniprotId": "Q15067",
+      "ecNumber": "1.3.3.6",
+      "note": "The Reactome ID is for one example substrate, the 26-carbon hexacosanoyl-CoA."
+    },
+    "substrates": [
+      "Very-long-chain acyl-CoA",
+      "O₂"
+    ],
+    "products": [
+      "trans-Δ²-Enoyl-CoA",
+      "H₂O₂"
+    ],
+    "cofactors": [
+      "FAD"
+    ],
+    "regulators": [
+      {
+        "name": "PPARα (induces expression)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "First step of peroxisomal β-oxidation. Unlike the mitochondrial enzyme, it hands the electrons straight to oxygen, making hydrogen peroxide instead of feeding the respiratory chain, so no ATP is made at this step. Peroxisomes handle the very-long-chain and branched fatty acids that mitochondria cannot, shortening them until they can be passed on to mitochondria.",
+    "sources": {
+      "reactomeId": "R-HSA-390256",
+      "rheaId": "RHEA:38959",
+      "keggId": "R00388"
+    },
+    "verified": false
+  },
+  {
+    "id": "d-bifunctional-protein",
+    "name": "D-bifunctional protein",
+    "pathway": "peroxisomal-oxidation",
+    "organelle": "peroxisome",
+    "subCompartment": "matrix",
+    "equation": "trans-Δ²-Enoyl-CoA + H₂O + NAD⁺ → 3-ketoacyl-CoA + NADH + H⁺",
+    "enzyme": {
+      "name": "Peroxisomal multifunctional enzyme type 2",
+      "gene": "HSD17B4",
+      "uniprotId": "P51659",
+      "ecNumber": "4.2.1.119",
+      "note": "One protein carries out two consecutive steps through a D-3-hydroxyacyl-CoA intermediate: hydration (EC 4.2.1.119) and dehydrogenation. The EC number listed is for the first."
+    },
+    "substrates": [
+      "trans-Δ²-Enoyl-CoA",
+      "H₂O",
+      "NAD⁺"
+    ],
+    "products": [
+      "3-Ketoacyl-CoA",
+      "NADH"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Carries out the second and third steps of peroxisomal β-oxidation in one protein: water is added across the double bond and the resulting hydroxyl group is oxidised to a ketone. Deficiency is one of the more common peroxisomal disorders and causes severe neurological disease from birth.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "peroxisomal-thiolase",
+    "name": "Peroxisomal thiolase",
+    "pathway": "peroxisomal-oxidation",
+    "organelle": "peroxisome",
+    "subCompartment": "matrix",
+    "equation": "3-Ketoacyl-CoA + CoA-SH → acetyl-CoA + acyl-CoA (two carbons shorter)",
+    "enzyme": {
+      "name": "3-Ketoacyl-CoA thiolase, peroxisomal",
+      "gene": "ACAA1",
+      "uniprotId": "P09110",
+      "ecNumber": "2.3.1.16",
+      "note": "The Reactome ID is for one example substrate, 3-ketohexacosanoyl-CoA."
+    },
+    "substrates": [
+      "3-Ketoacyl-CoA",
+      "CoA-SH"
+    ],
+    "products": [
+      "Acetyl-CoA",
+      "Acyl-CoA (two carbons shorter)"
+    ],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Releases acetyl-CoA and a fatty acyl-CoA two carbons shorter. After a few rounds the shortened chain is exported, as a carnitine ester, to mitochondria to be oxidised completely. The acetyl-CoA can leave the same way or be used within the peroxisome.",
+    "sources": {
+      "reactomeId": "R-HSA-390250",
+      "rheaId": "RHEA:21564",
+      "keggId": "R00391"
+    },
+    "verified": false
+  },
+  {
+    "id": "catalase",
+    "name": "Catalase",
+    "pathway": "peroxisomal-oxidation",
+    "organelle": "peroxisome",
+    "subCompartment": "matrix",
+    "equation": "2 H₂O₂ → 2 H₂O + O₂",
+    "enzyme": {
+      "name": "Catalase",
+      "gene": "CAT",
+      "uniprotId": "P04040",
+      "ecNumber": "1.11.1.6"
+    },
+    "substrates": [
+      "2 H₂O₂"
+    ],
+    "products": [
+      "2 H₂O",
+      "O₂"
+    ],
+    "cofactors": [
+      "Heme",
+      "NADPH (bound)"
+    ],
+    "regulators": [],
+    "summary": "Destroys the hydrogen peroxide made by the peroxisome's oxidases before it can escape and damage the cell. It is one of the fastest enzymes known, each molecule breaking down millions of peroxide molecules per second. Catalase is the most abundant protein in liver peroxisomes, and it can also use peroxide to oxidise other molecules, including some of the ethanol the liver handles.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:20309",
+      "keggId": "R00009"
+    },
+    "verified": false
+  }
+]
