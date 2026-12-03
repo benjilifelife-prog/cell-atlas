@@ -8,7 +8,7 @@ export function Nucleolus() {
 
   return (
     <Selectable id="nucleolus" center={center.toArray()} radius={radius * 1.2} visibleWith={['nucleus']}>
-      <mesh position={center}>
+      <mesh position={center} castShadow receiveShadow>
         <icosahedronGeometry args={[radius, 4]} />
         <OrganelleMaterial color={palette.nucleolus} roughness={0.9} />
       </mesh>

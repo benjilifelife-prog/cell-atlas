@@ -58,5 +58,30 @@
     "id": "cytoskeleton",
     "name": "Cytoskeleton",
     "description": "Network of protein filaments. Microtubules radiating from the centrosome act as tracks for vesicle and organelle transport, actin filaments support the cell cortex, and intermediate filaments give mechanical strength."
+  },
+  {
+    "id": "centrosome",
+    "name": "Centrosome",
+    "description": "The cell's main microtubule-organising centre: a pair of centrioles set at right angles, surrounded by pericentriolar material from which microtubules grow. It duplicates once per cell cycle and forms the two poles of the mitotic spindle."
+  },
+  {
+    "id": "endosome",
+    "name": "Endosomes",
+    "description": "Sorting stations of the endocytic pathway. Material taken up at the plasma membrane arrives in early endosomes, where receptors such as the LDL and transferrin receptors are recycled to the surface; the remaining cargo passes through late endosomes to lysosomes for degradation."
+  },
+  {
+    "id": "vesicle",
+    "name": "Transport vesicles",
+    "description": "Small membrane carriers that bud from one compartment and fuse with another. COPII vesicles carry new proteins from the ER to the Golgi, COPI vesicles return escaped ER proteins, and secretory vesicles deliver albumin, lipoproteins and membrane proteins to the cell surface."
+  },
+  {
+    "id": "lipid-droplet",
+    "name": "Lipid droplet",
+    "description": "Store of triglycerides and cholesteryl esters, wrapped in a phospholipid monolayer rather than a bilayer. Droplets form at the ER; hepatocytes draw on them for β-oxidation and VLDL assembly, and they enlarge and multiply in fatty liver."
+  },
+  {
+    "id": "glycogen",
+    "name": "Glycogen granules",
+    "description": "Branched glucose polymer stored as small particles that cluster into rosettes, usually among the smooth ER. The liver builds glycogen after a meal and breaks it down between meals to keep blood glucose steady."
   }
 ]

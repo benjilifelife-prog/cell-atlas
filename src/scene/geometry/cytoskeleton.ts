@@ -11,10 +11,11 @@ const ACTIN_HALF_LENGTH = 0.8
 // Fraction of the cell size at which filament tips and the actin cortex sit.
 const CORTEX_SCALE = 0.955
 
-function centrioles(at: Vector3): BufferGeometry[] {
-  const first = new CylinderGeometry(0.1, 0.1, 0.42, 10).translate(at.x, at.y, at.z)
-  const second = new CylinderGeometry(0.1, 0.1, 0.42, 10).rotateZ(Math.PI / 2).translate(at.x + 0.3, at.y, at.z + 0.12)
-  return [first, second]
+/** The centrosome's pair of centrioles, at right angles to each other, centred on the origin. */
+export function buildCentrioles(): BufferGeometry {
+  const mother = new CylinderGeometry(0.11, 0.11, 0.42, 12).translate(-0.12, 0, 0)
+  const daughter = new CylinderGeometry(0.11, 0.11, 0.42, 12).rotateZ(Math.PI / 2).translate(0.2, 0, 0.14)
+  return mergeParts([mother, daughter])
 }
 
 /**
@@ -30,7 +31,7 @@ export function buildMicrotubules(
 ): BufferGeometry {
   const rng = mulberry32(seed)
   const outward = centrosome.clone().normalize()
-  const parts: BufferGeometry[] = centrioles(centrosome)
+  const parts: BufferGeometry[] = []
 
   let made = 0
   while (made < MICROTUBULE_COUNT) {

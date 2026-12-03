@@ -2,13 +2,13 @@ import { useMemo } from 'react'
 import { CapsuleGeometry } from 'three'
 import { mitochondria } from '../cellLayout'
 import { palette } from '../palette'
-import { OrganelleBodies } from './OrganelleBodies'
+import { InstancedOrganelles } from './InstancedOrganelles'
 
 const BEND = 0.14
 
-/** Capsule along y, bowed slightly into the familiar bean shape. */
+/** Capsule along y (radius 0.4, 1-unit mid-section), bowed slightly into a bean shape. */
 function createMitochondrionGeometry() {
-  const geometry = new CapsuleGeometry(0.36, 1, 8, 20, 8)
+  const geometry = new CapsuleGeometry(0.4, 1, 8, 20, 8)
   const position = geometry.attributes.position
   for (let i = 0; i < position.count; i++) {
     const y = position.getY(i)
@@ -19,5 +19,7 @@ function createMitochondrionGeometry() {
 
 export function Mitochondria() {
   const geometry = useMemo(createMitochondrionGeometry, [])
-  return <OrganelleBodies id="mitochondrion" bodies={mitochondria} geometry={geometry} color={palette.mitochondrion} />
+  return (
+    <InstancedOrganelles id="mitochondrion" bodies={mitochondria} geometry={geometry} color={palette.mitochondrion} />
+  )
 }

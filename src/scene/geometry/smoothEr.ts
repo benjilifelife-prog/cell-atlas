@@ -1,51 +1,62 @@
-import { type BufferGeometry, CatmullRomCurve3, SphereGeometry, TubeGeometry, Vector3 } from 'three'
+import { type BufferGeometry, QuadraticBezierCurve3, SphereGeometry, TubeGeometry, Vector3 } from 'three'
 import { mergeParts } from './parametric'
-import { mulberry32, randomUnitVector } from './seededRandom'
+import { mulberry32, randomUnitVector, type Rng } from './seededRandom'
 
-const TUBE_COUNT = 22
-const TUBE_RADIUS = 0.13
-const STEP = 0.9
+interface Zone {
+  center: Vector3
+  radius: number
+}
 
-function endCap(at: Vector3): BufferGeometry {
-  return new SphereGeometry(TUBE_RADIUS, 8, 6).translate(at.x, at.y, at.z)
+const TUBE_RADIUS = 0.075
+const JUNCTION_RADIUS = 0.1
+const JUNCTIONS_PER_UNIT_VOLUME = 1.3
+const MIN_JUNCTION_SPACING = 0.55
+const LINKS_PER_JUNCTION = 3
+
+/** Junction points spread through a zone, no two closer than the minimum spacing. */
+function scatterJunctions(zone: Zone, rng: Rng, allowed: (p: Vector3) => boolean): Vector3[] {
+  const target = Math.round((4 / 3) * Math.PI * zone.radius ** 3 * JUNCTIONS_PER_UNIT_VOLUME)
+  const junctions: Vector3[] = []
+  for (let attempt = 0; junctions.length < target && attempt < target * 30; attempt++) {
+    const p = zone.center.clone().addScaledVector(randomUnitVector(rng), zone.radius * Math.cbrt(rng()))
+    if (!allowed(p) || junctions.some((other) => other.distanceTo(p) < MIN_JUNCTION_SPACING)) continue
+    junctions.push(p)
+  }
+  return junctions
 }
 
 /**
- * Smooth ER as a branching tubular network: random walks confined to a sphere, where
- * most new tubules start from a point on an existing one.
+ * Smooth ER as a polygonal network of tubules: junctions scattered through each zone,
+ * each joined to its nearest neighbours by a slightly bowed tubule.
  */
-export function buildSmoothEr(center: Vector3, regionRadius: number, seed = 23): BufferGeometry {
+export function buildSmoothEr(zones: Zone[], allowed: (p: Vector3) => boolean, seed = 23): BufferGeometry {
   const rng = mulberry32(seed)
-  const junctions: Vector3[] = []
   const parts: BufferGeometry[] = []
 
-  for (let t = 0; t < TUBE_COUNT; t++) {
-    const branches = junctions.length > 0 && rng() < 0.6
-    let current = branches
-      ? junctions[Math.floor(rng() * junctions.length)].clone()
-      : center.clone().addScaledVector(randomUnitVector(rng), regionRadius * 0.8 * Math.cbrt(rng()))
-    const direction = randomUnitVector(rng)
-    const points = [current.clone()]
+  for (const zone of zones) {
+    const junctions = scatterJunctions(zone, rng, allowed)
+    const linked = new Set<string>()
 
-    const steps = 4 + Math.floor(rng() * 4)
-    for (let s = 0; s < steps; s++) {
-      direction.addScaledVector(randomUnitVector(rng), 0.9).normalize()
-      let next = current.clone().addScaledVector(direction, STEP)
-      if (next.distanceTo(center) > regionRadius) {
-        // Leaving the region: turn back toward its centre.
-        direction.copy(center).sub(current).normalize()
-        next = current.clone().addScaledVector(direction, STEP)
+    junctions.forEach((junction, i) => {
+      parts.push(new SphereGeometry(JUNCTION_RADIUS, 8, 6).translate(junction.x, junction.y, junction.z))
+
+      const nearest = junctions
+        .map((other, j) => ({ j, distance: other.distanceTo(junction) }))
+        .filter(({ j }) => j !== i)
+        .sort((a, b) => a.distance - b.distance)
+        .slice(0, LINKS_PER_JUNCTION)
+
+      for (const { j, distance } of nearest) {
+        const key = i < j ? `${i}-${j}` : `${j}-${i}`
+        if (linked.has(key)) continue
+        linked.add(key)
+        const bow = junction
+          .clone()
+          .lerp(junctions[j], 0.5)
+          .addScaledVector(randomUnitVector(rng), distance * 0.18)
+        parts.push(new TubeGeometry(new QuadraticBezierCurve3(junction, bow, junctions[j]), 6, TUBE_RADIUS, 6))
       }
-      current = next
-      points.push(current.clone())
-      junctions.push(current.clone())
-    }
-
-    parts.push(
-      new TubeGeometry(new CatmullRomCurve3(points), points.length * 8, TUBE_RADIUS, 8),
-      endCap(points[0]),
-      endCap(points[points.length - 1]),
-    )
+    })
   }
 
   return mergeParts(parts)

@@ -1,22 +1,23 @@
 import { useMemo } from 'react'
 import { DoubleSide } from 'three'
-import { labelAnchors, ROUGH_ER } from '../cellLayout'
+import { ER_STACK_SPACING, erStacks, labelAnchors, PERINUCLEAR_ER } from '../cellLayout'
 import { buildRoughEr } from '../geometry/roughEr'
-import { detailPalette, palette } from '../palette'
+import { palette } from '../palette'
 import { Selectable } from '../Selectable'
 import { InstancedSpheres } from './InstancedSpheres'
 import { OrganelleMaterial } from './OrganelleMaterial'
 
 export function RoughER() {
-  const { geometry, ribosomes } = useMemo(() => buildRoughEr(ROUGH_ER), [])
+  const { geometry, ribosomes } = useMemo(() => buildRoughEr(PERINUCLEAR_ER, erStacks, ER_STACK_SPACING), [])
   const { center, radius } = labelAnchors['rough-er'].focus
 
   return (
-    <Selectable id="rough-er" center={center} radius={radius}>
-      <mesh geometry={geometry}>
+    <Selectable id="rough-er" center={center} radius={radius} focusAtHit>
+      <mesh geometry={geometry} castShadow receiveShadow>
         <OrganelleMaterial color={palette['rough-er']} side={DoubleSide} />
       </mesh>
-      <InstancedSpheres points={ribosomes} radius={0.05} color={detailPalette.boundRibosome} />
+      {/* Same colour as the free ribosomes: they are the same particle, bound to the membrane. */}
+      <InstancedSpheres points={ribosomes} radius={0.055} color={palette.ribosome} />
     </Selectable>
   )
 }

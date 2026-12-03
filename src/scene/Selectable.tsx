@@ -1,26 +1,40 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { type ReactNode, useRef } from 'react'
 import { type Group, type Material, MathUtils, Mesh, MeshStandardMaterial } from 'three'
-import { useAtlasStore, type Vec3 } from '../state/useAtlasStore'
+import { type FocusTarget, useAtlasStore, type Vec3 } from '../state/useAtlasStore'
+import type { Body } from './cellLayout'
 
-const FADED_OPACITY = 0.05
+// Blending happens in linear light, where 0.008 reads as a faint ghost (about 8% on screen).
+const FADED_OPACITY = 0.008
 const FADE_SPEED = 5
 const HOVER_EMISSIVE = 0.45
 // A press that moved further than this (px) was an orbit drag, not a click.
 const CLICK_DRAG_TOLERANCE = 4
 
-interface SelectableProps {
-  id: string
+interface SingleProps {
   instance?: number
   center: Vec3
   radius: number
+  /** Focus on the point that was clicked instead of `center`. */
+  focusAtHit?: boolean
+  instances?: undefined
+}
+
+interface InstancedProps {
+  /**
+   * The children are one InstancedMesh with a copy per body. Pointer events then target
+   * the copy under the pointer, and the caller draws the hover and focus states itself.
+   */
+  instances: Body[]
+}
+
+type SelectableProps = (SingleProps | InstancedProps) & {
+  id: string
   /**
    * Shell-like structures (plasma membrane, cytosol) surround everything else, so they
    * give way to any discrete organelle under the pointer.
    */
   envelope?: boolean
-  /** Focus on the point that was clicked instead of `center`. */
-  focusAtHit?: boolean
   /** Ids of organelles whose focused view should keep this one visible too. */
   visibleWith?: string[]
   children: ReactNode
@@ -62,28 +76,30 @@ function applyAppearance(material: Material, fade: number, highlighted: boolean)
  * Makes its children one clickable organelle: hover highlights it, click flies the
  * camera to it, and it fades out while a different organelle is focused.
  */
-export function Selectable({
-  id,
-  instance = 0,
-  center,
-  radius,
-  envelope = false,
-  focusAtHit = false,
-  visibleWith,
-  children,
-}: SelectableProps) {
+export function Selectable(props: SelectableProps) {
+  const { id, envelope = false, visibleWith, children } = props
   const group = useRef<Group>(null)
   const applied = useRef({ fade: 1, highlighted: false })
+
+  // Which copy an event is about. For a single organelle that is always the same one.
+  const targetOf = (event: ThreeEvent<MouseEvent>): FocusTarget | null => {
+    if (props.instances) {
+      const body = event.instanceId === undefined ? undefined : props.instances[event.instanceId]
+      return body ? { organelleId: id, instance: event.instanceId!, center: body.position.toArray(), radius: body.radius } : null
+    }
+    const center = props.focusAtHit ? event.point.toArray() : props.center
+    return { organelleId: id, instance: props.instance ?? 0, center, radius: props.radius }
+  }
+
+  const isThisOne = (target: { organelleId: string; instance: number } | null) =>
+    target?.organelleId === id && !props.instances && target.instance === (props.instance ?? 0)
 
   useFrame((_, delta) => {
     if (!group.current) return
     const { focus, hovered } = useAtlasStore.getState()
-    const shown =
-      !focus ||
-      (focus.organelleId === id && focus.instance === instance) ||
-      (visibleWith?.includes(focus.organelleId) ?? false)
+    const shown = !focus || isThisOne(focus) || (visibleWith?.includes(focus.organelleId) ?? false)
     const target = shown ? 1 : FADED_OPACITY
-    const highlighted = hovered?.organelleId === id && hovered.instance === instance
+    const highlighted = isThisOne(hovered)
     const previous = applied.current
     if (previous.fade === target && previous.highlighted === highlighted) return
 
@@ -92,6 +108,9 @@ export function Selectable({
     applied.current = { fade, highlighted }
     group.current.traverse((object) => {
       if (!(object instanceof Mesh)) return
+      // A ghosted organelle should not keep throwing a solid shadow.
+      const castsShadow: boolean = (object.userData.castsShadow ??= object.castShadow)
+      object.castShadow = castsShadow && fade > 0.5
       const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
       for (const material of materials) applyAppearance(material, fade, highlighted)
     })
@@ -107,21 +126,25 @@ export function Selectable({
   const handlePointerMove = (event: ThreeEvent<PointerEvent>) => {
     const { focus, setHovered } = useAtlasStore.getState()
     if (focus || yieldsToOrganelle(event)) return
+    const target = targetOf(event)
+    if (!target) return
     event.stopPropagation()
-    setHovered({ organelleId: id, instance })
+    setHovered({ organelleId: id, instance: target.instance })
   }
 
   const handlePointerOut = () => {
     const { hovered, setHovered } = useAtlasStore.getState()
-    if (hovered?.organelleId === id && hovered.instance === instance) setHovered(null)
+    if (hovered?.organelleId === id && (props.instances || isThisOne(hovered))) setHovered(null)
   }
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     if (event.delta > CLICK_DRAG_TOLERANCE) return
     const { focus, focusOn } = useAtlasStore.getState()
     if (focus || yieldsToOrganelle(event)) return
+    const target = targetOf(event)
+    if (!target) return
     event.stopPropagation()
-    focusOn({ organelleId: id, instance, center: focusAtHit ? event.point.toArray() : center, radius })
+    focusOn(target)
   }
 
   const userData: SelectableData = { selectable: true, envelope }
