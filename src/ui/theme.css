@@ -1716,3 +1716,111 @@ h4 {
   width: 180px;
   accent-color: var(--accent);
 }
+
+/* The panel for a view that replaces the cell. It stands where the sidebar does. */
+.view-panel {
+  top: 68px;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 14px 14px 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.view-panel h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.timeline .step-button {
+  flex: none;
+  width: 76px;
+  padding: 6px 0;
+  text-align: center;
+}
+
+.timeline input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent-2);
+}
+
+.stage-notes {
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  color: #cfd6f6;
+}
+
+.stage-notes p {
+  margin: 0;
+}
+
+.stage-notes strong {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.stage-notes .is-microtubule {
+  color: #7dffb0;
+}
+
+.stage-notes .is-actin {
+  color: #ff9fb0;
+}
+
+/* A plain label pinned to something in a scene. */
+.scene-label {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  color: var(--text);
+  background: rgba(9, 12, 28, 0.78);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.view-intro {
+  margin: 0;
+  font-size: 13px;
+  color: #cfd6f6;
+}
+
+.lab-tabs .swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.view-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.view-actions .step-button {
+  padding: 7px 14px;
+  text-align: center;
+}

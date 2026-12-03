@@ -1,8 +1,9 @@
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { type Control, type Drug, lab, type LabScene } from '../labs/labData'
 import { labReadout, useLabStore } from '../labs/useLabStore'
 import { MOTOR_SLOWDOWN } from '../scene/labs/MotorLab'
 import { useAtlasStore } from '../state/useAtlasStore'
+import { useBottomInset } from './useBottomInset'
 
 const SCENES: LabScene[] = ['microtubule', 'actin', 'motors']
 const REFRESH_MS = 200
@@ -224,23 +225,8 @@ export function LabPanel() {
     const timer = setInterval(() => refresh((n) => n + 1), REFRESH_MS)
     return () => clearInterval(timer)
   }, [open])
-  // Tell the camera how much of the view the panel covers, so the experiment stays above it.
   const panel = useRef<HTMLElement>(null)
-  const setBottomInset = useAtlasStore((state) => state.setBottomInset)
-  useLayoutEffect(() => {
-    const element = panel.current
-    if (!element) return
-    const measure = () => setBottomInset(window.innerHeight - element.getBoundingClientRect().top)
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(element)
-    window.addEventListener('resize', measure)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', measure)
-      setBottomInset(0)
-    }
-  }, [open, setBottomInset])
+  useBottomInset(panel, open)
   if (!open) return null
 
   return (

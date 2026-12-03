@@ -46,28 +46,32 @@ export function Toolbar() {
         </button>
       )}
       {/* The cell's metabolic state: click one to apply it, click it again to return to neutral. */}
-      <div className="segmented" role="group" aria-label="Metabolic state" hidden={!inCell}>
-        {study.states.map((state) => (
-          <button
-            key={state.id}
-            type="button"
-            className={metabolicState === state.id ? 'is-on' : ''}
-            aria-pressed={metabolicState === state.id}
-            title={`${state.signal}. ${state.description}`}
-            onClick={() => setMetabolicState(metabolicState === state.id ? null : state.id)}
-          >
-            {state.name}
-          </button>
-        ))}
-      </div>
+      {inCell && (
+        <div className="segmented" role="group" aria-label="Metabolic state">
+          {study.states.map((state) => (
+            <button
+              key={state.id}
+              type="button"
+              className={metabolicState === state.id ? 'is-on' : ''}
+              aria-pressed={metabolicState === state.id}
+              title={`${state.signal}. ${state.description}`}
+              onClick={() => setMetabolicState(metabolicState === state.id ? null : state.id)}
+            >
+              {state.name}
+            </button>
+          ))}
+        </div>
+      )}
       <label className="toolbar-toggle">
         <input type="checkbox" checked={motion} onChange={toggleMotion} />
         Motion
       </label>
-      <label className="toolbar-toggle" hidden={!inCell}>
-        <input type="checkbox" checked={showLabels} onChange={toggleLabels} />
-        Labels
-      </label>
+      {inCell && (
+        <label className="toolbar-toggle">
+          <input type="checkbox" checked={showLabels} onChange={toggleLabels} />
+          Labels
+        </label>
+      )}
     </div>
   )
 }

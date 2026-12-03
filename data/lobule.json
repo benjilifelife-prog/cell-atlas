@@ -1,0 +1,107 @@
+{
+  "intro": "The liver is built of about a million lobules like this one, each roughly a millimetre across. Blood enters at the corners, from branches of the portal vein and the hepatic artery, and seeps inward between plates of hepatocytes to the central vein. Bile flows the other way, outward to the bile ducts. A hepatocyte's position along that route decides which jobs it does: this division of labour is called zonation.",
+  "note": "Drawn as a tidy hexagon three cells deep. Real lobules are irregular, and in human liver their borders are hard to see. The gradients are qualitative.",
+  "labels": {
+    "centralVein": "Central vein",
+    "portalTriad": "Portal triad: portal vein, hepatic artery, bile duct",
+    "periportal": "Zone 1 (periportal)",
+    "pericentral": "Zone 3 (pericentral)",
+    "you": "One hepatocyte: the cell in the atlas"
+  },
+  "flows": [
+    {
+      "id": "blood",
+      "name": "Blood",
+      "color": "#ff4d5e",
+      "description": "Flows inward through the sinusoids, losing oxygen and nutrients to the hepatocytes it passes."
+    },
+    {
+      "id": "bile",
+      "name": "Bile",
+      "color": "#7dff8a",
+      "description": "Secreted into canaliculi between neighbouring hepatocytes and flows outward, against the blood, to the bile ducts."
+    }
+  ],
+  "functions": [
+    {
+      "id": "oxygen",
+      "name": "Oxygen",
+      "profile": "periportal",
+      "color": "#ff5a6a",
+      "pathwayId": null,
+      "description": "Blood arrives at the portal triads carrying the most oxygen and gives it up as it passes some twenty hepatocytes on its way to the central vein. Pericentral cells live on about half the oxygen that periportal cells get, and this gradient helps set up the others."
+    },
+    {
+      "id": "gluconeogenesis",
+      "name": "Gluconeogenesis",
+      "profile": "periportal",
+      "color": "#7ee081",
+      "pathwayId": "gluconeogenesis",
+      "description": "Making glucose is expensive, and is done mainly by the well-oxygenated periportal cells, which are also the first to meet lactate and amino acids arriving in the blood."
+    },
+    {
+      "id": "beta-oxidation",
+      "name": "Fatty acid oxidation",
+      "profile": "periportal",
+      "color": "#ff6b9d",
+      "pathwayId": "fatty-acid-oxidation",
+      "description": "Burning fat needs a great deal of oxygen and supplies the ATP for gluconeogenesis and urea synthesis, so it is concentrated in the same periportal cells."
+    },
+    {
+      "id": "urea-cycle",
+      "name": "Urea synthesis",
+      "profile": "periportal",
+      "color": "#b79cff",
+      "pathwayId": "urea-cycle",
+      "description": "Periportal cells remove most of the ammonia arriving from the gut, with a high-capacity but low-affinity system: the urea cycle."
+    },
+    {
+      "id": "cholesterol-synthesis",
+      "name": "Cholesterol synthesis",
+      "profile": "periportal",
+      "color": "#e9c46a",
+      "pathwayId": "cholesterol-synthesis",
+      "description": "Cholesterol is made mostly at the periportal end of the plate."
+    },
+    {
+      "id": "glycolysis",
+      "name": "Glycolysis",
+      "profile": "pericentral",
+      "color": "#ff8a5c",
+      "pathwayId": "glycolysis",
+      "description": "Pericentral cells take up glucose and break it down, the opposite of their periportal neighbours. After a meal they are the first to store it as glycogen directly from glucose."
+    },
+    {
+      "id": "lipogenesis",
+      "name": "Fatty acid synthesis",
+      "profile": "pericentral",
+      "color": "#f4a261",
+      "pathwayId": "fatty-acid-synthesis",
+      "description": "Surplus carbohydrate is turned into fat mainly in pericentral cells, where glycolysis supplies the carbon. Fat accumulating in fatty liver disease often shows here first."
+    },
+    {
+      "id": "drug-metabolism",
+      "name": "Drug metabolism (cytochrome P450)",
+      "profile": "pericentral",
+      "color": "#5fe3ff",
+      "pathwayId": null,
+      "description": "The cytochrome P450 enzymes that modify drugs and toxins are most abundant around the central vein. That is why a paracetamol (acetaminophen) overdose, which becomes toxic only after P450 has acted on it, kills pericentral cells first."
+    },
+    {
+      "id": "bile-acid-synthesis",
+      "name": "Bile acid synthesis",
+      "profile": "pericentral",
+      "color": "#7dff8a",
+      "pathwayId": null,
+      "description": "Bile acids are made from cholesterol mainly in pericentral cells, at the upstream end of the bile's route, and are carried outward past the rest of the plate."
+    },
+    {
+      "id": "glutamine-synthesis",
+      "name": "Glutamine synthesis",
+      "profile": "pericentral-rim",
+      "color": "#ffd84d",
+      "pathwayId": null,
+      "description": "Only the last one to three layers of hepatocytes around the central vein make glutamine synthetase. They catch whatever ammonia escaped the urea cycle upstream, with a low-capacity but high-affinity system, so that almost none reaches the rest of the body."
+    }
+  ]
+}

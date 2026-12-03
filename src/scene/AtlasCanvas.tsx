@@ -12,6 +12,8 @@ import { MotionClock } from './motion'
 import { BACKGROUND } from './palette'
 import { showStats, StatsReporter } from './Stats'
 import { KinesinRide } from './views/KinesinRide'
+import { LobuleScene } from './views/LobuleScene'
+import { MitosisScene } from './views/MitosisScene'
 import { OpticalSection } from './views/OpticalSection'
 
 /**
@@ -70,11 +72,13 @@ export function AtlasCanvas() {
         <MotionClock />
         {/* A fluorescence image is light on a dark field: no sky behind it. */}
         {!microscope && <Backdrop />}
-        {/* Fog starts just in front of the cell at the home view, so its far side recedes. */}
-        <fog attach="fog" args={[BACKGROUND, 26, 62]} />
+        {/* Fog starts just in front of the cell at the home view, so its far side recedes. The other views are seen from further off. */}
+        <fog attach="fog" args={view === 'cell' ? [BACKGROUND, 26, 62] : [BACKGROUND, 80, 190]} />
         <Lighting shadows={high && !microscope} />
         <CameraRig />
         {view === 'cell' && <CellOverview />}
+        {view === 'mitosis' && <MitosisScene />}
+        {view === 'lobule' && <LobuleScene />}
         {riding && <KinesinRide />}
         {sectioning && <OpticalSection />}
         <LabelProjector />

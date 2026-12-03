@@ -1,0 +1,66 @@
+{
+  "note": "Twelve chromosomes are drawn so that each can be followed; a human cell has 46. Timing is compressed: in a real cell interphase lasts most of a day and mitosis about an hour.",
+  "stages": [
+    {
+      "id": "interphase",
+      "name": "Interphase (G2)",
+      "until": 0.08,
+      "summary": "The cell has already copied its DNA and its centrosome. Chromatin is spread through the nucleus as long threads.",
+      "microtubules": "One array of long microtubules reaches from the centrosomes to the cell edge. They are comparatively long-lived, turning over in minutes.",
+      "actin": "Actin supports the cell cortex and the cell's attachments to its neighbours."
+    },
+    {
+      "id": "prophase",
+      "name": "Prophase",
+      "until": 0.24,
+      "summary": "Chromosomes condense into compact rods, each made of two sister chromatids joined at the centromere. The two centrosomes move apart around the nucleus.",
+      "microtubules": "The interphase array is taken down. Microtubules become far more dynamic, with catastrophes much more frequent, and each centrosome grows a star of short microtubules called an aster. Kinesin-5 motors link microtubules from the two asters and walk toward both plus ends, pushing the centrosomes apart.",
+      "actin": "The cell loosens its attachments and rounds up, stiffening its actin cortex."
+    },
+    {
+      "id": "prometaphase",
+      "name": "Prometaphase",
+      "until": 0.42,
+      "summary": "The nuclear envelope breaks down. Microtubules from each pole can now reach the chromosomes and attach to the kinetochore, a protein structure on each chromatid's centromere.",
+      "microtubules": "Search and capture: microtubules grow out in all directions, and one that misses shrinks back and another tries a new direction. Dynamic instability is what makes the search work. A microtubule that finds a kinetochore is stabilised. Motors, and growth and shrinkage of the attached microtubules, then move each chromosome toward the equator.",
+      "actin": "The stiff, rounded cortex gives the spindle a shell to position itself in."
+    },
+    {
+      "id": "metaphase",
+      "name": "Metaphase",
+      "until": 0.55,
+      "summary": "Every chromosome is lined up on the equator with its sister chromatids attached to opposite poles and under tension. The spindle assembly checkpoint holds the cell here until every kinetochore is attached.",
+      "microtubules": "The spindle looks still but is not. Tubulin is continuously added at the kinetochores and removed at the poles (poleward flux). Three kinds of microtubule make it up: kinetochore, interpolar (overlapping at the equator) and astral.",
+      "actin": "Dynein anchored at the cortex pulls on the astral microtubules and holds the spindle centred."
+    },
+    {
+      "id": "anaphase",
+      "name": "Anaphase",
+      "until": 0.72,
+      "summary": "With the checkpoint satisfied, the anaphase-promoting complex triggers separase to cut the cohesin that holds sister chromatids together. The sisters separate and move to opposite poles.",
+      "microtubules": "Anaphase A: kinetochore microtubules shorten, mostly by losing tubulin at the kinetochore, and the chromatids are drawn poleward. Anaphase B: kinesin-5 slides the interpolar microtubules apart while cortical dynein pulls on the asters, and the poles themselves move apart.",
+      "actin": "The overlapping microtubules at the middle of the spindle tell the cortex where to divide, by activating the small GTPase RhoA in a band around the equator."
+    },
+    {
+      "id": "telophase",
+      "name": "Telophase",
+      "until": 0.84,
+      "summary": "A nuclear envelope re-forms around each set of chromosomes, and the chromosomes decondense. The spindle is dismantled except at its middle.",
+      "microtubules": "The interpolar microtubules are bundled into the central spindle between the two new nuclei.",
+      "actin": "Active RhoA assembles a ring of actin filaments and myosin II just under the membrane at the equator."
+    },
+    {
+      "id": "cytokinesis",
+      "name": "Cytokinesis",
+      "until": 1,
+      "summary": "The contractile ring tightens like a purse string and pinches the cell in two. The daughters stay joined for a while by a thin bridge, the midbody, and are finally cut apart.",
+      "microtubules": "The central spindle is squeezed into the midbody, which brings in the machinery for the final cut.",
+      "actin": "Myosin II slides the ring's actin filaments past one another, as in muscle. The ring is taken apart as it shrinks, so it never thickens."
+    }
+  ],
+  "failure": {
+    "name": "Let cytokinesis fail",
+    "summary": "The furrow begins to close and then regresses, leaving both nuclei in one cell. This is how liver cells come to have two nuclei. A substantial share of adult hepatocytes are binucleate; it happens in normal liver development and is not a fault.",
+    "actin": "The contractile ring forms but does not complete its constriction, and the membrane relaxes back."
+  }
+}

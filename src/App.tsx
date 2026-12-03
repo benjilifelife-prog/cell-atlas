@@ -12,7 +12,9 @@ import { showStats, StatsOverlay } from './scene/Stats'
 import { Sidebar } from './ui/Sidebar/Sidebar'
 import { StatusChips } from './ui/StatusChips'
 import { Toolbar } from './ui/Toolbar'
+import { LobulePanel } from './ui/views/LobulePanel'
 import { MicroscopePanel } from './ui/views/MicroscopePanel'
+import { MitosisPanel } from './ui/views/MitosisPanel'
 import { RidePanel } from './ui/views/RidePanel'
 
 export function App() {
@@ -52,6 +54,8 @@ export function App() {
       <Breadcrumb />
       <RidePanel />
       <MicroscopePanel />
+      {view === 'mitosis' && <MitosisPanel />}
+      {view === 'lobule' && <LobulePanel />}
       <Toolbar />
       {showStats && <StatsOverlay />}
     </div>

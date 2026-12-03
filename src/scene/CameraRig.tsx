@@ -17,7 +17,7 @@ const REACTION_PANEL_WIDTH = 432
 // Where the camera starts in each of the views that replace the cell.
 const VIEW_CAMERA: Record<Exclude<ViewId, 'cell'>, Vec3> = {
   mitosis: [0, 7, 30],
-  lobule: [0, 30, 22],
+  lobule: [0, 41, 24],
   scales: [16, 10, 24],
 }
 // A bottom panel never squeezes the subject into less than this fraction of the view's height.
@@ -61,23 +61,24 @@ export function CameraRig() {
 
   // A bottom panel opening or changing height moves the camera in or out without turning it.
   useEffect(() => {
-    if (focus) void controls.current?.dollyTo(focus.radius * fitDistance, true)
+    if (view !== 'cell') void controls.current?.dollyTo(new Vector3(...VIEW_CAMERA[view]).length() / free, true)
+    else if (focus) void controls.current?.dollyTo(focus.radius * fitDistance, true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fitDistance])
+  }, [fitDistance, view])
 
   // Keep the subject centred in the part of the view the panels leave free.
   useEffect(() => {
     const rig = controls.current
     if (!rig) return
-    // The other views have no side panels to make room for.
-    const shift = view === 'cell' ? ((sidebarOpen ? SIDEBAR_WIDTH : 0) - (panelOpen ? REACTION_PANEL_WIDTH : 0)) / 2 : 0
-    const distance = focus ? focus.radius * fitDistance : HOME_DISTANCE
+    // The other views each have one panel, where the sidebar would be.
+    const shift = view === 'cell' ? ((sidebarOpen ? SIDEBAR_WIDTH : 0) - (panelOpen ? REACTION_PANEL_WIDTH : 0)) / 2 : SIDEBAR_WIDTH / 2
+    const distance = view !== 'cell' ? new Vector3(...VIEW_CAMERA[view]).length() / free : focus ? focus.radius * fitDistance : HOME_DISTANCE
     const unitsPerPixel = (2 * distance * Math.tan(MathUtils.degToRad(CAMERA_FOV) / 2)) / height
     const lift = (focus || view !== 'cell' ? Math.min(bottomInset, height * (1 - MIN_FREE_HEIGHT)) : 0) / 2
     // Moving the focal point left on screen moves the subject right; the vertical offset
     // is measured downward, so a positive one moves the subject up.
     void rig.setFocalOffset(-shift * unitsPerPixel, lift * unitsPerPixel, 0, true)
-  }, [focus, view, sidebarOpen, panelOpen, height, bottomInset, fitDistance])
+  }, [focus, view, sidebarOpen, panelOpen, height, bottomInset, fitDistance, free])
 
-  return <CameraControls ref={controls} makeDefault minDistance={1} maxDistance={70} smoothTime={0.45} />
+  return <CameraControls ref={controls} makeDefault minDistance={1} maxDistance={view === 'cell' ? 70 : 110} smoothTime={0.45} />
 }
