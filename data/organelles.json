@@ -2,92 +2,288 @@
   {
     "id": "plasma-membrane",
     "name": "Plasma membrane",
-    "description": "Lipid bilayer that bounds the cell. In hepatocytes it is polarised into a sinusoidal (basolateral) face that exchanges nutrients and proteins with the blood and a canalicular (apical) face that secretes bile. It carries the cell's transporters, ion pumps and receptors, including the insulin receptor."
+    "description": "Lipid bilayer that bounds the cell. In hepatocytes it is polarised into a sinusoidal (basolateral) face that exchanges nutrients and proteins with the blood and a canalicular (apical) face that secretes bile. It carries the cell's transporters, ion pumps and receptors, including the insulin receptor.",
+    "subCompartments": [
+      {
+        "id": "sinusoidal-membrane",
+        "name": "Sinusoidal membrane"
+      },
+      {
+        "id": "canalicular-membrane",
+        "name": "Canalicular membrane"
+      },
+      {
+        "id": "cytosolic-face",
+        "name": "Cytosolic face"
+      }
+    ]
   },
   {
     "id": "cytosol",
     "name": "Cytosol",
-    "description": "Aqueous compartment between the organelles. Glycolysis, most of gluconeogenesis, the pentose phosphate pathway, fatty acid synthesis and glycogen metabolism all run here; hepatocytes store glycogen in the cytosol as granules."
+    "description": "Aqueous compartment between the organelles. Glycolysis, most of gluconeogenesis, the pentose phosphate pathway, fatty acid synthesis and glycogen metabolism all run here; hepatocytes store glycogen in the cytosol as granules.",
+    "subCompartments": [
+      {
+        "id": "cytosol",
+        "name": "Cytosol"
+      },
+      {
+        "id": "proteasome",
+        "name": "Proteasome"
+      }
+    ]
   },
   {
     "id": "nucleus",
     "name": "Nucleus",
-    "description": "Double-membrane compartment that holds the genome. DNA replication, transcription and pre-mRNA splicing happen here, and nuclear pores carry RNA out and proteins in. Many hepatocytes are polyploid or binucleate; this model shows a single nucleus."
+    "description": "Double-membrane compartment that holds the genome. DNA replication, transcription and pre-mRNA splicing happen here, and nuclear pores carry RNA out and proteins in. Many hepatocytes are polyploid or binucleate; this model shows a single nucleus.",
+    "subCompartments": [
+      {
+        "id": "chromatin",
+        "name": "Chromatin"
+      },
+      {
+        "id": "nucleoplasm",
+        "name": "Nucleoplasm"
+      },
+      {
+        "id": "nuclear-envelope",
+        "name": "Nuclear envelope"
+      }
+    ]
   },
   {
     "id": "nucleolus",
     "name": "Nucleolus",
-    "description": "Dense, membraneless region of the nucleus where ribosomal RNA is transcribed and processed and the ribosomal subunits are assembled."
+    "description": "Dense, membraneless region of the nucleus where ribosomal RNA is transcribed and processed and the ribosomal subunits are assembled.",
+    "subCompartments": [
+      {
+        "id": "fibrillar-centre",
+        "name": "Fibrillar centre"
+      },
+      {
+        "id": "dense-fibrillar-component",
+        "name": "Dense fibrillar component"
+      },
+      {
+        "id": "granular-component",
+        "name": "Granular component"
+      }
+    ]
   },
   {
     "id": "rough-er",
     "name": "Rough ER",
-    "description": "Ribosome-studded sheets continuous with the nuclear envelope. Secreted and membrane proteins are translated into the lumen, folded and N-glycosylated; hepatocytes use it to make albumin and most other plasma proteins."
+    "description": "Ribosome-studded sheets continuous with the nuclear envelope. Secreted and membrane proteins are translated into the lumen, folded and N-glycosylated; hepatocytes use it to make albumin and most other plasma proteins.",
+    "subCompartments": [
+      {
+        "id": "cytosolic-face",
+        "name": "Cytosolic face"
+      },
+      {
+        "id": "membrane",
+        "name": "Membrane"
+      },
+      {
+        "id": "lumen",
+        "name": "Lumen"
+      }
+    ]
   },
   {
     "id": "smooth-er",
     "name": "Smooth ER",
-    "description": "Ribosome-free tubular network, unusually abundant in hepatocytes. It hosts lipid and cholesterol synthesis (HMG-CoA reductase is anchored here), cytochrome P450 drug metabolism, and glucose-6-phosphatase, the final step of glucose release."
+    "description": "Ribosome-free tubular network, unusually abundant in hepatocytes. It hosts lipid and cholesterol synthesis (HMG-CoA reductase is anchored here), cytochrome P450 drug metabolism, and glucose-6-phosphatase, the final step of glucose release.",
+    "subCompartments": [
+      {
+        "id": "membrane",
+        "name": "Membrane"
+      },
+      {
+        "id": "lumen",
+        "name": "Lumen"
+      }
+    ]
   },
   {
     "id": "golgi",
     "name": "Golgi apparatus",
-    "description": "Stack of flattened cisternae that receives proteins from the ER at its cis face, remodels their glycans, and sorts them at the trans face into vesicles bound for the plasma membrane, lysosomes or secretion."
+    "description": "Stack of flattened cisternae that receives proteins from the ER at its cis face, remodels their glycans, and sorts them at the trans face into vesicles bound for the plasma membrane, lysosomes or secretion.",
+    "subCompartments": [
+      {
+        "id": "cis-cisterna",
+        "name": "Cis cisterna"
+      },
+      {
+        "id": "medial-cisterna",
+        "name": "Medial cisterna"
+      },
+      {
+        "id": "trans-cisterna",
+        "name": "Trans cisterna"
+      },
+      {
+        "id": "trans-golgi-network",
+        "name": "Trans-Golgi network"
+      }
+    ]
   },
   {
     "id": "mitochondrion",
     "name": "Mitochondrion",
     "description": "Double-membrane organelle and the main site of ATP production. The matrix houses the TCA cycle, β-oxidation and the first steps of the urea cycle; the folded inner membrane carries the electron transport chain and ATP synthase. A hepatocyte contains roughly 1,000–2,000 of them.",
     "subCompartments": [
-      { "id": "outer-membrane", "name": "Outer membrane" },
-      { "id": "intermembrane-space", "name": "Intermembrane space" },
-      { "id": "inner-membrane", "name": "Inner membrane" },
-      { "id": "matrix", "name": "Matrix" }
+      {
+        "id": "outer-membrane",
+        "name": "Outer membrane"
+      },
+      {
+        "id": "intermembrane-space",
+        "name": "Intermembrane space"
+      },
+      {
+        "id": "inner-membrane",
+        "name": "Inner membrane"
+      },
+      {
+        "id": "matrix",
+        "name": "Matrix"
+      }
     ]
   },
   {
     "id": "lysosome",
     "name": "Lysosome",
-    "description": "Acidic compartment (pH about 4.5–5) filled with hydrolases that break down proteins, lipids, glycogen and worn-out organelles delivered by endocytosis and autophagy."
+    "description": "Acidic compartment (pH about 4.5–5) filled with hydrolases that break down proteins, lipids, glycogen and worn-out organelles delivered by endocytosis and autophagy.",
+    "subCompartments": [
+      {
+        "id": "membrane",
+        "name": "Membrane"
+      },
+      {
+        "id": "lumen",
+        "name": "Lumen"
+      }
+    ]
   },
   {
     "id": "peroxisome",
     "name": "Peroxisome",
-    "description": "Single-membrane organelle that is abundant in liver. It shortens very-long-chain and branched-chain fatty acids by β-oxidation, producing hydrogen peroxide that catalase detoxifies, and contributes to bile acid and plasmalogen synthesis."
+    "description": "Single-membrane organelle that is abundant in liver. It shortens very-long-chain and branched-chain fatty acids by β-oxidation, producing hydrogen peroxide that catalase detoxifies, and contributes to bile acid and plasmalogen synthesis.",
+    "subCompartments": [
+      {
+        "id": "membrane",
+        "name": "Membrane"
+      },
+      {
+        "id": "matrix",
+        "name": "Matrix"
+      }
+    ]
   },
   {
     "id": "ribosome",
     "name": "Ribosomes",
-    "description": "Ribonucleoprotein machines that translate mRNA into protein. Free ribosomes in the cytosol, often strung along one mRNA as polysomes, make cytosolic, nuclear and most mitochondrial proteins; ER-bound ribosomes make secreted and membrane proteins."
+    "description": "Ribonucleoprotein machines that translate mRNA into protein. Free ribosomes in the cytosol, often strung along one mRNA as polysomes, make cytosolic, nuclear and most mitochondrial proteins; ER-bound ribosomes make secreted and membrane proteins.",
+    "subCompartments": [
+      {
+        "id": "small-subunit",
+        "name": "Small subunit"
+      },
+      {
+        "id": "large-subunit",
+        "name": "Large subunit"
+      }
+    ]
   },
   {
     "id": "cytoskeleton",
     "name": "Cytoskeleton",
-    "description": "Network of protein filaments. Microtubules radiating from the centrosome act as tracks for vesicle and organelle transport, actin filaments support the cell cortex, and intermediate filaments give mechanical strength."
+    "description": "Network of protein filaments. Microtubules radiating from the centrosome act as tracks for vesicle and organelle transport, actin filaments support the cell cortex, and intermediate filaments give mechanical strength.",
+    "subCompartments": [
+      {
+        "id": "microtubule",
+        "name": "Microtubule"
+      },
+      {
+        "id": "actin-filament",
+        "name": "Actin filament"
+      }
+    ]
   },
   {
     "id": "centrosome",
     "name": "Centrosome",
-    "description": "The cell's main microtubule-organising centre: a pair of centrioles set at right angles, surrounded by pericentriolar material from which microtubules grow. It duplicates once per cell cycle and forms the two poles of the mitotic spindle."
+    "description": "The cell's main microtubule-organising centre: a pair of centrioles set at right angles, surrounded by pericentriolar material from which microtubules grow. It duplicates once per cell cycle and forms the two poles of the mitotic spindle.",
+    "subCompartments": [
+      {
+        "id": "centriole",
+        "name": "Centriole"
+      },
+      {
+        "id": "pericentriolar-material",
+        "name": "Pericentriolar material"
+      }
+    ]
   },
   {
     "id": "endosome",
     "name": "Endosomes",
-    "description": "Sorting stations of the endocytic pathway. Material taken up at the plasma membrane arrives in early endosomes, where receptors such as the LDL and transferrin receptors are recycled to the surface; the remaining cargo passes through late endosomes to lysosomes for degradation."
+    "description": "Sorting stations of the endocytic pathway. Material taken up at the plasma membrane arrives in early endosomes, where receptors such as the LDL and transferrin receptors are recycled to the surface; the remaining cargo passes through late endosomes to lysosomes for degradation.",
+    "subCompartments": [
+      {
+        "id": "membrane",
+        "name": "Membrane"
+      },
+      {
+        "id": "lumen",
+        "name": "Lumen"
+      }
+    ]
   },
   {
     "id": "vesicle",
     "name": "Transport vesicles",
-    "description": "Small membrane carriers that bud from one compartment and fuse with another. COPII vesicles carry new proteins from the ER to the Golgi, COPI vesicles return escaped ER proteins, and secretory vesicles deliver albumin, lipoproteins and membrane proteins to the cell surface."
+    "description": "Small membrane carriers that bud from one compartment and fuse with another. COPII vesicles carry new proteins from the ER to the Golgi, COPI vesicles return escaped ER proteins, and secretory vesicles deliver albumin, lipoproteins and membrane proteins to the cell surface.",
+    "subCompartments": [
+      {
+        "id": "coat",
+        "name": "Coat"
+      },
+      {
+        "id": "membrane",
+        "name": "Membrane"
+      },
+      {
+        "id": "lumen",
+        "name": "Lumen"
+      }
+    ]
   },
   {
     "id": "lipid-droplet",
     "name": "Lipid droplet",
-    "description": "Store of triglycerides and cholesteryl esters, wrapped in a phospholipid monolayer rather than a bilayer. Droplets form at the ER; hepatocytes draw on them for β-oxidation and VLDL assembly, and they enlarge and multiply in fatty liver."
+    "description": "Store of triglycerides and cholesteryl esters, wrapped in a phospholipid monolayer rather than a bilayer. Droplets form at the ER; hepatocytes draw on them for β-oxidation and VLDL assembly, and they enlarge and multiply in fatty liver.",
+    "subCompartments": [
+      {
+        "id": "surface",
+        "name": "Surface"
+      },
+      {
+        "id": "core",
+        "name": "Core"
+      }
+    ]
   },
   {
     "id": "glycogen",
     "name": "Glycogen granules",
-    "description": "Branched glucose polymer stored as small particles that cluster into rosettes, usually among the smooth ER. The liver builds glycogen after a meal and breaks it down between meals to keep blood glucose steady."
+    "description": "Branched glucose polymer stored as small particles that cluster into rosettes, usually among the smooth ER. The liver builds glycogen after a meal and breaks it down between meals to keep blood glucose steady.",
+    "subCompartments": [
+      {
+        "id": "granule-surface",
+        "name": "Granule surface"
+      }
+    ]
   }
 ]

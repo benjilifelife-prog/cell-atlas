@@ -3,6 +3,7 @@ import { type ReactNode, useRef } from 'react'
 import { type Group, type Material, MathUtils, Mesh, MeshStandardMaterial } from 'three'
 import { type FocusTarget, useAtlasStore, type Vec3 } from '../state/useAtlasStore'
 import type { Body } from './cellLayout'
+import { interiors } from './interiors/registry'
 
 // Blending happens in linear light, where 0.008 reads as a faint ghost (about 8% on screen).
 const FADED_OPACITY = 0.008
@@ -97,7 +98,9 @@ export function Selectable(props: SelectableProps) {
   useFrame((_, delta) => {
     if (!group.current) return
     const { focus, hovered } = useAtlasStore.getState()
-    const shown = !focus || isThisOne(focus) || (visibleWith?.includes(focus.organelleId) ?? false)
+    // While focused, an organelle stays solid unless its interior view is drawn in its place.
+    const keptWhenFocused = isThisOne(focus) && !interiors[id]?.replacesOverview
+    const shown = !focus || keptWhenFocused || (visibleWith?.includes(focus.organelleId) ?? false)
     const target = shown ? 1 : FADED_OPACITY
     const highlighted = isThisOne(hovered)
     const previous = applied.current

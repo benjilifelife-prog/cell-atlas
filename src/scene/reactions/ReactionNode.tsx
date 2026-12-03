@@ -6,15 +6,14 @@ import { useAtlasStore } from '../../state/useAtlasStore'
 import { pathwayColor } from '../palette'
 import { anchorPosition, reactionAnchorKey } from '../screenAnchors'
 
-const RADIUS = 0.03
-
 interface ReactionNodeProps {
   reaction: Reaction
   position: Vector3
+  radius: number
 }
 
 /** Glowing marker for one reaction, placed where the reaction happens. Click to open its panel. */
-export function ReactionNode({ reaction, position }: ReactionNodeProps) {
+export function ReactionNode({ reaction, position, radius }: ReactionNodeProps) {
   const mesh = useRef<Mesh>(null)
   const selected = useAtlasStore((state) => state.selectedReactionId === reaction.id)
   const hovered = useAtlasStore((state) => state.hoveredReactionId === reaction.id)
@@ -43,7 +42,7 @@ export function ReactionNode({ reaction, position }: ReactionNodeProps) {
 
   return (
     <mesh ref={mesh} position={position} onClick={select} onPointerOver={hover} onPointerOut={unhover}>
-      <sphereGeometry args={[RADIUS, 20, 14]} />
+      <sphereGeometry args={[radius, 20, 14]} />
       <meshStandardMaterial color={color} emissive={color} emissiveIntensity={selected || hovered ? 2.2 : 1.1} />
     </mesh>
   )

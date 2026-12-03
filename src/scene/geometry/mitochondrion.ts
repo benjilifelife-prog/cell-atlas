@@ -191,12 +191,17 @@ function anchorSlots(): Record<string, Vector3[]> {
   return {
     'outer-membrane': onWalls((MITOCHONDRION_RADIUS + OUTER_MEMBRANE_INNER) / 2),
     'intermembrane-space': onWalls((OUTER_MEMBRANE_INNER + INNER_MEMBRANE_OUTER) / 2),
-    // On the cut edge of each crista, near the wall it grows from.
-    'inner-membrane': cristae.map(
-      ({ y, radius, openSide }) => new Vector3(-openSide * radius * 0.7 + bend(y), y, front),
-    ),
-    // In the gaps between cristae, near the axis and clear of the markers on the cristae.
-    matrix: gapHeights.map((y, i) => new Vector3((i % 2 === 0 ? 0.05 : -0.05) + bend(y), y, -0.06)),
+    // On the cut edge of each crista near the wall it grows from, then on the stretch of
+    // inner membrane that lines the envelope.
+    'inner-membrane': [
+      ...cristae.map(({ y, radius, openSide }) => new Vector3(-openSide * radius * 0.7 + bend(y), y, front)),
+      ...onWalls((INNER_MEMBRANE_OUTER + INNER_RADIUS) / 2),
+    ],
+    // In the gaps between cristae: two per gap, clear of the markers on the cristae.
+    matrix: gapHeights.flatMap((y, i) => {
+      const first = i % 2 === 0 ? -1 : 1
+      return [first, -first].map((side) => new Vector3(side * 0.07 + bend(y), y, -0.06))
+    }),
   }
 }
 

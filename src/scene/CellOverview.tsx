@@ -9,6 +9,7 @@ import {
   peroxisomes,
   transportVesicles,
 } from './cellLayout'
+import { FocusedInterior } from './interiors/FocusedInterior'
 import { Centrosome } from './organelles/Centrosome'
 import { Cytoskeleton } from './organelles/Cytoskeleton'
 import { Cytosol } from './organelles/Cytosol'
@@ -46,6 +47,7 @@ export function CellOverview() {
       <Cytoskeleton />
       <Cytosol />
       <PlasmaMembrane />
+      <FocusedInterior />
     </>
   )
 }

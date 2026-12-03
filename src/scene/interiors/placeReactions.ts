@@ -2,18 +2,32 @@ import type { Vector3 } from 'three'
 import { reactionsIn } from '../../data/loader'
 import type { Reaction } from '../../data/schema'
 
+export type Slots = Record<string, Vector3[]>
+
 export interface PlacedReaction {
   reaction: Reaction
-  /** In the interior model's own frame. */
   position: Vector3
 }
 
+// Marker size relative to the radius the camera frames, so markers look the same size on
+// screen whether the organelle is a ribosome or the nucleus.
+const MARKER_SIZE = 0.026
+
+export function markerRadius(focusRadius: number): number {
+  return focusRadius * MARKER_SIZE
+}
+
 /**
- * Gives every reaction located in an organelle a position inside its interior model.
- * Each sub-compartment offers a list of slots; its reactions, in pathway order, are
- * spread evenly along them. A reaction added to the data is placed without any code change.
+ * Gives every reaction located in an organelle a position in its interior. Each
+ * sub-compartment offers a list of slots; its reactions, in pathway order, are spread
+ * evenly along them. A reaction added to the data is placed without any code change.
+ * `toScene` converts a slot from the model's frame to wherever the markers are drawn.
  */
-export function placeReactions(organelleId: string, slots: Record<string, Vector3[]>): PlacedReaction[] {
+export function placeReactions(
+  organelleId: string,
+  slots: Slots,
+  toScene: (slot: Vector3) => Vector3 = (slot) => slot.clone(),
+): PlacedReaction[] {
   const reactions = reactionsIn(organelleId).flatMap((group) => group.reactions)
   const bySubCompartment = Map.groupBy(reactions, (reaction) => reaction.subCompartment)
 
@@ -23,10 +37,11 @@ export function placeReactions(organelleId: string, slots: Record<string, Vector
       throw new Error(`The ${organelleId} interior has no slots for sub-compartment "${subCompartment}"`)
     }
     return members.map((reaction, i) => {
-      const slot = available[Math.floor((i * available.length) / members.length) % available.length]
+      const spread = members.length <= available.length ? Math.floor((i * available.length) / members.length) : i
+      const slot = available[spread % available.length]
       // More reactions than slots: stack the extras in front of one another.
-      const lap = Math.floor(i / available.length)
-      return { reaction, position: slot.clone().setZ(slot.z + lap * 0.04) }
+      const lap = Math.floor(spread / available.length)
+      return { reaction, position: toScene(slot.clone().setZ(slot.z + lap * 0.08)) }
     })
   })
 }
