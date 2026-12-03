@@ -1,0 +1,201 @@
+[
+  {
+    "id": "tubulin-gtp-hydrolysis",
+    "name": "Tubulin GTP hydrolysis",
+    "pathway": "cytoskeleton-dynamics",
+    "organelle": "cytoskeleton",
+    "subCompartment": "microtubule",
+    "equation": "GTP-tubulin (in the lattice) + H₂O → GDP-tubulin + Pᵢ",
+    "enzyme": {
+      "name": "Tubulin α/β heterodimer",
+      "gene": "TUBA1B",
+      "uniprotId": "P68363",
+      "ecNumber": "3.6.5.-",
+      "note": "The GTP that is hydrolysed is bound to β-tubulin (for example TUBB, P07437). The catalytic residue is supplied by the α-tubulin of the next dimer when it docks on top, which is why UniProt assigns the activity to α-tubulin, listed here."
+    },
+    "substrates": [
+      "GTP-tubulin (in the lattice)",
+      "H₂O"
+    ],
+    "products": [
+      "GDP-tubulin",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "GMPCPP (a GTP analogue that is hydrolysed very slowly)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Free tubulin carries GTP. Soon after a dimer joins the growing end of a microtubule that GTP is hydrolysed, so the body of the microtubule is GDP-tubulin with only a short cap of GTP-tubulin at the tip. GDP-tubulin would rather curve than lie straight, which leaves the lattice strained and ready to fly apart; the cap holds it together. When hydrolysis catches up with the tip, the cap is lost and the microtubule shrinks rapidly. This built-in instability lets the cell rebuild its microtubule network in minutes and search for chromosomes in mitosis, and it is what drugs such as paclitaxel and colchicine exploit.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:19669",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "dynein",
+    "name": "Cytoplasmic dynein",
+    "pathway": "cytoskeleton-dynamics",
+    "organelle": "cytoskeleton",
+    "subCompartment": "microtubule",
+    "equation": "ATP + H₂O → ADP + Pᵢ, coupled to a step toward the minus end of the microtubule",
+    "enzyme": {
+      "name": "Cytoplasmic dynein 1",
+      "gene": "DYNC1H1",
+      "uniprotId": "Q14204",
+      "ecNumber": null,
+      "note": "A complex of two heavy chains (DYNC1H1, the motor, listed as the representative) with intermediate, light intermediate and light chains. It needs the dynactin complex and a cargo adaptor to travel long distances."
+    },
+    "substrates": [
+      "ATP"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Dynactin and cargo adaptors",
+        "effect": "activator"
+      },
+      {
+        "name": "Ciliobrevin D",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The cell's main minus-end-directed motor. It carries cargo toward the cell centre, the opposite way to most kinesins: endosomes and lysosomes inward and vesicles from the ER toward the Golgi, and it keeps the Golgi itself gathered near the centrosome. Unlike kinesin, its motor is a ring of six ATPase modules and its steps vary in size. In hepatocytes dynein also moves vesicles toward the bile canaliculus, where many microtubule minus ends are anchored.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "actin-atp-hydrolysis",
+    "name": "Actin ATP hydrolysis",
+    "pathway": "cytoskeleton-dynamics",
+    "organelle": "cytoskeleton",
+    "subCompartment": "actin-filament",
+    "equation": "ATP-actin (in the filament) + H₂O → ADP-actin + Pᵢ",
+    "enzyme": {
+      "name": "Actin, cytoplasmic 1 (β-actin)",
+      "gene": "ACTB",
+      "uniprotId": "P60709",
+      "ecNumber": "3.6.4.-"
+    },
+    "substrates": [
+      "ATP-actin (in the filament)",
+      "H₂O"
+    ],
+    "products": [
+      "ADP-actin",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Incorporation into a filament",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Actin monomers carry ATP. Once a monomer has joined a filament its ATP is hydrolysed within seconds, and the phosphate is released more slowly. A filament is therefore a clock: its newest subunits, at the barbed end, hold ATP and its oldest hold ADP. Proteins read that clock. Cofilin binds and dismantles the old ADP-actin, so filaments are built at the front and taken apart at the back, and the freed monomers are recharged with ATP and reused. This treadmilling is the engine of cell crawling, and in hepatocytes it maintains the microvilli and the belt of actin around each bile canaliculus.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:13065",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "arp23-branch-nucleation",
+    "name": "Arp2/3 branch nucleation",
+    "pathway": "cytoskeleton-dynamics",
+    "organelle": "cytoskeleton",
+    "subCompartment": "actin-filament",
+    "equation": "Arp2/3 complex + mother filament + actin monomers → branched filament (70° junction)",
+    "enzyme": {
+      "name": "Arp2/3 complex",
+      "gene": "ACTR3",
+      "uniprotId": "P61158",
+      "ecNumber": null,
+      "note": "Seven subunits: the actin-related proteins ARP2 (ACTR2, P61160) and ARP3 (ACTR3, listed as the representative), and ARPC1 to ARPC5."
+    },
+    "substrates": [
+      "Arp2/3 complex",
+      "Mother filament",
+      "Actin monomers"
+    ],
+    "products": [
+      "Branched filament"
+    ],
+    "cofactors": [
+      "ATP (bound to Arp2 and Arp3)"
+    ],
+    "regulators": [
+      {
+        "name": "WASP and WAVE family proteins",
+        "effect": "activator"
+      },
+      {
+        "name": "CK-666",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Starting a new actin filament from scratch is slow, so the cell uses a template. The Arp2/3 complex binds the side of an existing filament, and its two actin-like subunits imitate the first two subunits of a new one, which then grows away at a fixed angle of 70°. The complex is inactive until switched on by WASP or WAVE proteins at the membrane, so branches form only where the cell signals for them. Repeated branching builds the dense, tree-like network that pushes the cell edge forward and drives endocytosis, and some bacteria, such as Listeria, hijack it to move around inside cells.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "myosin-v",
+    "name": "Myosin V",
+    "pathway": "cytoskeleton-dynamics",
+    "organelle": "cytoskeleton",
+    "subCompartment": "actin-filament",
+    "equation": "ATP + H₂O → ADP + Pᵢ, coupled to a 36 nm step toward the barbed end of an actin filament",
+    "enzyme": {
+      "name": "Unconventional myosin-Vb",
+      "gene": "MYO5B",
+      "uniprotId": "Q9ULV0",
+      "ecNumber": null
+    },
+    "substrates": [
+      "ATP"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Rab11 and Rab8 (binding cargo releases the motor's self-inhibition)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "A two-headed motor that walks along actin filaments hand over hand, taking 36 nm strides that match the repeat of the actin helix, so it travels straight along the filament rather than spiralling around it. It carries vesicles the last stretch of their journey, through the actin-rich layer under the plasma membrane, after kinesins and dynein have brought them along microtubules. In hepatocytes myosin Vb works with Rab11 to deliver transporters such as the bile salt export pump to the canalicular membrane; mutations cause microvillus inclusion disease and a form of inherited cholestasis.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  }
+]

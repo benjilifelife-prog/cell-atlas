@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { AtlasCanvas } from './scene/AtlasCanvas'
 import { useAtlasStore } from './state/useAtlasStore'
 import { Breadcrumb } from './ui/Breadcrumb'
+import { LabPanel } from './ui/LabPanel'
 import { LinkLabels } from './ui/LinkLabels'
 import { OrganelleLabels } from './ui/OrganelleLabels'
 import { ReactionBadges } from './ui/ReactionBadges'
@@ -30,6 +31,7 @@ export function App() {
       <Breadcrumb />
       <Sidebar />
       <ReactionPanel />
+      <LabPanel />
       <Toolbar />
       {showStats && <StatsOverlay />}
     </div>

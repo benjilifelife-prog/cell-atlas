@@ -37,6 +37,8 @@ interface AtlasState {
   motion: boolean
   /** Lowered automatically if the frame rate cannot be held: drops shadows, ambient occlusion and resolution. */
   quality: 'high' | 'low'
+  /** Height in pixels that a panel along the bottom of the view covers; the camera keeps its subject above it. */
+  bottomInset: number
   focusOn: (target: FocusTarget) => void
   clearFocus: () => void
   setHovered: (target: HoverTarget | null) => void
@@ -50,6 +52,7 @@ interface AtlasState {
   toggleSidebar: () => void
   toggleMotion: () => void
   setQuality: (quality: 'high' | 'low') => void
+  setBottomInset: (pixels: number) => void
   /** Escape: close the reaction panel if one is open, otherwise return to the whole cell. */
   stepBack: () => void
 }
@@ -70,6 +73,7 @@ export const useAtlasStore = create<AtlasState>((set) => ({
   sidebarOpen: true,
   motion: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   quality: qualityPinnedLow ? 'low' : 'high',
+  bottomInset: 0,
   focusOn: (target) => set({ focus: target, hovered: null, selectedReactionId: null, hoveredReactionId: null }),
   clearFocus: () => set({ focus: null, selectedReactionId: null, hoveredReactionId: null }),
   // Called on every pointer move, so skip the update when nothing changed.
@@ -84,6 +88,7 @@ export const useAtlasStore = create<AtlasState>((set) => ({
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
   toggleMotion: () => set((state) => ({ motion: !state.motion })),
   setQuality: (quality) => set({ quality }),
+  setBottomInset: (pixels) => set((state) => (Math.abs(state.bottomInset - pixels) < 2 ? state : { bottomInset: pixels })),
   stepBack: () =>
     set((state) =>
       state.selectedReactionId

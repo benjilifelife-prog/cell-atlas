@@ -63,6 +63,8 @@ const pathwayPalette: Record<string, string> = {
   'peroxisomal-oxidation': '#b2f2bb',
   'membrane-transport': '#74c0fc',
   'insulin-signalling': '#ffa8a8',
+  'rrna-synthesis': '#9ad1ff',
+  'cytoskeleton-dynamics': '#d0b3ff',
 }
 
 /** Colour used for a pathway's reaction markers and links. */

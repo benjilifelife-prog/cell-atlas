@@ -75,6 +75,7 @@ select {
 .breadcrumb,
 .sidebar,
 .reaction-panel,
+.lab-panel,
 .toolbar {
   position: absolute;
   z-index: 30;
@@ -946,4 +947,159 @@ h4 {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 999px;
+}
+
+/* ---- Cytoskeleton lab ---- */
+
+.lab-panel {
+  left: 388px;
+  right: 16px;
+  bottom: 68px;
+  box-sizing: border-box;
+  padding: 12px 16px 14px;
+  max-height: 42vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-top: 3px solid var(--accent-2);
+}
+
+/* Leave room for the reaction panel when one is open. */
+.lab-panel.is-narrow {
+  right: 432px;
+}
+
+.lab-panel header p {
+  margin: 8px 0 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.lab-tabs,
+.lab-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lab-tabs button,
+.lab-choices button {
+  padding: 4px 11px;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lab-tabs button.is-on,
+.lab-choices button.is-on {
+  color: #060a18;
+  font-weight: 650;
+  background: var(--gradient);
+  border-color: transparent;
+}
+
+.lab-choices button.is-drug {
+  background: linear-gradient(110deg, #ff8a8a, #ffb86b);
+}
+
+.lab-bench {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px 18px;
+}
+
+.lab-group {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.lab-slider {
+  display: grid;
+  gap: 2px;
+  font-size: 12.5px;
+}
+
+.lab-slider span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.lab-slider output {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-slider input {
+  width: 100%;
+  accent-color: var(--accent-2);
+}
+
+.lab-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lab-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.lab-legend span {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+.lab-readouts {
+  display: flex;
+  gap: 16px;
+}
+
+.lab-readout {
+  display: grid;
+}
+
+.lab-readout strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-readout span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.lab-trace {
+  width: 100%;
+  height: 56px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* The four stages of a motor's step; the current one is lit. */
+.lab-cycle {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.lab-cycle .is-now {
+  color: var(--text);
+  font-weight: 600;
 }

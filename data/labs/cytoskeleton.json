@@ -1,0 +1,257 @@
+{
+  "note": "Rate constants in the model blocks are chosen to reproduce textbook behaviour at a watchable speed; they are illustrative, not measured values. Motor stepping rates and step sizes are approximate textbook figures, and the motors are shown about fifty times slower than life.",
+  "microtubule": {
+    "title": "Microtubule dynamics",
+    "intro": "Microtubules never sit still. Each grows by adding GTP-tubulin at its plus end, then at an unpredictable moment switches to rapid shrinking (a catastrophe), and may switch back (a rescue). A cap of GTP-tubulin at the tip is what keeps a growing microtubule stable.",
+    "legend": [
+      {
+        "color": "#b8ff5c",
+        "label": "GTP-tubulin cap"
+      },
+      {
+        "color": "#8fa3c4",
+        "label": "GDP-tubulin lattice"
+      },
+      {
+        "color": "#ff6b5c",
+        "label": "Shrinking end"
+      }
+    ],
+    "model": {
+      "growthPerMicromolar": 0.3,
+      "criticalConcentration": 3,
+      "hydrolysisRate": 1.8,
+      "capNoise": 1.3,
+      "maxCap": 5,
+      "shrinkSpeed": 9,
+      "rescuePerMicromolar": 0.012,
+      "maxLength": 40,
+      "seedLength": 2
+    },
+    "controls": {
+      "tubulin": {
+        "label": "Free tubulin",
+        "unit": "µM",
+        "min": 2,
+        "max": 24,
+        "step": 1,
+        "default": 11
+      },
+      "hydrolysis": {
+        "label": "GTP hydrolysis",
+        "unit": "× normal",
+        "min": 0.2,
+        "max": 2.5,
+        "step": 0.1,
+        "default": 1
+      }
+    },
+    "drugs": [
+      {
+        "id": "paclitaxel",
+        "name": "Paclitaxel (Taxol)",
+        "description": "Binds β-tubulin along the lattice and holds the protofilaments together. Microtubules stop shrinking, so a dividing cell cannot remodel its spindle. Used in cancer chemotherapy.",
+        "effect": {
+          "shrinkFactor": 0.02,
+          "catastropheFactor": 0.03
+        }
+      },
+      {
+        "id": "nocodazole",
+        "name": "Nocodazole",
+        "description": "Binds free tubulin dimers and stops them adding to the tip. Growth stalls, caps are lost and microtubules disappear within minutes; washing the drug out lets them regrow.",
+        "effect": {
+          "tubulinFactor": 0.1
+        }
+      },
+      {
+        "id": "colchicine",
+        "name": "Colchicine",
+        "description": "Binds free tubulin dimers tightly; the few poisoned dimers that do add to a tip block further growth. Used to treat gout, where it stops white blood cells migrating.",
+        "effect": {
+          "tubulinFactor": 0.35,
+          "growthFactor": 0.25
+        }
+      }
+    ]
+  },
+  "actin": {
+    "title": "Actin at the leading edge",
+    "intro": "At the edge of a moving cell, actin filaments grow at their barbed ends against the membrane and are taken apart at the back, so the network treadmills forward. ATP-actin joins at the tip; as a subunit ages its ATP is hydrolysed and the phosphate released, marking old filament for disassembly.",
+    "legend": [
+      {
+        "color": "#ffe45c",
+        "label": "ATP-actin (new)"
+      },
+      {
+        "color": "#ff9f43",
+        "label": "ADP·Pᵢ-actin"
+      },
+      {
+        "color": "#c0506a",
+        "label": "ADP-actin (old)"
+      },
+      {
+        "color": "#b14dff",
+        "label": "Arp2/3 branch point"
+      },
+      {
+        "color": "#5ee7ff",
+        "label": "Capped barbed end"
+      }
+    ],
+    "model": {
+      "growthPerMicromolar": 1.1,
+      "lossRate": 2.2,
+      "capRate": 0.05,
+      "branchRate": 2.2,
+      "monomerPool": 1500,
+      "maxFilaments": 80,
+      "atpSubunits": 6,
+      "adpPiSubunits": 16
+    },
+    "controls": {
+      "actin": {
+        "label": "Actin monomers",
+        "unit": "µM",
+        "min": 1,
+        "max": 20,
+        "step": 1,
+        "default": 10
+      }
+    },
+    "regulators": [
+      {
+        "id": "arp23",
+        "name": "Arp2/3 complex",
+        "description": "Starts a new filament on the side of an existing one, at an angle of 70°, building a branched network.",
+        "default": true
+      },
+      {
+        "id": "capping",
+        "name": "Capping protein",
+        "description": "Blocks barbed ends shortly after they form. That keeps filaments short and stiff and saves monomers for the newest ends at the membrane.",
+        "default": true
+      },
+      {
+        "id": "cofilin",
+        "name": "Cofilin",
+        "description": "Binds old ADP-actin and severs and dismantles it, recycling subunits from the back of the network.",
+        "default": true
+      },
+      {
+        "id": "profilin",
+        "name": "Profilin",
+        "description": "Swaps ADP for ATP on free actin and delivers it to barbed ends, speeding growth.",
+        "default": true
+      }
+    ],
+    "drugs": [
+      {
+        "id": "cytochalasin",
+        "name": "Cytochalasin D",
+        "description": "Caps barbed ends, so filaments cannot grow. The edge stops advancing and the network drains away from behind.",
+        "effect": {
+          "capRate": 6
+        }
+      },
+      {
+        "id": "latrunculin",
+        "name": "Latrunculin",
+        "description": "Binds actin monomers and keeps them from polymerising. With no supply, the network disassembles.",
+        "effect": {
+          "monomerFactor": 0.03
+        }
+      },
+      {
+        "id": "phalloidin",
+        "name": "Phalloidin",
+        "description": "A death cap mushroom toxin that binds along filaments and stops them coming apart. Monomers are never recycled, so growth runs out of supply. Fluorescent phalloidin is the standard stain for actin filaments.",
+        "effect": {
+          "lossFactor": 0.02
+        }
+      }
+    ]
+  },
+  "motors": {
+    "title": "Motor proteins",
+    "intro": "Motor proteins turn ATP into steps. Each ATP hydrolysed moves the motor one step along its track, and the polarity of the filament fixes the direction. The three tracks are drawn to the same scale, so the stride lengths can be compared.",
+    "controls": {
+      "atp": {
+        "label": "ATP",
+        "unit": "µM",
+        "min": 1,
+        "max": 2000,
+        "step": 1,
+        "default": 1000
+      }
+    },
+    "analogue": {
+      "id": "amp-pnp",
+      "name": "AMP-PNP",
+      "description": "An ATP look-alike that cannot be hydrolysed. Kinesin binds it and locks onto the microtubule; this is how kinesin was first purified."
+    },
+    "motors": [
+      {
+        "id": "kinesin",
+        "name": "Kinesin-1",
+        "track": "microtubule",
+        "direction": 1,
+        "towards": "plus end (cell edge)",
+        "stepNm": [
+          8
+        ],
+        "maxStepsPerSecond": 100,
+        "km": 60,
+        "color": "#ffd84d",
+        "cycle": [
+          "ATP binds the front head; its neck linker zips forward and throws the rear head ahead",
+          "The new front head lands on the next tubulin dimer and releases ADP",
+          "The rear head hydrolyses its ATP",
+          "Phosphate leaves and the rear head lets go"
+        ]
+      },
+      {
+        "id": "dynein",
+        "name": "Cytoplasmic dynein",
+        "track": "microtubule",
+        "direction": -1,
+        "towards": "minus end (cell centre)",
+        "stepNm": [
+          8,
+          16,
+          24,
+          32
+        ],
+        "maxStepsPerSecond": 40,
+        "km": 40,
+        "color": "#7ee081",
+        "cycle": [
+          "ATP binds the motor ring and the head lets go of the microtubule",
+          "Hydrolysis primes the linker and the head swings toward the minus end",
+          "The head rebinds further along",
+          "Phosphate release drives the power stroke, pulling the cargo"
+        ]
+      },
+      {
+        "id": "myosin5",
+        "name": "Myosin V",
+        "track": "actin",
+        "direction": 1,
+        "towards": "barbed end (cell surface)",
+        "stepNm": [
+          36
+        ],
+        "maxStepsPerSecond": 12,
+        "km": 15,
+        "color": "#ff7ad9",
+        "cycle": [
+          "ATP binds the rear head, which lets go of actin",
+          "Hydrolysis recocks its lever arm as the front head's power stroke swings it forward",
+          "The swinging head finds actin 36 nm ahead",
+          "Phosphate, then ADP, are released and the head holds tight"
+        ]
+      }
+    ]
+  }
+}

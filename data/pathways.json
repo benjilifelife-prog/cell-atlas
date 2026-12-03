@@ -274,5 +274,18 @@
       "pdk1",
       "akt"
     ]
+  },
+  {
+    "id": "cytoskeleton-dynamics",
+    "name": "Cytoskeleton dynamics",
+    "description": "How the cell's filaments are built, taken apart and travelled along. Microtubules and actin filaments both burn a nucleotide after each subunit is added, which makes them unstable on purpose, and motor proteins use ATP to walk along them in a fixed direction.",
+    "cyclic": false,
+    "steps": [
+      "tubulin-gtp-hydrolysis",
+      "dynein",
+      "actin-atp-hydrolysis",
+      "arp23-branch-nucleation",
+      "myosin-v"
+    ]
   }
 ]

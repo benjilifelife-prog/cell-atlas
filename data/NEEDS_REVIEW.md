@@ -151,3 +151,26 @@ matching reaction, or the Reactome search did not return a matching human reacti
 | `insulin-receptor`, `pdk1`, `akt` | The Rhea IDs are the generic protein tyrosine, threonine and serine phosphorylation reactions. |
 | `akt` | AKT2 is listed as the main liver isoform; the substrate shown is GSK3β. |
 | Centrosome | No reaction in the list; its interior view is anatomy only. |
+
+## Added after the first 100: cytoskeleton dynamics
+
+Five reactions in `reactions/cytoskeleton-dynamics.json`. UniProt accessions, EC numbers
+and Rhea IDs were looked up in UniProt; everything else is `null`.
+
+| Reaction | Missing | What to check |
+| --- | --- | --- |
+| `tubulin-gtp-hydrolysis` | Reactome, KEGG | UniProt assigns the GTPase activity (RHEA:19669, EC 3.6.5.-) to α-tubulin, because α-tubulin supplies the catalytic residue for the GTP held by β-tubulin of the dimer below. TUBA1B is listed; the note names TUBB. |
+| `dynein` | EC, Reactome, Rhea, KEGG | UniProt gives no EC number or Rhea reaction for DYNC1H1. Reactome has dynein reactions for specific cargoes only. |
+| `actin-atp-hydrolysis` | Reactome, KEGG | RHEA:13065 is the generic ATP hydrolysis reaction; EC 3.6.4.- is incomplete, as UniProt gives it. |
+| `arp23-branch-nucleation` | EC, Reactome, Rhea, KEGG | Not an enzyme-catalysed reaction; the equation is descriptive. ACTR3 represents the seven-subunit complex. Reactome R-HSA-3928595 ("N-WASP binds ARP2/3 and G-actin") is close but is the activation step, so it was not used. |
+| `myosin-v` | EC, Reactome, Rhea, KEGG | MYO5B chosen as the hepatocyte-relevant isoform. Most single-molecule stepping work was done on myosin Va. |
+
+### The cytoskeleton lab (`labs/cytoskeleton.json`)
+
+- The rate constants under each `model` key are **not measurements**. They were tuned so
+  that the simulations show the textbook behaviour at a speed that can be watched.
+- Check the qualitative claims: what each drug binds and does, the 70° Arp2/3 branch
+  angle, step sizes (kinesin-1 8 nm; myosin V 36 nm; dynein 8 nm and multiples), and the
+  four-stage descriptions of each motor's cycle, which are simplified.
+- `maxStepsPerSecond` and `km` for each motor are round textbook-scale figures.
+- Dynein's step sizes are drawn with equal probability; real dynein takes mostly 8 nm steps.
