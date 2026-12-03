@@ -1,5 +1,5 @@
 {
-  "note": "Sizes and distances are to scale with one another, with one exception: when zoomed far out, filaments are drawn thicker than they are so that they stay visible. Proteins are shown as simple rounded shapes and the GTP molecule as a schematic without hydrogens; neither is an experimentally determined structure.",
+  "note": "Sizes and distances are to scale with one another, with one exception: when zoomed far out, filaments are drawn thicker than they are so that they stay visible. The four tubulins at the centre are an experimentally determined structure (PDB 6DPU, cryo-electron microscopy). The rest of the microtubule is drawn as spheres of the right size, and everything else as simple shapes.",
   "stops": [
     {
       "id": "cell",
@@ -34,14 +34,14 @@
       "name": "One tubulin dimer",
       "widthNm": 17,
       "size": "8 nm long: α and β, 4 nm each",
-      "description": "One α-tubulin and one β-tubulin, locked together for life. Each binds a GTP. The GTP held by α is buried between the two and is never used. The GTP held by β sits on the exposed plus-end face, and it is this one that matters for dynamics."
+      "description": "One α-tubulin and one β-tubulin, locked together for life. This is no longer a drawing: the four tubulins in front of you are the atoms of a real protofilament, from a microtubule structure solved by cryo-electron microscopy. Each tubulin binds a guanine nucleotide. The GTP held by α is buried inside the dimer and is never used. The one held by β sits on its plus-end face, where the next dimer docks, and it is this one that matters for dynamics."
     },
     {
       "id": "gtp",
-      "name": "GTP at the plus end of β-tubulin",
+      "name": "The nucleotide on β-tubulin",
       "widthNm": 3.4,
       "size": "About 1 nm long",
-      "description": "Guanosine triphosphate: a guanine base, a ribose sugar and three phosphates, with a magnesium ion. When the next dimer docks on top, its α-tubulin supplies the residue that splits off the last phosphate. That hydrolysis is the clock behind dynamic instability: a microtubule whose tip dimers have all hydrolysed their GTP falls apart."
+      "description": "The protein is now drawn as a trace of its backbone, so that the nucleotide inside can be seen: a guanine base, a ribose sugar and three phosphates, with a magnesium ion. In this structure it is GMPCPP, a GTP analogue that is hydrolysed very slowly, used to capture the lattice as it is before hydrolysis. With real GTP, the α-tubulin of the next dimer (to the right) supplies the residue that splits off the last phosphate. That hydrolysis is the clock behind dynamic instability: a microtubule whose tip dimers have all hydrolysed their GTP falls apart."
     }
   ],
   "labels": {
@@ -54,7 +54,7 @@
     "alpha": "α-tubulin",
     "beta": "β-tubulin",
     "nextAlpha": "α-tubulin of the next dimer",
-    "gtp": "GTP",
+    "gtp": "GMPCPP, standing in for GTP",
     "guanine": "Guanine",
     "ribose": "Ribose",
     "phosphates": "Three phosphates",

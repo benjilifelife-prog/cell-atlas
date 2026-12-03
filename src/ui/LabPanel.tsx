@@ -1,11 +1,17 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
+import { structureIndex } from '../data/structures'
 import { type Control, type Drug, lab, type LabScene } from '../labs/labData'
 import { labReadout, useLabStore } from '../labs/useLabStore'
 import { MOTOR_SLOWDOWN } from '../scene/labs/MotorLab'
+import { ligandAnchorKey } from '../scene/labs/StructureLab'
+import { useStructure } from '../scene/structures/useStructure'
 import { useAtlasStore } from '../state/useAtlasStore'
 import { useBottomInset } from './useBottomInset'
+import { SceneLabel } from './views/SceneLabel'
 
-const SCENES: LabScene[] = ['microtubule', 'actin', 'motors']
+const SCENES: LabScene[] = ['microtubule', 'actin', 'motors', 'structures']
+const headingOf = (scene: LabScene) => (scene === 'structures' ? structureIndex : lab[scene])
 const REFRESH_MS = 200
 
 interface SliderProps {
@@ -209,6 +215,75 @@ function MotorControls() {
   )
 }
 
+/** Chooses a real structure, says where it comes from and what to look for, and how to draw it. */
+function StructureControls() {
+  const { structureId, representation, set } = useLabStore()
+  const entry = structureIndex.structures.find((candidate) => candidate.id === structureId) ?? structureIndex.structures[0]
+  const source = useStructure(entry.id)?.source
+
+  return (
+    <>
+      <div className="lab-group">
+        <div className="lab-choices">
+          {structureIndex.structures.map(({ id, name }) => (
+            <button key={id} type="button" className={id === entry.id ? 'is-on' : ''} onClick={() => set({ structureId: id })}>
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="lab-choices" role="group" aria-label="How the structure is drawn">
+          <button type="button" className={representation === 'atoms' ? 'is-on' : ''} onClick={() => set({ representation: 'atoms' })}>
+            All atoms
+          </button>
+          <button type="button" className={representation === 'backbone' ? 'is-on' : ''} onClick={() => set({ representation: 'backbone' })}>
+            Backbone, to see inside
+          </button>
+        </div>
+        <ul className="lab-legend">
+          {entry.chains.map(({ label, color }) => (
+            <li key={label}>
+              <span style={{ background: color } as CSSProperties} />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="lab-group">
+        <h3>
+          PDB {entry.id}
+          {source && ` · ${source.method}${source.resolutionAngstrom ? `, ${source.resolutionAngstrom} Å` : ''}`}
+        </h3>
+        <p className="lab-note is-bright">{entry.summary}</p>
+        {source && (
+          <p className="lab-note">
+            <a href={source.url} target="_blank" rel="noreferrer">
+              {source.title}
+            </a>
+            {source.journal && ` · ${source.journal} ${source.year ?? ''}`}
+            {source.doi && (
+              <>
+                {' · '}
+                <a href={`https://doi.org/${source.doi}`} target="_blank" rel="noreferrer">
+                  paper
+                </a>
+              </>
+            )}
+            {!entry.verified && ' · description not yet verified'}
+          </p>
+        )}
+      </div>
+      <div className="lab-group">
+        <h3>What to look for</h3>
+        <ul className="lab-points">
+          {entry.lookFor.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+}
+
 /**
  * The bench for the cytoskeleton lab, shown while the cytoskeleton is focused: choose an
  * experiment, set its conditions, add a drug and read the measurements.
@@ -218,6 +293,7 @@ export function LabPanel() {
   const besideReaction = useAtlasStore((state) => state.selectedReactionId !== null)
   const scene = useLabStore((state) => state.scene)
   const set = useLabStore((state) => state.set)
+  const structureId = useLabStore((state) => state.structureId)
   // The measurements change every frame; redraw them a few times a second.
   const [, refresh] = useState(0)
   useEffect(() => {
@@ -229,23 +305,37 @@ export function LabPanel() {
   useBottomInset(panel, open)
   if (!open) return null
 
+  const structure = structureIndex.structures.find((entry) => entry.id === structureId)
+
   return (
-    <section ref={panel} className={besideReaction ? 'lab-panel is-narrow' : 'lab-panel'} aria-label="Cytoskeleton lab">
-      <header>
-        <div className="lab-tabs" role="tablist">
-          {SCENES.map((id) => (
-            <button key={id} type="button" role="tab" aria-selected={scene === id} className={scene === id ? 'is-on' : ''} onClick={() => set({ scene: id })}>
-              {lab[id].title}
-            </button>
+    <>
+      {scene === 'structures' && (
+        <div className="label-layer">
+          {structure?.ligands.map(({ id, label }) => (
+            <SceneLabel key={`${structure.id}:${id}`} at={ligandAnchorKey(id)}>
+              {label}
+            </SceneLabel>
           ))}
         </div>
-        <p>{lab[scene].intro}</p>
-      </header>
-      <div className="lab-bench">
-        {scene === 'microtubule' && <MicrotubuleControls />}
-        {scene === 'actin' && <ActinControls />}
-        {scene === 'motors' && <MotorControls />}
-      </div>
-    </section>
+      )}
+      <section ref={panel} className={besideReaction ? 'lab-panel is-narrow' : 'lab-panel'} aria-label="Cytoskeleton lab">
+        <header>
+          <div className="lab-tabs" role="tablist">
+            {SCENES.map((id) => (
+              <button key={id} type="button" role="tab" aria-selected={scene === id} className={scene === id ? 'is-on' : ''} onClick={() => set({ scene: id })}>
+                {headingOf(id).title}
+              </button>
+            ))}
+          </div>
+          <p>{headingOf(scene).intro}</p>
+        </header>
+        <div className="lab-bench">
+          {scene === 'microtubule' && <MicrotubuleControls />}
+          {scene === 'actin' && <ActinControls />}
+          {scene === 'motors' && <MotorControls />}
+          {scene === 'structures' && <StructureControls />}
+        </div>
+      </section>
+    </>
   )
 }

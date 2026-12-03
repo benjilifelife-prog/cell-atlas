@@ -4,6 +4,7 @@ import type { FocusTarget } from '../../state/useAtlasStore'
 import { ActinLab } from '../labs/ActinLab'
 import { MicrotubuleLab } from '../labs/MicrotubuleLab'
 import { MotorLab } from '../labs/MotorLab'
+import { StructureLab } from '../labs/StructureLab'
 import { InteriorStage } from './InteriorStage'
 import type { Slots } from './placeReactions'
 
@@ -17,8 +18,8 @@ const slots: Slots = {
 
 /**
  * The cytoskeleton's interior is a small laboratory: three live experiments on how
- * filaments grow, shrink and carry traffic. The lab panel chooses the experiment and
- * sets its conditions.
+ * filaments grow, shrink and carry traffic, and a bench of real protein structures. The
+ * lab panel chooses between them and sets the conditions.
  */
 export function CytoskeletonInterior({ focus }: { focus: FocusTarget }) {
   const scene = useLabStore((state) => state.scene)
@@ -28,6 +29,7 @@ export function CytoskeletonInterior({ focus }: { focus: FocusTarget }) {
       {scene === 'microtubule' && <MicrotubuleLab />}
       {scene === 'actin' && <ActinLab />}
       {scene === 'motors' && <MotorLab />}
+      {scene === 'structures' && <StructureLab />}
     </InteriorStage>
   )
 }

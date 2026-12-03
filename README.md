@@ -7,8 +7,9 @@ explanation. Then experiment: grow and poison microtubules, break a step and wat
 fails, switch between fed and fasted, ride a kinesin, stain the cell, watch it divide,
 zoom out to the liver lobule or in to a single GTP molecule.
 
-It is an educational visualisation, not a physical simulation. Everything is drawn with
-procedural geometry; nothing is downloaded at run time and there is no backend.
+It is an educational visualisation, not a physical simulation. Almost everything is drawn
+with procedural geometry. The exception is five protein structures from the Protein Data
+Bank, whose coordinates are saved in the repository. Nothing is downloaded at run time.
 
 ## Run it
 
@@ -65,6 +66,12 @@ Click the cytoskeleton. Instead of a still picture it opens three live experimen
 These are small stochastic models tuned to show textbook behaviour. Their rate constants
 are not measurements.
 
+A fourth tab, **Real structures**, shows experimentally determined structures drawn from
+their deposited atoms: a patch of microtubule wall, kinesin-1 on tubulin, an actin
+filament held by phalloidin, the Arp2/3 branch junction, and tubulin with paclitaxel
+bound. Switch between all atoms and a backbone trace that reveals the nucleotides and
+drugs inside.
+
 ### Other ways of looking
 
 - **Ride a kinesin** (toolbar): a first-person trip along a microtubule from the
@@ -78,8 +85,8 @@ are not measurements.
     cytokinesis fail and leaves a binucleate cell.
   - *Liver lobule:* thousands of hepatocytes between the portal triads and the central
     vein, coloured by any of ten functions that differ along that route.
-  - *Powers of ten:* one continuous zoom from the whole cell to a GTP molecule in
-    β-tubulin, with a scale bar.
+  - *Powers of ten:* one continuous zoom from the whole cell to the nucleotide held by
+    β-tubulin, with a scale bar. The last stretch is a real structure (PDB 6DPU).
 
 Three switches can be added to the address:
 
@@ -103,8 +110,11 @@ data/                      All the biology. Nothing biological is written in com
   mitosis.json             Stages of cell division
   lobule.json              The liver lobule and its zoned functions
   scales.json              Stops of the powers-of-ten zoom
+  structures.json          The real protein structures: what each is and what to look for
+  structures/<pdb>.json    Their atomic coordinates, generated from Protein Data Bank files
   views.json               View names, kinesin ride facts, fluorescent stains
   NEEDS_REVIEW.md          Every missing ID and judgement call, for checking by hand
+tools/                     Script that turns PDB files into data/structures/*.json
 src/
   data/                    Schemas (zod), loaders, validation, derived links
   lib/                     Search, and the quiz question generator
@@ -117,6 +127,7 @@ src/
     interiors/             The opened-up view of each organelle
     labs/                  The cytoskeleton experiments, drawn
     reactions/             Reaction markers and the links between compartments
+    structures/            Drawing a protein structure from its atoms
     views/                 Kinesin ride, optical section, mitosis, lobule, powers of ten
   ui/                      Sidebar, reaction panel, labels, toolbar, view panels
 ```
@@ -263,6 +274,21 @@ each reaction it targets, and in the quiz.
 
 All of these are checked by `npm run validate:data` and when the app starts.
 
+### Adding a protein structure
+
+1. Download the entry's mmCIF file from the Protein Data Bank into its own folder:
+   `raw/7XYZ/7XYZ.cif.gz` (from `https://files.rcsb.org/download/7XYZ.cif.gz`).
+2. Add the identifier to `IDS` in `tools/build_structures.py` and run it (it needs Python
+   with numpy, and fetches the entry's title and citation from the RCSB):
+   `python3 tools/build_structures.py tools raw data/structures`. Run it over a folder
+   holding every structure in `IDS`, since it rewrites them all.
+3. Describe it in `data/structures.json`: `name`, `summary`, `lookFor`, how its chains
+   are grouped and coloured, which ligands to label, and `verified: false`. Every chain
+   in the file must belong to a group.
+
+PDB coordinates are in the public domain (CC0). Cite the entry and its paper, which the
+app shows beside each structure.
+
 ### Verifying an entry
 
 Check the equation, enzyme, IDs, cofactors, regulators and summary against a source you
@@ -307,7 +333,10 @@ the toolbar then shows "Performance mode", which can be clicked to switch them b
   section through a mitochondrion shows a ring rather than a filled shape.
 - **The dividing cell** has 12 chromosomes rather than 46 and its timing is compressed.
 - **The lobule** is a tidy hexagon three cells deep with qualitative gradients.
-- **Powers of ten** shows proteins as rounded shapes and GTP as a schematic. Neither is
-  an experimentally determined structure.
+- **Powers of ten** shows four tubulins from a real structure (in which β-tubulin holds
+  the GTP analogue GMPCPP); the rest of the microtubule is spheres, and everything else
+  simple shapes.
+- **Real structures** are single snapshots at 3 to 5 Å, without hydrogens or water, and
+  mostly from cow, pig and rabbit proteins.
 
 See `data/NEEDS_REVIEW.md` for the simplifications made in the data.

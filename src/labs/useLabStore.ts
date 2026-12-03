@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { structureIndex } from '../data/structures'
+import type { Representation } from '../scene/structures/StructureModel'
 import { lab, type LabScene } from './labData'
 
 interface LabState {
@@ -13,6 +15,9 @@ interface LabState {
   atp: number
   /** The non-hydrolysable ATP analogue is in the buffer. */
   analogue: boolean
+  /** The real structure on show, by PDB id, and how it is drawn. */
+  structureId: string
+  representation: Representation
   set: (change: Partial<Omit<LabState, 'set' | 'toggleRegulator'>>) => void
   toggleRegulator: (id: string) => void
 }
@@ -28,6 +33,8 @@ export const useLabStore = create<LabState>((set) => ({
   actinDrug: null,
   atp: lab.motors.controls.atp.default,
   analogue: false,
+  structureId: structureIndex.structures[0].id,
+  representation: 'atoms',
   set: (change) => set(change),
   toggleRegulator: (id) => set((state) => ({ regulators: { ...state.regulators, [id]: !state.regulators[id] } })),
 }))

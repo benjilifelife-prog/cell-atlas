@@ -1,0 +1,300 @@
+{
+  "title": "Real structures",
+  "intro": "These are experimentally determined structures from the Protein Data Bank, drawn from their deposited atomic coordinates. Drag to turn them. Switch to the backbone view to see the nucleotides and drugs held inside.",
+  "note": "Hydrogen atoms and water are not in these files. Colours are added by the atlas. Each structure is one snapshot of one state, at a resolution of 3 to 5 Å.",
+  "structures": [
+    {
+      "id": "6DPU",
+      "name": "A patch of microtubule wall",
+      "summary": "Six tubulin dimers from the wall of a microtubule, seen from outside: three protofilaments side by side, each two dimers long. The microtubules were grown with GMPCPP, a GTP analogue that is hydrolysed very slowly, so this is the lattice as it is before hydrolysis, the state of the GTP cap.",
+      "lookFor": [
+        "α- and β-tubulin alternate along each protofilament. They are so alike in shape that only the colouring tells them apart.",
+        "Every tubulin holds a nucleotide on the side facing the plus end (to the right). α's GTP is buried inside its own dimer. β's nucleotide, GMPCPP here, lies exactly where the next dimer docks.",
+        "Neighbouring protofilaments touch through loops along their sides. These lateral contacts are what give way when a shrinking microtubule peels apart."
+      ],
+      "chains": [
+        {
+          "ids": [
+            "A",
+            "C",
+            "E",
+            "J",
+            "K",
+            "L"
+          ],
+          "label": "α-tubulin",
+          "color": "#c9d5e8"
+        },
+        {
+          "ids": [
+            "B",
+            "D",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "label": "β-tubulin",
+          "color": "#7f97c2"
+        }
+      ],
+      "ligands": [
+        {
+          "id": "GTP",
+          "label": "GTP, in α-tubulin"
+        },
+        {
+          "id": "G2P",
+          "label": "GMPCPP, in β-tubulin"
+        }
+      ],
+      "verified": false,
+      "view": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "3J8Y",
+      "name": "Kinesin-1 on its track",
+      "summary": "The motor domain of human kinesin-1 bound to one tubulin dimer in a microtubule, with an ATP analogue in its active site. This is the tightly bound state in which the neck linker docks and the partner head is thrown forward.",
+      "lookFor": [
+        "The motor sits across the junction of α- and β-tubulin within one dimer. Binding sites of this kind repeat every 8 nm along a protofilament, which is why kinesin's step is 8 nm.",
+        "The nucleotide is held on the far side of the motor from the microtubule. Small movements around it are passed through the motor to the surface that grips tubulin.",
+        "Kinesin binds the outer surface of the microtubule; the face of tubulin turned away from it lines the hollow inside."
+      ],
+      "chains": [
+        {
+          "ids": [
+            "K"
+          ],
+          "label": "Kinesin-1 motor domain",
+          "color": "#ffd84d"
+        },
+        {
+          "ids": [
+            "A"
+          ],
+          "label": "α-tubulin",
+          "color": "#c9d5e8"
+        },
+        {
+          "ids": [
+            "B"
+          ],
+          "label": "β-tubulin",
+          "color": "#7f97c2"
+        }
+      ],
+      "ligands": [
+        {
+          "id": "ATP",
+          "label": "ATP analogue, in kinesin"
+        },
+        {
+          "id": "GTP",
+          "label": "GTP, in α-tubulin"
+        },
+        {
+          "id": "GDP",
+          "label": "GDP, in β-tubulin"
+        }
+      ],
+      "verified": false,
+      "view": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "6T1Y",
+      "name": "An actin filament held by phalloidin",
+      "summary": "Five actin subunits from a filament, with the death cap toxin phalloidin bound. Each actin holds ADP, so this is aged filament.",
+      "lookFor": [
+        "The subunits form two strands that wind slowly round each other. Each subunit touches neighbours in its own strand and in the other.",
+        "Phalloidin sits where three subunits meet and ties them together. That is why a filament with phalloidin bound cannot come apart, and why the actin experiment stalls when you add it.",
+        "ADP lies in the cleft at the centre of each subunit. It was ATP when the subunit joined the filament."
+      ],
+      "chains": [
+        {
+          "ids": [
+            "A",
+            "C",
+            "E"
+          ],
+          "label": "Actin",
+          "color": "#e59aa6"
+        },
+        {
+          "ids": [
+            "B",
+            "D"
+          ],
+          "label": "Actin (other strand)",
+          "color": "#c9788d"
+        },
+        {
+          "ids": [
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "label": "Phalloidin",
+          "color": "#ff3d9a"
+        }
+      ],
+      "ligands": [
+        {
+          "id": "ADP",
+          "label": "ADP, in actin"
+        }
+      ],
+      "verified": false,
+      "view": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "7TPT",
+      "name": "The Arp2/3 branch junction",
+      "summary": "The Arp2/3 complex holding a daughter actin filament on the side of a mother filament. This is the real junction behind the 70° branches in the actin experiment.",
+      "lookFor": [
+        "Arp2 and Arp3 are shaped like actin. Side by side, they stand in for the first two subunits of the daughter filament, which then grows from them.",
+        "The other five subunits of the complex hold it against the mother filament.",
+        "Phalloidin was added to keep the filaments intact for imaging."
+      ],
+      "chains": [
+        {
+          "ids": [
+            "A"
+          ],
+          "label": "Arp3",
+          "color": "#b14dff"
+        },
+        {
+          "ids": [
+            "B"
+          ],
+          "label": "Arp2",
+          "color": "#7a5cff"
+        },
+        {
+          "ids": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "label": "ARPC1–5",
+          "color": "#5ee7ff"
+        },
+        {
+          "ids": [
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "Q",
+            "R",
+            "S",
+            "T",
+            "U"
+          ],
+          "label": "Actin (mother and daughter filaments)",
+          "color": "#e59aa6"
+        },
+        {
+          "ids": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o"
+          ],
+          "label": "Phalloidin",
+          "color": "#ff3d9a"
+        }
+      ],
+      "ligands": [
+        {
+          "id": "ADP",
+          "label": "ADP"
+        }
+      ],
+      "verified": false,
+      "view": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "1JFF",
+      "name": "Tubulin with paclitaxel bound",
+      "summary": "One αβ-tubulin dimer from flat sheets of protofilaments held together by paclitaxel (Taxol), solved by electron crystallography. It shows where the drug in the microtubule experiment binds.",
+      "lookFor": [
+        "Paclitaxel sits in a pocket of β-tubulin, on the face that lines the inside of the microtubule. From there it strengthens the contacts between protofilaments.",
+        "β-tubulin holds GDP: its GTP was hydrolysed after the dimer joined the polymer.",
+        "α-tubulin's GTP is buried where the two halves of the dimer meet, and is never hydrolysed."
+      ],
+      "chains": [
+        {
+          "ids": [
+            "A"
+          ],
+          "label": "α-tubulin",
+          "color": "#c9d5e8"
+        },
+        {
+          "ids": [
+            "B"
+          ],
+          "label": "β-tubulin",
+          "color": "#7f97c2"
+        }
+      ],
+      "ligands": [
+        {
+          "id": "TA1",
+          "label": "Paclitaxel (Taxol)"
+        },
+        {
+          "id": "GTP",
+          "label": "GTP, in α-tubulin"
+        },
+        {
+          "id": "GDP",
+          "label": "GDP, in β-tubulin"
+        }
+      ],
+      "verified": false,
+      "view": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

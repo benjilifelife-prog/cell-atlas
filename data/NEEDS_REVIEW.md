@@ -247,5 +247,28 @@ be read through once.
   25 nm, tubulin monomer 4 nm, ribosome 25 nm, actin filament 7 nm). Check the statement
   that the next dimer's α-tubulin supplies the residue that completes the GTPase site,
   and the "three hepatocytes across a human hair" comparison.
-- The schematic GTP in `src/scene/views/gtpModel.ts` has the right heavy atoms and
-  connectivity (tested: C10 N5 O14 P3 plus Mg) but its geometry is drawn, not measured.
+- The dimer and nucleotide at the end of the zoom are now drawn from PDB 6DPU; see
+  "Protein structures" below.
+
+## Protein structures
+
+`data/structures/*.json` hold atomic coordinates from the Protein Data Bank, reduced by
+`tools/build_structures.py` (heavy atoms only, no water, rotated into a convenient frame,
+rounded to 0.1 Å). The PDB identifiers were checked against the RCSB's records, and each
+file's title, method, resolution and citation were fetched from the RCSB, not typed.
+
+| PDB | What it is | Things to know |
+| --- | --- | --- |
+| 6DPU | GMPCPP microtubule, 6 tubulin dimers (pig brain), cryo-EM 3.1 Å | β-tubulin holds GMPCPP, not GTP. The plus-end direction was worked out from where each tubulin holds its nucleotide, and "outside" from the curvature of the three protofilaments. Used in the powers-of-ten zoom (chains K, B, A, H). |
+| 3J8Y | Human kinesin-1 motor on tubulin, cryo-EM 5 Å | The nucleotide is deposited as ATP; the title calls the state "ATP analog-bound". At 5 Å, side-chain positions are approximate. |
+| 6T1Y | Phalloidin-stabilised F-actin (rabbit muscle), cryo-EM 3.3 Å | Muscle actin, not the cytoplasmic β-actin of the atlas's reaction. Which end is the barbed end is not marked. Colouring chains A, C, E and B, D as the two strands assumes the chains are deposited in order along the filament. |
+| 7TPT | Arp2/3 complex at a branch junction (bovine complex, rabbit actin), cryo-EM 3.9 Å | Mother and daughter filaments are not coloured separately. |
+| 1JFF | αβ-tubulin with paclitaxel (bovine brain), electron crystallography 3.5 Å | From zinc-induced sheets, in which protofilaments run antiparallel, not from a microtubule. |
+
+The names, summaries and "what to look for" points in `data/structures.json` are my own
+text and carry `"verified": false`. Check in particular: that kinesin binds across the
+α–β junction within one dimer; that paclitaxel's pocket faces the lumen; that phalloidin
+sits where three actin subunits meet; and the description of the kinesin state in 3J8Y.
+
+None of the species is human except kinesin; tubulin and actin are so conserved that this
+is the norm for these structures.

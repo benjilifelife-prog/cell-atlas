@@ -65,7 +65,7 @@ export const lab = labSchema.parse(raw)
 export type Drug = z.infer<typeof drug>
 export type Control = z.infer<typeof control>
 export type MotorSpec = (typeof lab.motors.motors)[number]
-export type LabScene = 'microtubule' | 'actin' | 'motors'
+export type LabScene = 'microtubule' | 'actin' | 'motors' | 'structures'
 
 /** The model changes made by the selected drug, or none. */
 export function effectOf(drugs: Drug[], id: string | null): Record<string, number> {

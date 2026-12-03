@@ -1,15 +1,16 @@
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { Color, CylinderGeometry, DoubleSide, type Group, type InstancedMesh, MathUtils, Matrix4, type Mesh, type MeshStandardMaterial, Quaternion, Vector3 } from 'three'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { CylinderGeometry, DoubleSide, type Group, type InstancedMesh, MathUtils, Matrix4, Quaternion, Vector3 } from 'three'
 import { NARROWEST, WIDEST } from '../../data/scales'
+import { NM, type StructureData, structureIndex } from '../../data/structures'
 import { mulberry32, randomRange, randomUnitVector } from '../geometry/seededRandom'
 import { OrganelleMaterial } from '../organelles/OrganelleMaterial'
 import { detailPalette, palette } from '../palette'
 import { anchorPosition } from '../screenAnchors'
-import { ELEMENT_STYLE, gtp } from './gtpModel'
-import { setSegment } from './segments'
+import { StructureModel } from '../structures/StructureModel'
+import { useStructure } from '../structures/useStructure'
 
-// Everything in this scene is placed in nanometres, around one GTP molecule at the origin,
+// Everything in this scene is placed in nanometres, around the nucleotide held by one β-tubulin,
 // and the whole world is scaled so that the chosen field of view fills the frame. Zooming
 // changes that scale; the camera never moves.
 
@@ -85,8 +86,8 @@ function buildWorld() {
     for (let i = -80; i <= 80; i++) {
       const x = i * TUBULIN + 2 + (filament === 0 ? 0 : stagger % TUBULIN)
       if (Math.abs(x) > LATTICE_HALF_LENGTH) continue
-      // The dimer at the origin and its neighbour are drawn separately, so they can be seen through.
-      if (filament === 0 && x >= -6.5 && x <= 2.5) continue
+      // Four tubulins of this protofilament are drawn from a real structure instead.
+      if (filament === 0 && Math.abs(x) < 6.5) continue
       const bead = new Vector3(x, AXIS_Y + PROTOFILAMENT_RADIUS * Math.cos(angle), PROTOFILAMENT_RADIUS * Math.sin(angle))
       const index = Math.round((x - 2 - (filament === 0 ? 0 : stagger % TUBULIN)) / TUBULIN)
       ;(index % 2 === 0 ? alpha : beta).push(bead)
@@ -147,52 +148,50 @@ function Spheres({ points, radius, color, detail = 1 }: { points: Vector3[]; rad
   )
 }
 
-/** The GTP molecule as balls and sticks, lying in the interface between two tubulins. */
-function Gtp() {
-  const atoms = useRef<InstancedMesh>(null)
-  const bonds = useRef<InstancedMesh>(null)
-  const stick = useMemo(() => new CylinderGeometry(0.018, 0.018, 1, 6).translate(0, 0.5, 0), [])
+// The structure that supplies the tubulins at the centre of the view, and its entry in the index.
+const LATTICE_STRUCTURE = '6DPU'
+const latticeEntry = structureIndex.structures.find((entry) => entry.id === LATTICE_STRUCTURE)!
+// Below this field of view (nm) the protein is drawn as a backbone, so the nucleotide inside shows.
+const BACKBONE_BELOW = 9
+const BASE_ATOMS = new Set(['N9', 'C8', 'N7', 'C5', 'C6', 'O6', 'N1', 'C2', 'N2', 'N3', 'C4'])
+const RIBOSE_ATOMS = new Set(["C1'", "C2'", "C3'", "C4'", "O4'"])
 
-  useLayoutEffect(() => {
-    if (!atoms.current || !bonds.current) return
-    const matrix = new Matrix4()
-    const color = new Color()
-    gtp.atoms.forEach(({ element, position }, i) => {
-      const { radius, color: hex } = ELEMENT_STYLE[element]
-      atoms.current!.setMatrixAt(i, matrix.makeScale(radius, radius, radius).setPosition(position))
-      atoms.current!.setColorAt(i, color.set(hex))
+/** Points to hang labels on, in nanometres, found from the structure itself. */
+function labelPoints(data: StructureData): Record<string, Vector3> {
+  const { alpha, beta, nextAlpha } = data.dimer!
+  const top = (chainId: string) => {
+    const { trace } = data.chains.find((chain) => chain.id === chainId)!
+    const centre = new Vector3()
+    for (let i = 0; i < trace.length; i += 3) centre.add(new Vector3(trace[i], trace[i + 1], trace[i + 2]))
+    return centre.multiplyScalar((NM * 3) / trace.length).add(new Vector3(0, 2.3, 0))
+  }
+  const nucleotide = data.ligands.find((ligand) => ligand.chain === beta && ligand.id === 'G2P')!
+  const where = (wanted: (name: string, element: string) => boolean) => {
+    const centre = new Vector3()
+    let count = 0
+    nucleotide.atoms.forEach((name, i) => {
+      if (!wanted(name, nucleotide.elements[i])) return
+      centre.add(new Vector3(nucleotide.xyz[i * 3], nucleotide.xyz[i * 3 + 1], nucleotide.xyz[i * 3 + 2]))
+      count++
     })
-    gtp.bonds.forEach(([a, b], i) => setSegment(bonds.current!, i, gtp.atoms[a].position, gtp.atoms[b].position))
-    atoms.current.instanceMatrix.needsUpdate = true
-    atoms.current.instanceColor!.needsUpdate = true
-    bonds.current.instanceMatrix.needsUpdate = true
-  }, [])
-
-  return (
-    <>
-      <instancedMesh ref={atoms} args={[undefined, undefined, gtp.atoms.length]} frustumCulled={false}>
-        <icosahedronGeometry args={[1, 3]} />
-        <OrganelleMaterial color="#ffffff" roughness={0.35} />
-      </instancedMesh>
-      <instancedMesh ref={bonds} args={[undefined, undefined, gtp.bonds.length]} geometry={stick} frustumCulled={false}>
-        <OrganelleMaterial color="#d8dde8" />
-      </instancedMesh>
-    </>
-  )
+    return centre.multiplyScalar(NM / Math.max(count, 1))
+  }
+  return {
+    alpha: top(alpha),
+    beta: top(beta),
+    nextAlpha: top(nextAlpha),
+    gtp: where(() => true).add(new Vector3(0, 0.45, 0)),
+    guanine: where((name) => BASE_ATOMS.has(name)),
+    ribose: where((name) => RIBOSE_ATOMS.has(name)),
+    phosphates: where((name) => name === 'PB'),
+    magnesium: where((_, element) => element === 'Mg'),
+  }
 }
 
-// The GTP sits where one dimer meets the next, turned a little so that its rings face the viewer.
-const GTP_POSITION = new Vector3(0, 0.5, 0)
-const GTP_TURN = new Quaternion().setFromAxisAngle(Y_AXIS, 0.45)
-const featured = [
-  { key: 'alpha', x: -6, color: tubulinColors.alpha },
-  { key: 'beta', x: -2, color: tubulinColors.beta },
-  { key: 'nextAlpha', x: 2, color: tubulinColors.alpha },
-]
-
 /**
- * One continuous zoom from a whole hepatocyte down to a single GTP molecule held by
- * β-tubulin in the wall of a microtubule: a factor of ten thousand.
+ * One continuous zoom from a whole hepatocyte down to the nucleotide held by one
+ * β-tubulin in the wall of a microtubule: a factor of ten thousand. The last stretch
+ * is drawn from an experimentally determined structure.
  */
 export function ScalesScene() {
   const gl = useThree((state) => state.gl)
@@ -200,8 +199,11 @@ export function ScalesScene() {
   const cellLevel = useRef<Group>(null)
   const cytoplasm = useRef<Group>(null)
   const lattice = useRef<Group>(null)
-  const molecule = useRef<Group>(null)
-  const shells = useRef<(Mesh | null)[]>([])
+  const real = useStructure(LATTICE_STRUCTURE)
+  const labels = useMemo(() => real && labelPoints(real), [real])
+  // The stored frame has the nucleotide at the origin; the drawn lattice is shifted to meet it.
+  const latticeShift = useMemo(() => new Vector3(...(real?.interDimerContact ?? [0, 0, 0])).multiplyScalar(NM), [real])
+  const [backbone, setBackbone] = useState(false)
   const { mitochondria, others, ribosomes, alpha, beta } = useMemo(buildWorld, [])
   const mitochondriaMesh = useRef<InstancedMesh>(null)
   const followed: Segment[] = useMemo(
@@ -242,15 +244,7 @@ export function ScalesScene() {
     if (cellLevel.current) cellLevel.current.visible = width > 900
     if (cytoplasm.current) cytoplasm.current.visible = width > 25 && width < 14000
     if (lattice.current) lattice.current.visible = width < 2600
-    if (molecule.current) molecule.current.visible = width < 70
-    // The three tubulins around the GTP turn glassy as the view closes in on it.
-    const glass = MathUtils.clamp((width - 14) / 36, 0, 1)
-    for (const shell of shells.current) {
-      if (!shell) continue
-      const material = shell.material as MeshStandardMaterial
-      material.opacity = MathUtils.lerp(0.13, 0.999, glass)
-      material.depthWrite = glass > 0.9
-    }
+    if (width < BACKBONE_BELOW !== backbone) setBackbone(width < BACKBONE_BELOW)
 
     // Points for the labels, in scene units.
     const at = (key: string, x: number, y: number, z: number) => anchorPosition(`scales:${key}`).set(x * scale, y * scale, z * scale)
@@ -261,12 +255,7 @@ export function ScalesScene() {
     at('vesicle', VESICLE.x, VESICLE.y + VESICLE_RADIUS, VESICLE.z)
     at('ribosome', ribosomes[0].x, ribosomes[0].y + RIBOSOME_RADIUS, ribosomes[0].z)
     at('actin', 100, 190, 0)
-    for (const { key, x } of featured) at(key, x, TUBULIN_RADIUS, 0)
-    at('gtp', GTP_POSITION.x, GTP_POSITION.y + 0.5, GTP_POSITION.z)
-    for (const [key, point] of Object.entries(gtp.parts)) {
-      const placed = point.clone().applyQuaternion(GTP_TURN).add(GTP_POSITION)
-      at(key, placed.x, placed.y, placed.z)
-    }
+    if (labels) for (const [key, point] of Object.entries(labels)) at(key, point.x, point.y, point.z)
   })
 
   return (
@@ -291,7 +280,9 @@ export function ScalesScene() {
         <Filaments segments={others} radius={MICROTUBULE_RADIUS} color={palette.cytoskeleton} />
       </group>
 
-      <Filaments segments={followed} radius={MICROTUBULE_RADIUS} color={tubulinColors.beta} />
+      <group position={latticeShift}>
+        <Filaments segments={followed} radius={MICROTUBULE_RADIUS} color={tubulinColors.beta} />
+      </group>
 
       <group ref={cytoplasm}>
         <Spheres points={ribosomes} radius={RIBOSOME_RADIUS} color={palette.ribosome} />
@@ -305,25 +296,11 @@ export function ScalesScene() {
       </group>
 
       <group ref={lattice}>
-        <Spheres points={alpha} radius={TUBULIN_RADIUS} color={tubulinColors.alpha} detail={2} />
-        <Spheres points={beta} radius={TUBULIN_RADIUS} color={tubulinColors.beta} detail={2} />
-        {featured.map(({ key, x, color }, i) => (
-          <mesh
-            key={key}
-            ref={(mesh) => {
-              shells.current[i] = mesh
-            }}
-            position={[x, 0, 0]}
-            renderOrder={5}
-          >
-            <icosahedronGeometry args={[TUBULIN_RADIUS, 4]} />
-            <OrganelleMaterial color={color} opacity={0.999} />
-          </mesh>
-        ))}
-      </group>
-
-      <group ref={molecule} position={GTP_POSITION} quaternion={GTP_TURN}>
-        <Gtp />
+        <group position={latticeShift}>
+          <Spheres points={alpha} radius={TUBULIN_RADIUS} color={tubulinColors.alpha} detail={2} />
+          <Spheres points={beta} radius={TUBULIN_RADIUS} color={tubulinColors.beta} detail={2} />
+        </group>
+        {real && <StructureModel data={real} entry={latticeEntry} representation={backbone ? 'backbone' : 'atoms'} chains={real.protofilament} backboneRadius={0.06} />}
       </group>
     </group>
   )
