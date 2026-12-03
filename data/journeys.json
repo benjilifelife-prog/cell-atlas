@@ -1,0 +1,266 @@
+[
+  {
+    "id": "glucose-into-storage",
+    "name": "A glucose molecule after a meal",
+    "description": "From the blood into a glycogen granule.",
+    "stops": [
+      {
+        "reactionId": "glucose-transporter-2",
+        "text": "Blood from the gut is rich in glucose after a meal. GLUT2 lets it flow down its concentration gradient into the hepatocyte. No energy is spent, and no insulin is needed for this step in liver."
+      },
+      {
+        "reactionId": "glucokinase",
+        "text": "Glucokinase adds a phosphate. Glucose 6-phosphate cannot go back through GLUT2, so the sugar is now trapped in the cell."
+      },
+      {
+        "reactionId": "udp-glucose-pyrophosphorylase",
+        "text": "After its phosphate is moved to carbon 1, the glucose is joined to UDP. UDP-glucose is the activated form: the bond to UDP holds the energy that will make the next step run."
+      },
+      {
+        "reactionId": "glycogen-synthase",
+        "text": "On the surface of a glycogen granule, glycogen synthase adds the glucose to the end of a growing chain. Insulin has switched the enzyme on."
+      },
+      {
+        "reactionId": "glycogen-branching-enzyme",
+        "text": "Every dozen or so glucoses, the branching enzyme cuts off the end of a chain and reattaches it as a side branch. More branches mean more ends, and so faster release when the glucose is needed again."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "glucose-to-atp",
+    "name": "Burning a glucose for ATP",
+    "description": "From sugar to carbon dioxide, water and about thirty ATP.",
+    "stops": [
+      {
+        "reactionId": "glucokinase",
+        "text": "The glucose is phosphorylated and committed to the cell."
+      },
+      {
+        "reactionId": "phosphofructokinase-1",
+        "text": "The second phosphate goes on. This is the committed step of glycolysis and its main control point."
+      },
+      {
+        "reactionId": "aldolase",
+        "text": "The six-carbon sugar is split into two three-carbon halves. Everything from here on happens twice per glucose."
+      },
+      {
+        "reactionId": "pyruvate-kinase",
+        "text": "The last step of glycolysis yields pyruvate and ATP. Net gain so far: two ATP and two NADH per glucose."
+      },
+      {
+        "reactionId": "pyruvate-dehydrogenase",
+        "text": "Pyruvate has crossed into the mitochondrial matrix. Here it loses a carbon as CO₂, and what remains is carried by coenzyme A as acetyl-CoA."
+      },
+      {
+        "reactionId": "citrate-synthase",
+        "text": "The two carbons join oxaloacetate to make citrate and enter the citric acid cycle."
+      },
+      {
+        "reactionId": "isocitrate-dehydrogenase",
+        "text": "Around the cycle the carbons are released as CO₂, and the electrons taken from them are loaded onto NADH and FADH₂."
+      },
+      {
+        "reactionId": "complex-i",
+        "text": "NADH delivers its electrons to complex I in the inner membrane. As they pass down the chain, protons are pumped out of the matrix."
+      },
+      {
+        "reactionId": "complex-iv",
+        "text": "At complex IV the electrons finally reach oxygen and make water. This is the reason we breathe."
+      },
+      {
+        "reactionId": "atp-synthase",
+        "text": "Protons flow back through ATP synthase and turn its rotor, and each turn makes three ATP."
+      },
+      {
+        "reactionId": "adp-atp-translocase",
+        "text": "The ATP is exchanged for ADP from the cytosol and goes to work in the rest of the cell."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "fat-in-a-fast",
+    "name": "A fatty acid during a fast",
+    "description": "From a lipid droplet into the mitochondrial furnace.",
+    "stops": [
+      {
+        "reactionId": "adipose-triglyceride-lipase",
+        "text": "Insulin is low. On the surface of a lipid droplet a lipase cuts a fatty acid from stored triglyceride."
+      },
+      {
+        "reactionId": "carnitine-palmitoyltransferase-1",
+        "text": "The fatty acid, activated as acyl-CoA, is handed to carnitine on the outer mitochondrial membrane. Malonyl-CoA would block this step after a meal; in a fast there is none."
+      },
+      {
+        "reactionId": "carnitine-palmitoyltransferase-2",
+        "text": "On the far side of the inner membrane the fatty acid is handed back to CoA, inside the matrix."
+      },
+      {
+        "reactionId": "acyl-coa-dehydrogenase",
+        "text": "β-Oxidation begins. Each round of four steps removes hydrogen, adds water, removes hydrogen again"
+      },
+      {
+        "reactionId": "ketoacyl-coa-thiolase",
+        "text": "and then cuts two carbons off as acetyl-CoA. A 16-carbon fatty acid goes round seven times and gives eight acetyl-CoA."
+      },
+      {
+        "reactionId": "pyruvate-carboxylase",
+        "text": "In a fasting liver the acetyl-CoA does two jobs. It activates pyruvate carboxylase, which starts gluconeogenesis, and most of the rest is made into ketone bodies for the brain and muscle."
+      },
+      {
+        "reactionId": "complex-i",
+        "text": "The NADH and FADH₂ from β-oxidation feed the electron transport chain. This is the energy that pays for making glucose."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "making-glucose",
+    "name": "Making glucose during a fast",
+    "description": "Gluconeogenesis crosses three compartments.",
+    "stops": [
+      {
+        "reactionId": "pyruvate-carboxylase",
+        "text": "Lactate and alanine arrive from muscle and are converted to pyruvate, which enters the mitochondrion. There it gains a carbon to become oxaloacetate."
+      },
+      {
+        "reactionId": "malate-dehydrogenase",
+        "text": "Oxaloacetate cannot cross the inner membrane. It is reduced to malate, which can, and that also carries reducing power out to the cytosol."
+      },
+      {
+        "reactionId": "pep-carboxykinase",
+        "text": "Back in the cytosol as oxaloacetate, it is converted to phosphoenolpyruvate. Together the last three stops get round the irreversible pyruvate kinase step."
+      },
+      {
+        "reactionId": "fructose-1-6-bisphosphatase",
+        "text": "Glycolysis runs backward through its reversible steps until the second bypass, where a phosphate is simply removed by water."
+      },
+      {
+        "reactionId": "glucose-6-phosphatase",
+        "text": "The last phosphate comes off inside the smooth ER. Only liver and kidney have this enzyme, so only they can release free glucose."
+      },
+      {
+        "reactionId": "glucose-transporter-2",
+        "text": "Glucose leaves through GLUT2, the same door it came in by, to supply the brain and red blood cells."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "secreted-protein",
+    "name": "A secreted protein, from gene to bloodstream",
+    "description": "The route taken by plasma proteins such as α1-antitrypsin, which the liver makes and exports.",
+    "stops": [
+      {
+        "reactionId": "rna-polymerase-ii",
+        "text": "It starts in the nucleus. RNA polymerase II copies the gene into a strand of RNA."
+      },
+      {
+        "reactionId": "mrna-capping-enzyme",
+        "text": "While the RNA is still being made, a cap is added to its front end. The cap protects it and will later be recognised by the ribosome."
+      },
+      {
+        "reactionId": "spliceosome",
+        "text": "The spliceosome cuts out the introns and joins the coding pieces together. The finished mRNA leaves through a nuclear pore."
+      },
+      {
+        "reactionId": "translation-initiation",
+        "text": "In the cytosol a ribosome assembles on the mRNA and finds the start codon."
+      },
+      {
+        "reactionId": "peptidyl-transferase",
+        "text": "The ribosome begins linking amino acids. The first stretch to emerge is a signal sequence, which marks this protein for export."
+      },
+      {
+        "reactionId": "sec61-translocon",
+        "text": "The signal sequence brings the whole ribosome to the rough ER, where it docks on a channel. The growing chain is threaded straight through into the ER lumen."
+      },
+      {
+        "reactionId": "oligosaccharyltransferase",
+        "text": "As the chain enters, a ready-made tree of fourteen sugars is attached to chosen asparagines."
+      },
+      {
+        "reactionId": "bip-chaperone",
+        "text": "Chaperones hold the unfolded chain and stop it clumping while it folds."
+      },
+      {
+        "reactionId": "protein-disulfide-isomerase",
+        "text": "Disulfide bonds are formed and reshuffled until the right pairs are joined. Only correctly folded protein may leave."
+      },
+      {
+        "reactionId": "copii-vesicle-budding",
+        "text": "The folded protein is packed into a COPII-coated vesicle that buds from the ER."
+      },
+      {
+        "reactionId": "glcnac-transferase-i",
+        "text": "In the Golgi the sugar trees are trimmed and rebuilt, one cisterna at a time."
+      },
+      {
+        "reactionId": "sialyltransferase",
+        "text": "In the last cisterna they are finished with sialic acid, which keeps the protein circulating in blood for longer."
+      },
+      {
+        "reactionId": "kinesin-1",
+        "text": "A vesicle carrying the finished protein is walked along a microtubule to the cell surface."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "The vesicle fuses with the membrane that faces the blood, and the protein is released."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "nitrogen-out",
+    "name": "Getting rid of ammonia",
+    "description": "The urea cycle, split between the mitochondrion and the cytosol.",
+    "stops": [
+      {
+        "reactionId": "carbamoyl-phosphate-synthetase-1",
+        "text": "Ammonia from amino acid breakdown is toxic. In the matrix it is joined to bicarbonate, at the cost of two ATP."
+      },
+      {
+        "reactionId": "ornithine-transcarbamylase",
+        "text": "The carbamoyl group is passed to ornithine, giving citrulline."
+      },
+      {
+        "reactionId": "ornithine-citrulline-carrier",
+        "text": "Citrulline leaves the mitochondrion in exchange for an ornithine coming in."
+      },
+      {
+        "reactionId": "argininosuccinate-synthetase",
+        "text": "In the cytosol a second nitrogen arrives, carried by aspartate."
+      },
+      {
+        "reactionId": "argininosuccinate-lyase",
+        "text": "The carbon skeleton of aspartate leaves as fumarate, and arginine remains."
+      },
+      {
+        "reactionId": "arginase",
+        "text": "Arginase cuts urea from arginine. Urea goes to the blood and then the kidney; ornithine goes back into the mitochondrion for another turn."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "worn-out-protein",
+    "name": "The end of a worn-out protein",
+    "description": "How the cell marks and destroys its own proteins.",
+    "stops": [
+      {
+        "reactionId": "ubiquitin-activating-enzyme",
+        "text": "Ubiquitin, a small tagging protein, is first activated with ATP."
+      },
+      {
+        "reactionId": "e3-ubiquitin-ligase",
+        "text": "A ligase recognises a damaged or unwanted protein and attaches a chain of ubiquitins to it."
+      },
+      {
+        "reactionId": "proteasome",
+        "text": "The proteasome recognises the chain, unfolds the protein, and feeds it into a chamber where it is cut into short peptides. The ubiquitin is released for reuse."
+      }
+    ],
+    "verified": false
+  }
+]

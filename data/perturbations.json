@@ -1,0 +1,1528 @@
+[
+  {
+    "id": "cyanide",
+    "name": "Cyanide",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "complex-iv",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Cyanide binds the iron of haem a₃ in cytochrome c oxidase, the site where oxygen is reduced to water.",
+    "cascade": [
+      {
+        "reactionId": "complex-iv",
+        "text": "Electrons can no longer be passed to oxygen. Oxygen is plentiful, but the cell cannot use it."
+      },
+      {
+        "reactionId": "complex-i",
+        "text": "With no exit, the whole chain backs up. Its carriers stay reduced and NADH is no longer reoxidised."
+      },
+      {
+        "reactionId": "atp-synthase",
+        "text": "Proton pumping stops, the gradient across the inner membrane runs down, and ATP synthesis stops with it."
+      },
+      {
+        "reactionId": "isocitrate-dehydrogenase",
+        "text": "NADH accumulates in the matrix and shuts down the citric acid cycle."
+      },
+      {
+        "reactionId": "pyruvate-kinase",
+        "text": "Glycolysis is the only source of ATP left. It runs at full speed, and its pyruvate is reduced to lactate to regenerate NAD⁺, which acidifies the cell."
+      },
+      {
+        "reactionId": "sodium-potassium-atpase",
+        "text": "The sodium pump runs out of ATP. Sodium and water enter, and the cell swells."
+      }
+    ],
+    "accumulates": [
+      "NADH",
+      "Lactate"
+    ],
+    "depleted": [
+      "ATP",
+      "NAD⁺"
+    ],
+    "cellEffects": [
+      "swelling"
+    ],
+    "verified": false
+  },
+  {
+    "id": "rotenone",
+    "name": "Rotenone",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "complex-i",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Rotenone, a plant-derived insecticide and fish poison, blocks the transfer of electrons from the iron–sulfur clusters of complex I to ubiquinone.",
+    "cascade": [
+      {
+        "reactionId": "complex-i",
+        "text": "NADH can no longer hand its electrons to the chain."
+      },
+      {
+        "reactionId": "malate-dehydrogenase",
+        "text": "NADH builds up in the matrix, and the NAD⁺-dependent steps of the citric acid cycle and of fat oxidation slow down."
+      },
+      {
+        "reactionId": "succinate-dehydrogenase",
+        "text": "Electrons from succinate still enter through complex II, which bypasses the block, so respiration is reduced rather than abolished."
+      },
+      {
+        "reactionId": "atp-synthase",
+        "text": "Fewer protons are pumped, and ATP output falls."
+      }
+    ],
+    "accumulates": [
+      "NADH"
+    ],
+    "depleted": [
+      "NAD⁺",
+      "ATP"
+    ],
+    "verified": false
+  },
+  {
+    "id": "oligomycin",
+    "name": "Oligomycin",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "atp-synthase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Oligomycin, an antibiotic made by Streptomyces bacteria, binds the ring of c subunits in the membrane part of ATP synthase and blocks its proton channel.",
+    "cascade": [
+      {
+        "reactionId": "atp-synthase",
+        "text": "Protons cannot return to the matrix through the enzyme, so no ATP is made."
+      },
+      {
+        "reactionId": "complex-iv",
+        "text": "The proton gradient rises until the respiratory complexes can no longer pump against it. Electron transport and oxygen use slow almost to a stop. This tight link between the two is called respiratory control."
+      },
+      {
+        "reactionId": "pyruvate-kinase",
+        "text": "Glycolysis has to supply the cell's ATP."
+      }
+    ],
+    "accumulates": [
+      "Proton gradient"
+    ],
+    "depleted": [
+      "ATP"
+    ],
+    "note": "An uncoupler such as dinitrophenol lets protons leak back across the membrane. That restarts electron transport, but not ATP synthesis: the energy is lost as heat.",
+    "verified": false
+  },
+  {
+    "id": "alpha-amanitin",
+    "name": "α-Amanitin (death cap)",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "rna-polymerase-ii",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "α-Amanitin, from the death cap mushroom Amanita phalloides, binds RNA polymerase II beside its active site and stops it moving along the DNA.",
+    "cascade": [
+      {
+        "reactionId": "rna-polymerase-ii",
+        "text": "No new messenger RNA is made."
+      },
+      {
+        "reactionId": "translation-initiation",
+        "text": "Ribosomes keep translating the mRNAs that already exist until those decay. The shortest-lived are lost first, and with them the proteins that turn over fastest."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Hepatocytes are hit hardest because their uptake transporters concentrate the toxin from the blood arriving from the gut."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "With no way to replace its proteins the cell dies. Liver failure develops over the days after the mushroom is eaten."
+      }
+    ],
+    "accumulates": [],
+    "depleted": [
+      "mRNA",
+      "Short-lived proteins"
+    ],
+    "verified": false
+  },
+  {
+    "id": "statin",
+    "name": "Statins",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "hmg-coa-reductase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Statins resemble HMG-CoA and occupy the active site of HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis.",
+    "cascade": [
+      {
+        "reactionId": "hmg-coa-reductase",
+        "text": "Mevalonate production falls, and with it the cell's own cholesterol synthesis."
+      },
+      {
+        "organelle": "smooth-er",
+        "text": "The ER membrane senses the drop in cholesterol and releases the transcription factor SREBP-2."
+      },
+      {
+        "reactionId": "rna-polymerase-ii",
+        "text": "SREBP-2 switches on the gene for the LDL receptor (and the gene for HMG-CoA reductase itself)."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "More LDL receptors reach the cell surface and take LDL out of the blood. This response, more than the block itself, is how statins lower blood cholesterol."
+      }
+    ],
+    "accumulates": [
+      "HMG-CoA"
+    ],
+    "depleted": [
+      "Mevalonate",
+      "Cholesterol in the ER membrane"
+    ],
+    "verified": false
+  },
+  {
+    "id": "colchicine",
+    "name": "Colchicine",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "tubulin-gtp-hydrolysis",
+        "effect": "disrupts"
+      }
+    ],
+    "mechanism": "Colchicine, from the autumn crocus, binds free tubulin dimers. A poisoned dimer that adds to the end of a microtubule blocks further growth.",
+    "cascade": [
+      {
+        "reactionId": "tubulin-gtp-hydrolysis",
+        "text": "Microtubules stop growing, lose their GTP caps and shrink away. Try it in the microtubule experiment here."
+      },
+      {
+        "reactionId": "kinesin-1",
+        "text": "Kinesin and dynein have no tracks. Vesicles stop travelling and only drift."
+      },
+      {
+        "organelle": "golgi",
+        "text": "The Golgi, which dynein keeps gathered near the centrosome, breaks up into small stacks scattered through the cell."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Secretion of plasma proteins and lipoproteins by the hepatocyte slows."
+      },
+      {
+        "organelle": "centrosome",
+        "text": "A cell that tries to divide cannot build a spindle and arrests in mitosis."
+      }
+    ],
+    "accumulates": [
+      "Free tubulin"
+    ],
+    "depleted": [
+      "Microtubules"
+    ],
+    "note": "Used in low doses for gout, where it stops white blood cells migrating into the joint.",
+    "cellEffects": [
+      "microtubules-lost"
+    ],
+    "verified": false
+  },
+  {
+    "id": "phalloidin",
+    "name": "Phalloidin (death cap)",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "actin-atp-hydrolysis",
+        "effect": "disrupts"
+      }
+    ],
+    "mechanism": "Phalloidin, the death cap's second toxin, binds along actin filaments and locks neighbouring subunits together, so that filaments cannot come apart.",
+    "cascade": [
+      {
+        "reactionId": "actin-atp-hydrolysis",
+        "text": "Filaments are frozen in place. Old ADP-actin is never released, and the pool of free monomers drains. Try it in the actin experiment here."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Hepatocytes take the toxin up through their bile salt transporters. The belt of actin around each bile canaliculus thickens and stiffens."
+      },
+      {
+        "reactionId": "bile-salt-export-pump",
+        "text": "The canaliculi can no longer contract to move bile along, and bile flow stops."
+      }
+    ],
+    "accumulates": [
+      "Actin filaments"
+    ],
+    "depleted": [
+      "Free actin monomers"
+    ],
+    "note": "Phalloidin is poorly absorbed from the gut, so death cap poisoning in people is mainly the work of α-amanitin. Fluorescent phalloidin is the standard stain for actin filaments.",
+    "verified": false
+  },
+  {
+    "id": "ouabain",
+    "name": "Ouabain and digoxin",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "sodium-potassium-atpase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Cardiac glycosides bind the sodium pump from outside the cell and lock it in its phosphorylated form.",
+    "cascade": [
+      {
+        "reactionId": "sodium-potassium-atpase",
+        "text": "Sodium is no longer pumped out, nor potassium in. The sodium gradient runs down."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Transporters that are driven by the sodium gradient, such as the uptake of bile salts from blood, lose their power."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "Sodium, chloride and water accumulate, and the cell swells."
+      }
+    ],
+    "accumulates": [
+      "Na⁺ inside the cell"
+    ],
+    "depleted": [
+      "K⁺ inside the cell"
+    ],
+    "note": "In heart muscle a partial block raises calcium in the cell and strengthens the beat, which is the medical use of digoxin.",
+    "cellEffects": [
+      "swelling"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bortezomib",
+    "name": "Bortezomib",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "proteasome",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Bortezomib binds the chymotrypsin-like active site of the proteasome, on its β5 subunit.",
+    "cascade": [
+      {
+        "reactionId": "proteasome",
+        "text": "Proteins tagged with ubiquitin queue up undegraded."
+      },
+      {
+        "reactionId": "e3-ubiquitin-ligase",
+        "text": "Ubiquitin is no longer recovered from degraded proteins, and free ubiquitin runs short."
+      },
+      {
+        "reactionId": "bip-chaperone",
+        "text": "Misfolded proteins that should be sent out of the ER for destruction back up inside it and set off the unfolded protein response."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "Cells that make very large amounts of secreted protein are the most sensitive and die. That is why the drug is used against myeloma, a cancer of antibody-secreting cells."
+      }
+    ],
+    "accumulates": [
+      "Polyubiquitinated proteins"
+    ],
+    "depleted": [
+      "Free ubiquitin"
+    ],
+    "verified": false
+  },
+  {
+    "id": "diphtheria-toxin",
+    "name": "Diphtheria toxin",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "translocation",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "The toxin's enzyme fragment transfers ADP-ribose from NAD⁺ onto diphthamide, a modified histidine found only in elongation factor 2.",
+    "cascade": [
+      {
+        "reactionId": "translocation",
+        "text": "eEF2 can no longer move the ribosome along the mRNA. Every ribosome stalls with a half-made protein."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "Because the toxin is an enzyme, a single molecule can inactivate all the eEF2 in a cell. Protein synthesis stops and the cell dies."
+      }
+    ],
+    "accumulates": [
+      "Stalled ribosomes"
+    ],
+    "depleted": [
+      "New protein"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bafilomycin",
+    "name": "Bafilomycin A1",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "v-atpase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Bafilomycin A1 binds the membrane part of the V-ATPase and stops it pumping protons.",
+    "cascade": [
+      {
+        "reactionId": "v-atpase",
+        "text": "The lysosome's interior drifts from acidic toward neutral."
+      },
+      {
+        "reactionId": "cathepsin-d",
+        "text": "The acid hydrolases, which work only at low pH, fall idle."
+      },
+      {
+        "organelle": "lysosome",
+        "text": "Material delivered by endocytosis and autophagy accumulates undigested."
+      },
+      {
+        "organelle": "endosome",
+        "text": "Endosomes also depend on the pump. Receptors there need acid to let go of their cargo, so sorting stalls."
+      }
+    ],
+    "accumulates": [
+      "Undigested material in lysosomes"
+    ],
+    "depleted": [],
+    "note": "A laboratory tool rather than a medicine; it is widely used to measure autophagy.",
+    "verified": false
+  },
+  {
+    "id": "wortmannin",
+    "name": "Wortmannin",
+    "kind": "toxin",
+    "targets": [
+      {
+        "reactionId": "pi3-kinase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Wortmannin, a fungal product used in research, binds covalently in the ATP site of PI 3-kinase.",
+    "cascade": [
+      {
+        "reactionId": "pi3-kinase",
+        "text": "No PIP₃ is made at the membrane. The insulin signal stops here, although insulin is still bound to its receptor."
+      },
+      {
+        "reactionId": "akt",
+        "text": "Akt is neither recruited to the membrane nor activated."
+      },
+      {
+        "reactionId": "glycogen-synthase",
+        "text": "GSK3 stays active and keeps glycogen synthase switched off."
+      },
+      {
+        "reactionId": "pep-carboxykinase",
+        "text": "The gluconeogenic genes are not repressed. The cell behaves as if it were fasting however much insulin is present, which is what insulin resistance means."
+      }
+    ],
+    "accumulates": [],
+    "depleted": [
+      "PIP₃",
+      "Active Akt"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gsd-1a",
+    "name": "Glycogen storage disease type Ia (von Gierke disease)",
+    "kind": "disease",
+    "gene": "G6PC1",
+    "inheritance": "Autosomal recessive",
+    "omimId": 232200,
+    "targets": [
+      {
+        "reactionId": "glucose-6-phosphatase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Glucose 6-phosphate cannot be converted to free glucose. This is the last step of both glycogen breakdown and gluconeogenesis, so the liver cannot release glucose made by either route.",
+    "cascade": [
+      {
+        "reactionId": "glucose-6-phosphatase",
+        "text": "The liver cannot export glucose. Blood glucose falls within a few hours of a meal."
+      },
+      {
+        "reactionId": "glycogen-synthase",
+        "text": "Glucose 6-phosphate accumulates and activates glycogen synthase. Glycogen builds up and the liver enlarges."
+      },
+      {
+        "reactionId": "pyruvate-kinase",
+        "text": "The excess is pushed down glycolysis and leaves the cell as lactate."
+      },
+      {
+        "reactionId": "glucose-6-phosphate-dehydrogenase",
+        "text": "More also flows through the pentose phosphate pathway toward ribose and purines, whose breakdown raises uric acid."
+      },
+      {
+        "reactionId": "acetyl-coa-carboxylase",
+        "text": "Surplus acetyl-CoA is made into fat, raising blood lipids."
+      }
+    ],
+    "accumulates": [
+      "Glucose 6-phosphate",
+      "Glycogen",
+      "Lactate",
+      "Uric acid",
+      "Triglycerides"
+    ],
+    "depleted": [
+      "Blood glucose during fasting"
+    ],
+    "cellEffects": [
+      "glycogen-overload"
+    ],
+    "verified": false
+  },
+  {
+    "id": "pompe",
+    "name": "Pompe disease (glycogen storage disease type II)",
+    "kind": "disease",
+    "gene": "GAA",
+    "inheritance": "Autosomal recessive",
+    "omimId": 232300,
+    "targets": [
+      {
+        "reactionId": "acid-alpha-glucosidase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "The lysosomal enzyme that digests glycogen is missing.",
+    "cascade": [
+      {
+        "reactionId": "acid-alpha-glucosidase",
+        "text": "Glycogen that reaches lysosomes by autophagy cannot be broken down."
+      },
+      {
+        "organelle": "lysosome",
+        "text": "Lysosomes swell with glycogen until they crowd the cell and rupture."
+      },
+      {
+        "reactionId": "glycogen-phosphorylase",
+        "text": "Blood glucose stays normal, because the main route of glycogen breakdown in the cytosol is intact. The damage is mechanical, and is worst in heart and skeletal muscle."
+      }
+    ],
+    "accumulates": [
+      "Glycogen inside lysosomes"
+    ],
+    "depleted": [],
+    "note": "Treated by enzyme replacement: the infused enzyme carries mannose 6-phosphate and is taken up into lysosomes.",
+    "verified": false
+  },
+  {
+    "id": "mcad-deficiency",
+    "name": "Medium-chain acyl-CoA dehydrogenase (MCAD) deficiency",
+    "kind": "disease",
+    "gene": "ACADM",
+    "inheritance": "Autosomal recessive",
+    "omimId": 201450,
+    "targets": [
+      {
+        "reactionId": "acyl-coa-dehydrogenase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "The dehydrogenase for fatty acids 6 to 12 carbons long is missing. Longer chains are shortened normally by other enzymes, then oxidation stops.",
+    "cascade": [
+      {
+        "reactionId": "acyl-coa-dehydrogenase",
+        "text": "Medium-chain acyl-CoAs accumulate and leave the mitochondrion as acylcarnitines."
+      },
+      {
+        "reactionId": "pyruvate-carboxylase",
+        "text": "Fat oxidation normally supplies the acetyl-CoA that activates pyruvate carboxylase and the ATP that pays for gluconeogenesis. Both run short."
+      },
+      {
+        "reactionId": "glucose-6-phosphatase",
+        "text": "Once glycogen is used up, in a fast or an illness, blood glucose falls. Without acetyl-CoA no ketone bodies are made to replace it: hypoglycaemia without ketones."
+      }
+    ],
+    "accumulates": [
+      "Medium-chain acylcarnitines"
+    ],
+    "depleted": [
+      "Acetyl-CoA",
+      "Ketone bodies",
+      "Blood glucose during fasting"
+    ],
+    "note": "Managed by avoiding long fasts. Found by newborn screening.",
+    "verified": false
+  },
+  {
+    "id": "otc-deficiency",
+    "name": "Ornithine transcarbamylase deficiency",
+    "kind": "disease",
+    "gene": "OTC",
+    "inheritance": "X-linked",
+    "omimId": 311250,
+    "targets": [
+      {
+        "reactionId": "ornithine-transcarbamylase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Carbamoyl phosphate cannot be joined to ornithine, so nitrogen cannot enter the urea cycle.",
+    "cascade": [
+      {
+        "reactionId": "ornithine-transcarbamylase",
+        "text": "Citrulline is not made and the cycle stops at its second step."
+      },
+      {
+        "reactionId": "carbamoyl-phosphate-synthetase-1",
+        "text": "Carbamoyl phosphate accumulates in the matrix and ammonia is no longer cleared."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "Carbamoyl phosphate leaks into the cytosol and enters pyrimidine synthesis, producing orotic acid. Orotic acid in urine distinguishes this from CPS1 deficiency."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Ammonia rises in the blood. It is toxic to the brain."
+      }
+    ],
+    "accumulates": [
+      "Ammonia",
+      "Carbamoyl phosphate",
+      "Orotic acid",
+      "Glutamine"
+    ],
+    "depleted": [
+      "Citrulline",
+      "Arginine"
+    ],
+    "note": "The most common urea cycle disorder. Boys are usually affected most severely.",
+    "verified": false
+  },
+  {
+    "id": "cps1-deficiency",
+    "name": "Carbamoyl phosphate synthetase 1 deficiency",
+    "kind": "disease",
+    "gene": "CPS1",
+    "inheritance": "Autosomal recessive",
+    "omimId": 237300,
+    "targets": [
+      {
+        "reactionId": "carbamoyl-phosphate-synthetase-1",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Ammonia cannot be fixed into carbamoyl phosphate, the first step of the urea cycle.",
+    "cascade": [
+      {
+        "reactionId": "carbamoyl-phosphate-synthetase-1",
+        "text": "No carbamoyl phosphate is made, so the cycle has nothing to work on."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Ammonia rises in the blood within days of birth. Orotic acid stays low, unlike in OTC deficiency."
+      }
+    ],
+    "accumulates": [
+      "Ammonia",
+      "Glutamine"
+    ],
+    "depleted": [
+      "Citrulline",
+      "Arginine"
+    ],
+    "verified": false
+  },
+  {
+    "id": "citrullinaemia-1",
+    "name": "Citrullinaemia type I",
+    "kind": "disease",
+    "gene": "ASS1",
+    "inheritance": "Autosomal recessive",
+    "omimId": 215700,
+    "targets": [
+      {
+        "reactionId": "argininosuccinate-synthetase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Citrulline cannot be joined to aspartate.",
+    "cascade": [
+      {
+        "reactionId": "argininosuccinate-synthetase",
+        "text": "Citrulline accumulates in the cytosol and spills into blood and urine."
+      },
+      {
+        "reactionId": "carbamoyl-phosphate-synthetase-1",
+        "text": "With the cycle blocked downstream, ammonia is no longer cleared."
+      }
+    ],
+    "accumulates": [
+      "Citrulline",
+      "Ammonia"
+    ],
+    "depleted": [
+      "Arginine"
+    ],
+    "verified": false
+  },
+  {
+    "id": "argininosuccinic-aciduria",
+    "name": "Argininosuccinic aciduria",
+    "kind": "disease",
+    "gene": "ASL",
+    "inheritance": "Autosomal recessive",
+    "omimId": 207900,
+    "targets": [
+      {
+        "reactionId": "argininosuccinate-lyase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Argininosuccinate cannot be split into arginine and fumarate.",
+    "cascade": [
+      {
+        "reactionId": "argininosuccinate-lyase",
+        "text": "Argininosuccinate accumulates and is lost in urine. Because it carries two waste nitrogens, some nitrogen is still excreted and ammonia rises less than in the earlier blocks."
+      },
+      {
+        "reactionId": "arginase",
+        "text": "No arginine is made, so it becomes an essential part of the diet."
+      }
+    ],
+    "accumulates": [
+      "Argininosuccinate",
+      "Citrulline"
+    ],
+    "depleted": [
+      "Arginine"
+    ],
+    "verified": false
+  },
+  {
+    "id": "argininaemia",
+    "name": "Argininaemia (arginase deficiency)",
+    "kind": "disease",
+    "gene": "ARG1",
+    "inheritance": "Autosomal recessive",
+    "omimId": 207800,
+    "targets": [
+      {
+        "reactionId": "arginase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Arginine cannot be split into urea and ornithine.",
+    "cascade": [
+      {
+        "reactionId": "arginase",
+        "text": "Arginine accumulates. Ammonia rises only at times, so this is the mildest block in the cycle for ammonia, but high arginine causes progressive stiffness of the legs."
+      }
+    ],
+    "accumulates": [
+      "Arginine"
+    ],
+    "depleted": [
+      "Urea",
+      "Ornithine"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hhh-syndrome",
+    "name": "Hyperornithinaemia–hyperammonaemia–homocitrullinuria (HHH) syndrome",
+    "kind": "disease",
+    "gene": "SLC25A15",
+    "inheritance": "Autosomal recessive",
+    "omimId": 238970,
+    "targets": [
+      {
+        "reactionId": "ornithine-citrulline-carrier",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Ornithine cannot be carried back into the mitochondrial matrix.",
+    "cascade": [
+      {
+        "reactionId": "ornithine-citrulline-carrier",
+        "text": "Ornithine accumulates in the cytosol and in blood."
+      },
+      {
+        "reactionId": "ornithine-transcarbamylase",
+        "text": "The matrix runs out of ornithine and the urea cycle stalls. Carbamoyl phosphate reacts with lysine instead, giving homocitrulline."
+      },
+      {
+        "reactionId": "carbamoyl-phosphate-synthetase-1",
+        "text": "Ammonia rises, especially after protein-rich meals."
+      }
+    ],
+    "accumulates": [
+      "Ornithine",
+      "Ammonia",
+      "Homocitrulline"
+    ],
+    "depleted": [],
+    "verified": false
+  },
+  {
+    "id": "citrin-deficiency",
+    "name": "Citrin deficiency (citrullinaemia type II)",
+    "kind": "disease",
+    "gene": "SLC25A13",
+    "inheritance": "Autosomal recessive",
+    "omimId": 603471,
+    "targets": [
+      {
+        "reactionId": "aspartate-glutamate-carrier",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Aspartate cannot leave the mitochondrion in exchange for glutamate.",
+    "cascade": [
+      {
+        "reactionId": "aspartate-glutamate-carrier",
+        "text": "The cytosol runs short of aspartate."
+      },
+      {
+        "reactionId": "argininosuccinate-synthetase",
+        "text": "The urea cycle needs that aspartate here, so citrulline and ammonia accumulate."
+      },
+      {
+        "reactionId": "cytosolic-malate-dehydrogenase",
+        "text": "The malate–aspartate shuttle stops, so NADH made in the cytosol cannot be reoxidised by mitochondria. Sugar makes this worse: affected people come to dislike carbohydrate and prefer protein and fat."
+      }
+    ],
+    "accumulates": [
+      "Citrulline",
+      "Ammonia",
+      "Cytosolic NADH"
+    ],
+    "depleted": [
+      "Cytosolic aspartate"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hereditary-fructose-intolerance",
+    "name": "Hereditary fructose intolerance",
+    "kind": "disease",
+    "gene": "ALDOB",
+    "inheritance": "Autosomal recessive",
+    "omimId": 229600,
+    "targets": [
+      {
+        "reactionId": "aldolase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Liver aldolase (aldolase B) also splits fructose 1-phosphate, the form in which the liver traps fructose. Without it, fructose 1-phosphate accumulates after any fructose or sucrose is eaten.",
+    "cascade": [
+      {
+        "reactionId": "aldolase",
+        "text": "Fructose 1-phosphate cannot be split and piles up, locking away the cell's phosphate."
+      },
+      {
+        "reactionId": "atp-synthase",
+        "text": "With little free phosphate, ATP cannot be regenerated, and ATP falls."
+      },
+      {
+        "reactionId": "glycogen-phosphorylase",
+        "text": "Glycogen breakdown needs phosphate and is also inhibited by fructose 1-phosphate, so it stops."
+      },
+      {
+        "reactionId": "glucose-6-phosphatase",
+        "text": "Gluconeogenesis is held up too, and blood glucose falls after a meal containing fructose."
+      }
+    ],
+    "accumulates": [
+      "Fructose 1-phosphate"
+    ],
+    "depleted": [
+      "Phosphate",
+      "ATP",
+      "Blood glucose after fructose"
+    ],
+    "note": "Harmless as long as fructose, sucrose and sorbitol are avoided.",
+    "verified": false
+  },
+  {
+    "id": "i-cell-disease",
+    "name": "Mucolipidosis II (I-cell disease)",
+    "kind": "disease",
+    "gene": "GNPTAB",
+    "inheritance": "Autosomal recessive",
+    "omimId": 252500,
+    "targets": [
+      {
+        "reactionId": "glcnac-1-phosphotransferase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Lysosomal enzymes do not receive their mannose 6-phosphate tag.",
+    "cascade": [
+      {
+        "reactionId": "glcnac-1-phosphotransferase",
+        "text": "Lysosomal hydrolases pass through the Golgi untagged."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Unrecognised by the mannose 6-phosphate receptor, they follow the default route and are secreted. They are found at high levels in blood."
+      },
+      {
+        "organelle": "lysosome",
+        "text": "Lysosomes receive almost no enzymes and fill with undigested material. These inclusions give the disease its name."
+      }
+    ],
+    "accumulates": [
+      "Undigested material in lysosomes",
+      "Lysosomal enzymes in blood"
+    ],
+    "depleted": [
+      "Enzymes inside lysosomes"
+    ],
+    "verified": false
+  },
+  {
+    "id": "pfic2",
+    "name": "Progressive familial intrahepatic cholestasis type 2",
+    "kind": "disease",
+    "gene": "ABCB11",
+    "inheritance": "Autosomal recessive",
+    "omimId": 601847,
+    "targets": [
+      {
+        "reactionId": "bile-salt-export-pump",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Bile salts cannot be pumped out of the hepatocyte into the bile canaliculus.",
+    "cascade": [
+      {
+        "reactionId": "bile-salt-export-pump",
+        "text": "Bile salts stay inside the cell and bile flow falls."
+      },
+      {
+        "organelle": "mitochondrion",
+        "text": "Bile salts are detergents. At high concentration they damage membranes, mitochondria among them, and hepatocytes die."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Bile salts spill back into the blood, causing itching, while too few reach the gut to absorb fat and the fat-soluble vitamins."
+      }
+    ],
+    "accumulates": [
+      "Bile salts in the hepatocyte and in blood"
+    ],
+    "depleted": [
+      "Bile salts in bile"
+    ],
+    "verified": false
+  },
+  {
+    "id": "fanconi-bickel",
+    "name": "Fanconi–Bickel syndrome",
+    "kind": "disease",
+    "gene": "SLC2A2",
+    "inheritance": "Autosomal recessive",
+    "omimId": 227810,
+    "targets": [
+      {
+        "reactionId": "glucose-transporter-2",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Glucose cannot cross the hepatocyte's plasma membrane fast enough in either direction.",
+    "cascade": [
+      {
+        "reactionId": "glucose-transporter-2",
+        "text": "After a meal the liver takes up too little glucose, so blood glucose runs high. During a fast it cannot release glucose quickly, so blood glucose runs low."
+      },
+      {
+        "reactionId": "glycogen-synthase",
+        "text": "Glucose made inside the cell is trapped and stored. Glycogen accumulates in the liver and in the kidney."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "The same transporter is needed in kidney tubule cells, which leak glucose, phosphate and amino acids into urine."
+      }
+    ],
+    "accumulates": [
+      "Glycogen"
+    ],
+    "depleted": [],
+    "cellEffects": [
+      "glycogen-overload"
+    ],
+    "verified": false
+  },
+  {
+    "id": "wolman-disease",
+    "name": "Lysosomal acid lipase deficiency (Wolman disease)",
+    "kind": "disease",
+    "gene": "LIPA",
+    "inheritance": "Autosomal recessive",
+    "omimId": 620151,
+    "targets": [
+      {
+        "reactionId": "lysosomal-acid-lipase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Cholesteryl esters and triglycerides taken up in lipoproteins cannot be hydrolysed in the lysosome.",
+    "cascade": [
+      {
+        "reactionId": "lysosomal-acid-lipase",
+        "text": "The lipids stay in lysosomes, which fill with fat."
+      },
+      {
+        "reactionId": "hmg-coa-reductase",
+        "text": "No free cholesterol reaches the ER, so the cell judges itself short of cholesterol. It makes more, and takes up more LDL, which adds to the load."
+      }
+    ],
+    "accumulates": [
+      "Cholesteryl esters and triglycerides inside lysosomes"
+    ],
+    "depleted": [
+      "Free cholesterol reaching the ER"
+    ],
+    "note": "The milder form of the same deficiency is called cholesteryl ester storage disease.",
+    "verified": false
+  },
+  {
+    "id": "gsd-6",
+    "name": "Glycogen storage disease type VI (Hers disease)",
+    "kind": "disease",
+    "gene": "PYGL",
+    "inheritance": "Autosomal recessive",
+    "omimId": 232700,
+    "targets": [
+      {
+        "reactionId": "glycogen-phosphorylase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Liver glycogen phosphorylase is deficient, so glycogen is broken down slowly.",
+    "cascade": [
+      {
+        "reactionId": "glycogen-phosphorylase",
+        "text": "Glycogen accumulates and the liver enlarges."
+      },
+      {
+        "reactionId": "pep-carboxykinase",
+        "text": "Gluconeogenesis is intact and covers most of the need, so hypoglycaemia during fasting is mild."
+      }
+    ],
+    "accumulates": [
+      "Glycogen"
+    ],
+    "depleted": [],
+    "cellEffects": [
+      "glycogen-overload"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gsd-0",
+    "name": "Glycogen storage disease type 0",
+    "kind": "disease",
+    "gene": "GYS2",
+    "inheritance": "Autosomal recessive",
+    "omimId": 240600,
+    "targets": [
+      {
+        "reactionId": "glycogen-synthase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Liver glycogen synthase is missing, so the liver stores almost no glycogen. Despite its name it is a disease of too little glycogen.",
+    "cascade": [
+      {
+        "reactionId": "glycogen-synthase",
+        "text": "Glucose from a meal cannot be stored. Blood glucose and lactate run high after eating."
+      },
+      {
+        "reactionId": "glycogen-phosphorylase",
+        "text": "There is no store to draw on overnight. By morning blood glucose is low and the body is running on ketones."
+      }
+    ],
+    "accumulates": [
+      "Lactate after meals",
+      "Ketone bodies during fasting"
+    ],
+    "depleted": [
+      "Glycogen"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gsd-4",
+    "name": "Glycogen storage disease type IV (Andersen disease)",
+    "kind": "disease",
+    "gene": "GBE1",
+    "inheritance": "Autosomal recessive",
+    "omimId": 232500,
+    "targets": [
+      {
+        "reactionId": "glycogen-branching-enzyme",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Glycogen is made without its branches.",
+    "cascade": [
+      {
+        "reactionId": "glycogen-branching-enzyme",
+        "text": "Glycogen synthase keeps extending chains that are never branched. The product has long outer chains, like the amylopectin of plant starch."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "This abnormal glycogen is poorly soluble and precipitates. Hepatocytes are injured, and scarring of the liver follows."
+      }
+    ],
+    "accumulates": [
+      "Abnormal, sparsely branched glycogen"
+    ],
+    "depleted": [],
+    "verified": false
+  },
+  {
+    "id": "pdh-deficiency",
+    "name": "Pyruvate dehydrogenase E1-alpha deficiency",
+    "kind": "disease",
+    "gene": "PDHA1",
+    "inheritance": "X-linked",
+    "omimId": 312170,
+    "targets": [
+      {
+        "reactionId": "pyruvate-dehydrogenase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Pyruvate cannot be converted to acetyl-CoA, the link between glycolysis and the citric acid cycle.",
+    "cascade": [
+      {
+        "reactionId": "pyruvate-dehydrogenase",
+        "text": "Pyruvate accumulates and is turned into lactate and alanine instead."
+      },
+      {
+        "reactionId": "citrate-synthase",
+        "text": "Glucose can no longer feed the citric acid cycle. The brain, which depends on oxidising glucose, suffers most."
+      },
+      {
+        "reactionId": "ketoacyl-coa-thiolase",
+        "text": "Fat still yields acetyl-CoA without this enzyme, which is why a high-fat, low-carbohydrate diet can help."
+      }
+    ],
+    "accumulates": [
+      "Pyruvate",
+      "Lactate",
+      "Alanine"
+    ],
+    "depleted": [
+      "Acetyl-CoA from glucose"
+    ],
+    "verified": false
+  },
+  {
+    "id": "pc-deficiency",
+    "name": "Pyruvate carboxylase deficiency",
+    "kind": "disease",
+    "gene": "PC",
+    "inheritance": "Autosomal recessive",
+    "omimId": 266150,
+    "targets": [
+      {
+        "reactionId": "pyruvate-carboxylase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Pyruvate cannot be converted to oxaloacetate.",
+    "cascade": [
+      {
+        "reactionId": "pyruvate-carboxylase",
+        "text": "Gluconeogenesis from lactate and alanine is blocked at its first step. Pyruvate becomes lactate."
+      },
+      {
+        "reactionId": "citrate-synthase",
+        "text": "The citric acid cycle is not topped up with oxaloacetate, so acetyl-CoA has nothing to condense with and is diverted to ketone bodies."
+      },
+      {
+        "reactionId": "argininosuccinate-synthetase",
+        "text": "Oxaloacetate is also the source of aspartate, so the urea cycle slows and ammonia can rise."
+      }
+    ],
+    "accumulates": [
+      "Lactate",
+      "Pyruvate",
+      "Ketone bodies"
+    ],
+    "depleted": [
+      "Oxaloacetate",
+      "Aspartate"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cpt1a-deficiency",
+    "name": "Carnitine palmitoyltransferase IA deficiency",
+    "kind": "disease",
+    "gene": "CPT1A",
+    "inheritance": "Autosomal recessive",
+    "omimId": 255120,
+    "targets": [
+      {
+        "reactionId": "carnitine-palmitoyltransferase-1",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Long-chain fatty acids cannot be attached to carnitine, so they cannot enter liver mitochondria.",
+    "cascade": [
+      {
+        "reactionId": "carnitine-palmitoyltransferase-1",
+        "text": "Long-chain acyl-CoAs stay in the cytosol; free carnitine is high."
+      },
+      {
+        "reactionId": "acyl-coa-dehydrogenase",
+        "text": "β-Oxidation has no fuel. No acetyl-CoA, so no ketone bodies."
+      },
+      {
+        "reactionId": "pyruvate-carboxylase",
+        "text": "Gluconeogenesis loses its energy supply and its activator. Fasting brings hypoglycaemia without ketones."
+      }
+    ],
+    "accumulates": [
+      "Free carnitine",
+      "Long-chain fatty acids"
+    ],
+    "depleted": [
+      "Ketone bodies",
+      "Blood glucose during fasting"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cpt2-deficiency",
+    "name": "Carnitine palmitoyltransferase II deficiency",
+    "kind": "disease",
+    "gene": "CPT2",
+    "inheritance": "Autosomal recessive",
+    "omimId": 255110,
+    "targets": [
+      {
+        "reactionId": "carnitine-palmitoyltransferase-2",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Fatty acids reach the matrix side of the inner membrane as acylcarnitines but cannot be handed back to CoA.",
+    "cascade": [
+      {
+        "reactionId": "carnitine-palmitoyltransferase-2",
+        "text": "Long-chain acylcarnitines accumulate."
+      },
+      {
+        "reactionId": "acyl-coa-dehydrogenase",
+        "text": "β-Oxidation of long-chain fat stops. The common adult form shows in muscle: pain and muscle breakdown after long exercise, fasting or illness, when muscle depends on fat."
+      }
+    ],
+    "accumulates": [
+      "Long-chain acylcarnitines"
+    ],
+    "depleted": [
+      "Acetyl-CoA from fat"
+    ],
+    "verified": false
+  },
+  {
+    "id": "fbp1-deficiency",
+    "name": "Fructose-1,6-bisphosphatase deficiency",
+    "kind": "disease",
+    "gene": "FBP1",
+    "inheritance": "Autosomal recessive",
+    "omimId": 229700,
+    "targets": [
+      {
+        "reactionId": "fructose-1-6-bisphosphatase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Gluconeogenesis is blocked at fructose 1,6-bisphosphate.",
+    "cascade": [
+      {
+        "reactionId": "fructose-1-6-bisphosphatase",
+        "text": "Lactate, alanine and glycerol can no longer be made into glucose."
+      },
+      {
+        "reactionId": "glycogen-phosphorylase",
+        "text": "Glycogen covers the first hours of a fast. When it runs out, blood glucose falls."
+      },
+      {
+        "reactionId": "pyruvate-kinase",
+        "text": "The precursors back up and leave the liver as lactate, acidifying the blood."
+      }
+    ],
+    "accumulates": [
+      "Lactate",
+      "Glycerol 3-phosphate"
+    ],
+    "depleted": [
+      "Blood glucose during fasting"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dbp-deficiency",
+    "name": "D-bifunctional protein deficiency",
+    "kind": "disease",
+    "gene": "HSD17B4",
+    "inheritance": "Autosomal recessive",
+    "omimId": 261515,
+    "targets": [
+      {
+        "reactionId": "d-bifunctional-protein",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "The second and third steps of peroxisomal β-oxidation are missing.",
+    "cascade": [
+      {
+        "reactionId": "d-bifunctional-protein",
+        "text": "Very-long-chain and branched-chain fatty acids, which only peroxisomes can shorten, accumulate."
+      },
+      {
+        "organelle": "smooth-er",
+        "text": "Bile acid synthesis, which borrows these steps to shorten the side chain of cholesterol, stops at its intermediates."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Very-long-chain fatty acids build up in membranes, and the developing brain is severely affected."
+      }
+    ],
+    "accumulates": [
+      "Very-long-chain fatty acids",
+      "Bile acid intermediates"
+    ],
+    "depleted": [],
+    "verified": false
+  },
+  {
+    "id": "acox1-deficiency",
+    "name": "Peroxisomal acyl-CoA oxidase deficiency",
+    "kind": "disease",
+    "gene": "ACOX1",
+    "inheritance": "Autosomal recessive",
+    "omimId": 264470,
+    "targets": [
+      {
+        "reactionId": "acyl-coa-oxidase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "The first step of peroxisomal β-oxidation of straight-chain fatty acids is missing.",
+    "cascade": [
+      {
+        "reactionId": "acyl-coa-oxidase",
+        "text": "Very-long-chain fatty acids accumulate. Branched-chain fatty acids and bile acid intermediates, which use a different oxidase, are handled normally."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Very-long-chain fatty acids build up in membranes. The nervous system is affected most, with loss of the myelin that insulates nerve fibres."
+      }
+    ],
+    "accumulates": [
+      "Very-long-chain fatty acids"
+    ],
+    "depleted": [],
+    "verified": false
+  },
+  {
+    "id": "chylomicron-retention",
+    "name": "Chylomicron retention disease",
+    "kind": "disease",
+    "gene": "SAR1B",
+    "inheritance": "Autosomal recessive",
+    "omimId": 246700,
+    "targets": [
+      {
+        "reactionId": "copii-vesicle-budding",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Without SAR1B, COPII coats cannot form the enlarged carriers needed to move very large lipoprotein particles out of the ER.",
+    "cascade": [
+      {
+        "reactionId": "copii-vesicle-budding",
+        "text": "Lipoprotein particles are assembled in the ER but cannot leave it."
+      },
+      {
+        "organelle": "rough-er",
+        "text": "The particles accumulate in the ER as fat droplets. The intestine, which makes the largest particles (chylomicrons), is affected most; ordinary proteins still leave the ER using SAR1A."
+      }
+    ],
+    "accumulates": [
+      "Lipoprotein particles in the ER"
+    ],
+    "depleted": [
+      "Chylomicrons in blood",
+      "Fat-soluble vitamins"
+    ],
+    "verified": false
+  },
+  {
+    "id": "myo5b-cholestasis",
+    "name": "Progressive familial intrahepatic cholestasis type 10",
+    "kind": "disease",
+    "gene": "MYO5B",
+    "inheritance": "Autosomal recessive",
+    "omimId": 619868,
+    "targets": [
+      {
+        "reactionId": "myosin-v",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Myosin Vb cannot carry recycling vesicles through the actin layer to the canalicular membrane.",
+    "cascade": [
+      {
+        "reactionId": "myosin-v",
+        "text": "Vesicles carrying canalicular transporters are not delivered."
+      },
+      {
+        "reactionId": "bile-salt-export-pump",
+        "text": "Too little of the bile salt export pump reaches the canalicular membrane. Bile salts accumulate in the cell, as in PFIC type 2."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "In the intestine the same defect leaves cells without a proper brush border (microvillus inclusion disease)."
+      }
+    ],
+    "accumulates": [
+      "Bile salts in the hepatocyte"
+    ],
+    "depleted": [
+      "Transporters at the canalicular membrane"
+    ],
+    "verified": false
+  },
+  {
+    "id": "g6pd-deficiency",
+    "name": "Glucose-6-phosphate dehydrogenase deficiency",
+    "kind": "disease",
+    "gene": "G6PD",
+    "inheritance": "X-linked",
+    "omimId": 300908,
+    "targets": [
+      {
+        "reactionId": "glucose-6-phosphate-dehydrogenase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "The first step of the pentose phosphate pathway is slow, so less NADPH is made.",
+    "cascade": [
+      {
+        "reactionId": "glucose-6-phosphate-dehydrogenase",
+        "text": "NADPH supply falls. NADPH is what keeps glutathione reduced, and reduced glutathione is what disposes of peroxides."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "Most cells have other sources of NADPH and cope. Red blood cells have none: under oxidative stress from infections, some drugs or fava beans, their haemoglobin is damaged and they break apart."
+      }
+    ],
+    "accumulates": [
+      "Oxidised glutathione",
+      "Peroxides"
+    ],
+    "depleted": [
+      "NADPH"
+    ],
+    "note": "The most common enzyme deficiency in humans. It gives some protection against malaria.",
+    "verified": false
+  },
+  {
+    "id": "nlsdm",
+    "name": "Neutral lipid storage disease with myopathy",
+    "kind": "disease",
+    "gene": "PNPLA2",
+    "inheritance": "Autosomal recessive",
+    "omimId": 610717,
+    "targets": [
+      {
+        "reactionId": "adipose-triglyceride-lipase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "The lipase that removes the first fatty acid from stored triglyceride is missing.",
+    "cascade": [
+      {
+        "reactionId": "adipose-triglyceride-lipase",
+        "text": "Triglyceride cannot be mobilised from lipid droplets, which grow in number and size in many tissues."
+      },
+      {
+        "reactionId": "carnitine-palmitoyltransferase-1",
+        "text": "Less fatty acid is released for oxidation. Heart and skeletal muscle, which burn a great deal of fat, weaken."
+      }
+    ],
+    "accumulates": [
+      "Triglyceride in lipid droplets"
+    ],
+    "depleted": [
+      "Fatty acids from stored fat"
+    ],
+    "cellEffects": [
+      "lipid-overload"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gck-mody",
+    "name": "Glucokinase diabetes (MODY 2)",
+    "kind": "disease",
+    "gene": "GCK",
+    "inheritance": "Autosomal dominant",
+    "omimId": 125851,
+    "targets": [
+      {
+        "reactionId": "glucokinase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "One of the two copies of the glucokinase gene is defective, so glucokinase activity is about half of normal.",
+    "cascade": [
+      {
+        "reactionId": "glucokinase",
+        "text": "The liver phosphorylates, and so traps, less glucose after a meal."
+      },
+      {
+        "reactionId": "glycogen-synthase",
+        "text": "Less glycogen is laid down after eating."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "Glucokinase is also the glucose sensor of the pancreatic β cell. With less of it, insulin is released only at a higher blood glucose, so blood glucose settles at a mildly raised level for life."
+      }
+    ],
+    "accumulates": [
+      "Blood glucose (mildly)"
+    ],
+    "depleted": [],
+    "verified": false
+  }
+]

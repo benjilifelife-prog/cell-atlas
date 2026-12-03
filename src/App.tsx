@@ -9,6 +9,7 @@ import { ReactionBadges } from './ui/ReactionBadges'
 import { ReactionPanel } from './ui/ReactionPanel/ReactionPanel'
 import { showStats, StatsOverlay } from './scene/Stats'
 import { Sidebar } from './ui/Sidebar/Sidebar'
+import { StatusChips } from './ui/StatusChips'
 import { Toolbar } from './ui/Toolbar'
 
 export function App() {
@@ -29,6 +30,7 @@ export function App() {
       <ReactionBadges />
       <LinkLabels />
       <Breadcrumb />
+      <StatusChips />
       <Sidebar />
       <ReactionPanel />
       <LabPanel />

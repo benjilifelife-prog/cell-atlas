@@ -1,0 +1,170 @@
+{
+  "states": [
+    {
+      "id": "fed",
+      "name": "Fed",
+      "signal": "Insulin high, glucagon low",
+      "description": "An hour or two after a meal. Glucose and amino acids arrive from the gut, and insulin tells the liver to take glucose up, burn some, and store the rest as glycogen and fat."
+    },
+    {
+      "id": "fasted",
+      "name": "Fasted",
+      "signal": "Glucagon high, insulin low",
+      "description": "Overnight or longer without food. Glucagon tells the liver to release glucose, first from glycogen and then by making it new, and to run itself on fat."
+    }
+  ],
+  "pathways": [
+    {
+      "pathwayId": "glycolysis",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Insulin raises fructose 2,6-bisphosphate, which drives phosphofructokinase; glucagon removes it and switches off pyruvate kinase, so carbon flows the other way, toward glucose."
+    },
+    {
+      "pathwayId": "pyruvate-oxidation",
+      "fed": "up",
+      "fasted": "down",
+      "why": "During a fast, acetyl-CoA and NADH from fat oxidation activate the kinase that switches pyruvate dehydrogenase off. That saves pyruvate for making glucose."
+    },
+    {
+      "pathwayId": "fatty-acid-oxidation",
+      "fed": "down",
+      "fasted": "up",
+      "why": "After a meal, malonyl-CoA from fat synthesis blocks entry of fatty acids into mitochondria. In a fast malonyl-CoA disappears and fat becomes the liver's fuel."
+    },
+    {
+      "pathwayId": "gluconeogenesis",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Glucagon and cortisol induce the gluconeogenic enzymes and insulin represses them; fructose 2,6-bisphosphate sets the direction minute by minute."
+    },
+    {
+      "pathwayId": "pentose-phosphate-pathway",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Fat synthesis after a meal consumes NADPH, and falling NADPH releases glucose-6-phosphate dehydrogenase from inhibition. Insulin also induces the enzyme."
+    },
+    {
+      "pathwayId": "urea-cycle",
+      "fed": "same",
+      "fasted": "up",
+      "why": "In a fast, amino acids released by muscle supply carbon for gluconeogenesis, and their nitrogen has to be disposed of as urea. A protein-rich meal has the same effect."
+    },
+    {
+      "pathwayId": "fatty-acid-synthesis",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Surplus carbohydrate is turned into fat. Insulin activates and induces the enzymes; glucagon and AMP-activated protein kinase switch acetyl-CoA carboxylase off."
+    },
+    {
+      "pathwayId": "cholesterol-synthesis",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Insulin favours the active form of HMG-CoA reductase, and AMP-activated protein kinase, active when energy is short, switches it off."
+    },
+    {
+      "pathwayId": "insulin-signalling",
+      "fed": "up",
+      "fasted": "down",
+      "why": "The pathway runs only while insulin is bound to its receptor."
+    }
+  ],
+  "reactions": [
+    {
+      "reactionId": "glucose-transporter-2",
+      "fed": "up",
+      "fasted": "up",
+      "why": "GLUT2 works in both directions. After a meal glucose flows into the hepatocyte; during a fast the glucose the liver makes flows out to the blood."
+    },
+    {
+      "reactionId": "glucokinase",
+      "fed": "up",
+      "fasted": "down",
+      "why": "At low glucose, glucokinase is held inactive in the nucleus by its regulatory protein. High glucose releases it, and insulin induces more of it."
+    },
+    {
+      "reactionId": "phosphofructokinase-1",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Its strongest activator, fructose 2,6-bisphosphate, is made when insulin is high and destroyed when glucagon is high."
+    },
+    {
+      "reactionId": "pyruvate-kinase",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Glucagon, through protein kinase A, phosphorylates and inactivates the liver enzyme, so that phosphoenolpyruvate made for gluconeogenesis is not converted straight back to pyruvate."
+    },
+    {
+      "reactionId": "pyruvate-carboxylase",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Acetyl-CoA from fat oxidation is its obligatory activator: when fat is being burned, pyruvate is sent toward glucose."
+    },
+    {
+      "reactionId": "pep-carboxykinase",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Controlled almost entirely by how much enzyme there is: glucagon and cortisol induce its gene, insulin represses it."
+    },
+    {
+      "reactionId": "fructose-1-6-bisphosphatase",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Inhibited by fructose 2,6-bisphosphate, the same signal that activates phosphofructokinase, so the two opposing enzymes are never fully on together."
+    },
+    {
+      "reactionId": "glucose-6-phosphatase",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Induced by glucagon and repressed by insulin. It releases the glucose produced by both glycogen breakdown and gluconeogenesis."
+    },
+    {
+      "reactionId": "udp-glucose-pyrophosphorylase",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Supplies UDP-glucose for glycogen synthesis; it follows the demand of glycogen synthase."
+    },
+    {
+      "reactionId": "glycogen-synthase",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Insulin, through Akt, switches off GSK3, and a phosphatase then removes the inhibitory phosphates from glycogen synthase. Glucagon, through protein kinase A, puts them back."
+    },
+    {
+      "reactionId": "glycogen-branching-enzyme",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Works alongside glycogen synthase as chains are extended."
+    },
+    {
+      "reactionId": "glycogen-phosphorylase",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Glucagon sets off a kinase cascade that phosphorylates and activates it. After a meal glucose itself binds the enzyme and helps a phosphatase switch it off."
+    },
+    {
+      "reactionId": "acetyl-coa-carboxylase",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Activated by citrate and by insulin; phosphorylated and switched off by AMP-activated protein kinase and under glucagon. Its product, malonyl-CoA, also blocks fat oxidation."
+    },
+    {
+      "reactionId": "carnitine-palmitoyltransferase-1",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Inhibited by malonyl-CoA. This single interaction ensures that fat is not made and burned at the same time."
+    },
+    {
+      "reactionId": "adipose-triglyceride-lipase",
+      "fed": "down",
+      "fasted": "up",
+      "why": "Stored triglyceride is mobilised when insulin is low."
+    },
+    {
+      "reactionId": "akt",
+      "fed": "up",
+      "fasted": "down",
+      "why": "Activated downstream of the insulin receptor; it carries the fed signal to glycogen synthase, to fat synthesis and to the genes of gluconeogenesis."
+    }
+  ]
+}

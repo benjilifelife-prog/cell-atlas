@@ -1,14 +1,21 @@
 import { type ThreeEvent, useFrame } from '@react-three/fiber'
 import { type ReactNode, useRef } from 'react'
-import { type Group, type Material, MathUtils, Mesh, MeshStandardMaterial } from 'three'
+import { Color, type Group, type Material, MathUtils, Mesh, MeshStandardMaterial } from 'three'
 import { type FocusTarget, useAtlasStore, type Vec3 } from '../state/useAtlasStore'
+import { activePerturbation, affectedOrganelles } from '../state/useStudyStore'
 import type { Body } from './cellLayout'
 import { interiors } from './interiors/registry'
+import { pickOrganelle } from './navigation'
 
 // Blending happens in linear light, where 0.008 reads as a faint ghost (about 8% on screen).
 const FADED_OPACITY = 0.008
+// While a toxin or disease is applied, the organelles it does not touch are set back this far.
+const BYSTANDER_OPACITY = 0.16
 const FADE_SPEED = 5
 const HOVER_EMISSIVE = 0.45
+// An organelle caught up in the active toxin or disease glows this colour, pulsing.
+const STRESS_COLOR = new Color('#ff2b4a')
+const STRESS_PULSES_PER_SECOND = 0.6
 // A press that moved further than this (px) was an orbit drag, not a click.
 const CLICK_DRAG_TOLERANCE = 4
 
@@ -51,14 +58,17 @@ interface BaseAppearance {
   transparent: boolean
   depthWrite: boolean
   emissiveIntensity: number
+  emissive?: Color
 }
 
-function applyAppearance(material: Material, fade: number, highlighted: boolean) {
+/** `stress` runs from 0 (none) to 1 (the peak of a pulse). */
+function applyAppearance(material: Material, fade: number, highlighted: boolean, stress: number) {
   const base: BaseAppearance = (material.userData.base ??= {
     opacity: material.opacity,
     transparent: material.transparent,
     depthWrite: material.depthWrite,
     emissiveIntensity: material instanceof MeshStandardMaterial ? material.emissiveIntensity : 0,
+    emissive: material instanceof MeshStandardMaterial ? material.emissive.clone() : undefined,
   })
   material.opacity = base.opacity * fade
   material.depthWrite = base.depthWrite && fade > 0.5
@@ -69,7 +79,9 @@ function applyAppearance(material: Material, fade: number, highlighted: boolean)
     material.needsUpdate = true
   }
   if (material instanceof MeshStandardMaterial) {
-    material.emissiveIntensity = highlighted ? HOVER_EMISSIVE : base.emissiveIntensity
+    // A see-through shell would hide what is inside it if it glowed as strongly as a solid body.
+    material.emissiveIntensity = Math.max(highlighted ? HOVER_EMISSIVE : base.emissiveIntensity, stress * (base.transparent ? 0.3 : 0.9))
+    if (base.emissive) material.emissive.copy(base.emissive).lerp(STRESS_COLOR, Math.min(1, stress * 3))
   }
 }
 
@@ -80,7 +92,7 @@ function applyAppearance(material: Material, fade: number, highlighted: boolean)
 export function Selectable(props: SelectableProps) {
   const { id, envelope = false, visibleWith, children } = props
   const group = useRef<Group>(null)
-  const applied = useRef({ fade: 1, highlighted: false })
+  const applied = useRef({ fade: 1, highlighted: false, stressed: false })
 
   // Which copy an event is about. For a single organelle that is always the same one.
   const targetOf = (event: ThreeEvent<MouseEvent>): FocusTarget | null => {
@@ -95,20 +107,24 @@ export function Selectable(props: SelectableProps) {
   const isThisOne = (target: { organelleId: string; instance: number } | null) =>
     target?.organelleId === id && !props.instances && target.instance === (props.instance ?? 0)
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     if (!group.current) return
     const { focus, hovered } = useAtlasStore.getState()
+    const perturbation = activePerturbation()
+    const stressed = perturbation !== undefined && affectedOrganelles(perturbation).has(id)
     // While focused, an organelle stays solid unless its interior view is drawn in its place.
     const keptWhenFocused = isThisOne(focus) && !interiors[id]?.replacesOverview
     const shown = !focus || keptWhenFocused || (visibleWith?.includes(focus.organelleId) ?? false)
-    const target = shown ? 1 : FADED_OPACITY
+    const target = !shown ? FADED_OPACITY : perturbation && !stressed && !focus ? BYSTANDER_OPACITY : 1
     const highlighted = isThisOne(hovered)
     const previous = applied.current
-    if (previous.fade === target && previous.highlighted === highlighted) return
+    // Nothing to do unless something is changing; a stressed organelle pulses every frame.
+    if (previous.fade === target && previous.highlighted === highlighted && !stressed && !previous.stressed) return
+    const stress = stressed ? 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * Math.PI * 2 * STRESS_PULSES_PER_SECOND)) : 0
 
     let fade = MathUtils.damp(previous.fade, target, FADE_SPEED, delta)
     if (Math.abs(fade - target) < 0.002) fade = target
-    applied.current = { fade, highlighted }
+    applied.current = { fade, highlighted, stressed }
     group.current.traverse((object) => {
       if (!(object instanceof Mesh)) return
       // A ghosted organelle should not keep throwing a solid shadow.
@@ -116,7 +132,7 @@ export function Selectable(props: SelectableProps) {
       object.castShadow = castsShadow && fade > 0.5
       if (object.userData.hideWhenFaded) object.visible = fade > 0.3
       const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
-      for (const material of materials) applyAppearance(material, fade, highlighted)
+      for (const material of materials) applyAppearance(material, fade, highlighted, stress)
     })
   })
 
@@ -143,12 +159,12 @@ export function Selectable(props: SelectableProps) {
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     if (event.delta > CLICK_DRAG_TOLERANCE) return
-    const { focus, focusOn } = useAtlasStore.getState()
+    const { focus } = useAtlasStore.getState()
     if (focus || yieldsToOrganelle(event)) return
     const target = targetOf(event)
     if (!target) return
     event.stopPropagation()
-    focusOn(target)
+    pickOrganelle(target)
   }
 
   const userData: SelectableData = { selectable: true, envelope }

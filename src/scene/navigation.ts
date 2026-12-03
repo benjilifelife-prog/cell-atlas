@@ -1,5 +1,7 @@
 import { atlas } from '../data/loader'
-import { useAtlasStore } from '../state/useAtlasStore'
+import type { Stop } from '../data/study'
+import { type FocusTarget, useAtlasStore } from '../state/useAtlasStore'
+import { useQuizStore } from '../state/useQuizStore'
 import { labelAnchors } from './cellLayout'
 
 // Moving around the atlas by name rather than by clicking in the scene: from a search
@@ -20,4 +22,19 @@ export function goToReaction(reactionId: string) {
   const { focus, showReaction } = useAtlasStore.getState()
   const target = focus?.organelleId === reaction.organelle ? focus : labelAnchors[reaction.organelle]?.focus
   if (target) showReaction(target, reactionId)
+}
+
+/** Go to a stop of a journey or of a cascade: a reaction, or an organelle as a whole. */
+export function visitStop(stop: Stop) {
+  if (stop.reactionId) return goToReaction(stop.reactionId)
+  const { focus, focusOn, selectReaction } = useAtlasStore.getState()
+  if (focus?.organelleId === stop.organelle) return selectReaction(null)
+  const anchor = stop.organelle ? labelAnchors[stop.organelle] : undefined
+  if (anchor) focusOn(anchor.focus)
+}
+
+/** A click on an organelle, in the scene or on its label: fly in, unless a quiz is asking where something happens. */
+export function pickOrganelle(target: FocusTarget) {
+  if (useQuizStore.getState().takeLocationAnswer(target.organelleId)) return
+  useAtlasStore.getState().focusOn(target)
 }

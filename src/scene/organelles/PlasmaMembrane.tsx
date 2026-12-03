@@ -1,5 +1,7 @@
-import { useMemo } from 'react'
-import { DoubleSide } from 'three'
+import { useFrame } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
+import { DoubleSide, type Group, MathUtils } from 'three'
+import { useCellEffect } from '../../state/useStudyStore'
 import { labelAnchors } from '../cellLayout'
 import { createCellShell } from '../geometry/cellShape'
 import { buildMicrovilli } from '../geometry/microvilli'
@@ -12,17 +14,27 @@ export function PlasmaMembrane() {
   const shell = useMemo(() => createCellShell(), [])
   const microvilli = useMemo(() => buildMicrovilli(), [])
   const { center, radius } = labelAnchors['plasma-membrane'].focus
+  // When the sodium pump fails, water follows sodium in and the cell swells.
+  const swelling = useCellEffect('swelling')
+  const body = useRef<Group>(null)
+  useFrame(({ clock }, delta) => {
+    if (!body.current) return
+    const target = swelling ? 1.05 + 0.012 * Math.sin(clock.elapsedTime * 2.2) : 1
+    body.current.scale.setScalar(MathUtils.damp(body.current.scale.x, target, 2, delta))
+  })
 
   return (
     <Selectable id="plasma-membrane" center={center} radius={radius} envelope focusAtHit>
-      {/* Drawn after everything inside it so the film blends over the contents. */}
-      <mesh geometry={shell} renderOrder={10}>
-        <OrganelleMaterial color={palette['plasma-membrane']} opacity={0.4} roughness={0.25} side={DoubleSide} film />
-      </mesh>
-      <Instances matrices={microvilli} hideWhenFaded>
-        <capsuleGeometry args={[0.035, 1, 2, 5]} />
-        <OrganelleMaterial color={palette['plasma-membrane']} roughness={0.4} drift={0.03} />
-      </Instances>
+      <group ref={body}>
+        {/* Drawn after everything inside it so the film blends over the contents. */}
+        <mesh geometry={shell} renderOrder={10}>
+          <OrganelleMaterial color={palette['plasma-membrane']} opacity={0.4} roughness={0.25} side={DoubleSide} film />
+        </mesh>
+        <Instances matrices={microvilli} hideWhenFaded>
+          <capsuleGeometry args={[0.035, 1, 2, 5]} />
+          <OrganelleMaterial color={palette['plasma-membrane']} roughness={0.4} drift={0.03} />
+        </Instances>
+      </group>
     </Selectable>
   )
 }

@@ -6,6 +6,7 @@ import { pathwayColor } from '../../scene/palette'
 import { useAtlasStore } from '../../state/useAtlasStore'
 import { StepBadge } from '../StepBadge'
 import { ReactionAnimation } from './ReactionAnimation'
+import { FailureList, ReactionContext } from './ReactionContext'
 import { EnzymeCard, Participants, SourceLinks } from './ReactionDetails'
 
 /** Previous and next reaction in the pathway, wherever in the cell they are. */
@@ -68,11 +69,13 @@ export function ReactionPanel() {
         <p className="reaction-panel-location">{locationOf(reaction)}</p>
       </header>
 
+      <ReactionContext reaction={reaction} />
       <p className="equation">{reaction.equation}</p>
       <ReactionAnimation reaction={reaction} />
       <p className="summary">{reaction.summary}</p>
       <EnzymeCard enzyme={reaction.enzyme} />
       <Participants reaction={reaction} />
+      <FailureList reaction={reaction} />
       <SourceLinks reaction={reaction} />
 
       <nav className="reaction-panel-steps">

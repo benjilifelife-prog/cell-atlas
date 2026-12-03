@@ -174,3 +174,51 @@ and Rhea IDs were looked up in UniProt; everything else is `null`.
   four-stage descriptions of each motor's cycle, which are simplified.
 - `maxStepsPerSecond` and `km` for each motor are round textbook-scale figures.
 - Dynein's step sizes are drawn with equal probability; real dynein takes mostly 8 nm steps.
+
+## Study material: toxins, diseases, metabolic states, journeys
+
+`perturbations.json`, `states.json` and `journeys.json` were written from general
+knowledge, not copied from a database. Every perturbation and journey carries
+`"verified": false`. Treat all of it as needing review.
+
+### `perturbations.json` (12 toxins and drugs, 30 inherited diseases)
+
+- **OMIM numbers** were taken from the "Involvement in disease" section of each gene's
+  reviewed human UniProt entry. Where UniProt lists several diseases for a gene, one was
+  chosen: `pompe` uses the infantile-onset entry (232300), `cpt2-deficiency` the myopathic
+  form (255110), `citrin-deficiency` the adult-onset entry (603471), `wolman-disease` the
+  Wolman entry (620151) rather than cholesteryl ester storage disease (278000),
+  `myo5b-cholestasis` PFIC10 (619868) rather than microvillus inclusion disease (251850),
+  `gck-mody` MODY2 (125851).
+- **Inheritance** was not looked up for every entry; it is from memory for `gsd-1a`,
+  `nlsdm`, `pc-deficiency`, `myo5b-cholestasis`, `mcad-deficiency`, `pdh-deficiency`,
+  `gsd-4`, `gsd-0`, `gsd-6`, `pfic2`, `dbp-deficiency` and `acox1-deficiency`.
+- **Mechanism, cascade, "builds up" and "runs short"** are textbook-level summaries.
+  Cascade steps are attached to the nearest reaction in the atlas, which is sometimes only
+  a stand-in: lactate dehydrogenase, fructokinase, the ketone body enzymes, SREBP-2, the
+  LDL receptor and the bile salt uptake transporter are mentioned in text but are not
+  reactions in the atlas.
+- **Targets that are approximations:** `colchicine` and `phalloidin` are attached to
+  tubulin GTP hydrolysis and actin ATP hydrolysis with the effect "disrupts", because the
+  atlas has no polymerisation reactions. `hereditary-fructose-intolerance` is attached to
+  the glycolytic aldolase step, although the harmful substrate is fructose 1-phosphate.
+- **Diseases whose main effect is outside the liver** are included because the enzyme is
+  in the atlas: G6PD deficiency (red cells), Pompe disease and CPT II deficiency (muscle),
+  chylomicron retention disease (intestine), glucokinase diabetes (pancreatic β cells).
+- Statements to check in particular: how hepatocytes take up α-amanitin and phalloidin;
+  that SAR1A covers ordinary cargo in chylomicron retention disease; the description of
+  citrin deficiency; the statin and Wolman-disease accounts of SREBP-2.
+
+### `states.json`
+
+Flux directions ("up", "down", "same") are qualitative and describe the liver. The urea
+cycle is marked "same" when fed and "up" when fasted; after a high-protein meal it also
+rises. TCA cycle, electron transport and the malate–aspartate shuttle are left unchanged
+in both states, which glosses over oxaloacetate being drawn off for gluconeogenesis.
+
+### `journeys.json`
+
+Narration is written for a first-year course. "Burning a glucose" quotes "about thirty
+ATP" per glucose. "A secreted protein" names α1-antitrypsin as the example because
+albumin, the liver's main export, is not glycosylated and would not use the
+glycosylation stops.
