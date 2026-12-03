@@ -1,0 +1,62 @@
+[
+  {
+    "id": "plasma-membrane",
+    "name": "Plasma membrane",
+    "description": "Lipid bilayer that bounds the cell. In hepatocytes it is polarised into a sinusoidal (basolateral) face that exchanges nutrients and proteins with the blood and a canalicular (apical) face that secretes bile. It carries the cell's transporters, ion pumps and receptors, including the insulin receptor."
+  },
+  {
+    "id": "cytosol",
+    "name": "Cytosol",
+    "description": "Aqueous compartment between the organelles. Glycolysis, most of gluconeogenesis, the pentose phosphate pathway, fatty acid synthesis and glycogen metabolism all run here; hepatocytes store glycogen in the cytosol as granules."
+  },
+  {
+    "id": "nucleus",
+    "name": "Nucleus",
+    "description": "Double-membrane compartment that holds the genome. DNA replication, transcription and pre-mRNA splicing happen here, and nuclear pores carry RNA out and proteins in. Many hepatocytes are polyploid or binucleate; this model shows a single nucleus."
+  },
+  {
+    "id": "nucleolus",
+    "name": "Nucleolus",
+    "description": "Dense, membraneless region of the nucleus where ribosomal RNA is transcribed and processed and the ribosomal subunits are assembled."
+  },
+  {
+    "id": "rough-er",
+    "name": "Rough ER",
+    "description": "Ribosome-studded sheets continuous with the nuclear envelope. Secreted and membrane proteins are translated into the lumen, folded and N-glycosylated; hepatocytes use it to make albumin and most other plasma proteins."
+  },
+  {
+    "id": "smooth-er",
+    "name": "Smooth ER",
+    "description": "Ribosome-free tubular network, unusually abundant in hepatocytes. It hosts lipid and cholesterol synthesis (HMG-CoA reductase is anchored here), cytochrome P450 drug metabolism, and glucose-6-phosphatase, the final step of glucose release."
+  },
+  {
+    "id": "golgi",
+    "name": "Golgi apparatus",
+    "description": "Stack of flattened cisternae that receives proteins from the ER at its cis face, remodels their glycans, and sorts them at the trans face into vesicles bound for the plasma membrane, lysosomes or secretion."
+  },
+  {
+    "id": "mitochondrion",
+    "name": "Mitochondrion",
+    "description": "Double-membrane organelle and the main site of ATP production. The matrix houses the TCA cycle, β-oxidation and the first steps of the urea cycle; the folded inner membrane carries the electron transport chain and ATP synthase. A hepatocyte contains roughly 1,000–2,000 of them."
+  },
+  {
+    "id": "lysosome",
+    "name": "Lysosome",
+    "description": "Acidic compartment (pH about 4.5–5) filled with hydrolases that break down proteins, lipids, glycogen and worn-out organelles delivered by endocytosis and autophagy."
+  },
+  {
+    "id": "peroxisome",
+    "name": "Peroxisome",
+    "description": "Single-membrane organelle that is abundant in liver. It shortens very-long-chain and branched-chain fatty acids by β-oxidation, producing hydrogen peroxide that catalase detoxifies, and contributes to bile acid and plasmalogen synthesis."
+  },
+  {
+    "id": "ribosome",
+    "name": "Ribosomes",
+    "description": "Ribonucleoprotein machines that translate mRNA into protein. Free ribosomes in the cytosol, often strung along one mRNA as polysomes, make cytosolic, nuclear and most mitochondrial proteins; ER-bound ribosomes make secreted and membrane proteins."
+  },
+  {
+    "id": "cytoskeleton",
+    "name": "Cytoskeleton",
+    "description": "Network of protein filaments. Microtubules radiating from the centrosome act as tracks for vesicle and organelle transport, actin filaments support the cell cortex, and intermediate filaments give mechanical strength."
+  }
+]

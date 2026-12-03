@@ -1,0 +1,76 @@
+import { type BufferGeometry, CatmullRomCurve3, CylinderGeometry, TubeGeometry, Vector3 } from 'three'
+import { inCutaway, surfacePoint } from './cellShape'
+import { mergeParts } from './parametric'
+import { mulberry32, randomUnitVector } from './seededRandom'
+
+const MICROTUBULE_COUNT = 24
+const MICROTUBULE_RADIUS = 0.028
+const ACTIN_COUNT = 80
+const ACTIN_RADIUS = 0.02
+const ACTIN_HALF_LENGTH = 0.8
+// Fraction of the cell size at which filament tips and the actin cortex sit.
+const CORTEX_SCALE = 0.955
+
+function centrioles(at: Vector3): BufferGeometry[] {
+  const first = new CylinderGeometry(0.1, 0.1, 0.42, 10).translate(at.x, at.y, at.z)
+  const second = new CylinderGeometry(0.1, 0.1, 0.42, 10).rotateZ(Math.PI / 2).translate(at.x + 0.3, at.y, at.z + 0.12)
+  return [first, second]
+}
+
+/**
+ * Microtubules radiating from the centrosome to the cell cortex, bent around the nucleus
+ * and rough ER: any sample point closer to the centre than `clearance` is pushed out to it.
+ * Paths that enter a region where `blocked` is true are discarded.
+ */
+export function buildMicrotubules(
+  centrosome: Vector3,
+  clearance: number,
+  blocked: (p: Vector3) => boolean,
+  seed = 41,
+): BufferGeometry {
+  const rng = mulberry32(seed)
+  const outward = centrosome.clone().normalize()
+  const parts: BufferGeometry[] = centrioles(centrosome)
+
+  let made = 0
+  while (made < MICROTUBULE_COUNT) {
+    const direction = randomUnitVector(rng)
+    // Skip tips on the far side of the nucleus; those paths would have to wrap right around it.
+    if (direction.dot(outward) < -0.55) continue
+    const tip = surfacePoint(direction, CORTEX_SCALE)
+    const points: Vector3[] = []
+    for (let i = 0; i <= 6; i++) {
+      const p = centrosome.clone().lerp(tip, i / 6)
+      if (p.length() < clearance) p.setLength(clearance)
+      points.push(p)
+    }
+    if (points.some(blocked)) continue
+    parts.push(new TubeGeometry(new CatmullRomCurve3(points), 28, MICROTUBULE_RADIUS, 5))
+    made++
+  }
+
+  return mergeParts(parts)
+}
+
+/** Cortical actin: short filaments lying just under the plasma membrane. */
+export function buildActinCortex(seed = 43): BufferGeometry {
+  const rng = mulberry32(seed)
+  const parts: BufferGeometry[] = []
+
+  let made = 0
+  while (made < ACTIN_COUNT) {
+    const middle = surfacePoint(randomUnitVector(rng), CORTEX_SCALE)
+    // No cortex where the membrane has been cut away.
+    if (inCutaway(middle)) continue
+    const along = randomUnitVector(rng).cross(middle).setLength(ACTIN_HALF_LENGTH)
+    const points = [
+      surfacePoint(middle.clone().add(along), CORTEX_SCALE),
+      middle,
+      surfacePoint(middle.clone().sub(along), CORTEX_SCALE),
+    ]
+    parts.push(new TubeGeometry(new CatmullRomCurve3(points), 8, ACTIN_RADIUS, 4))
+    made++
+  }
+
+  return mergeParts(parts)
+}

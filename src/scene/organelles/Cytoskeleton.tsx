@@ -1,0 +1,27 @@
+import { useMemo } from 'react'
+import { CENTROSOME, inViewCorridor, labelAnchors, PERINUCLEAR_CLEARANCE } from '../cellLayout'
+import { buildActinCortex, buildMicrotubules } from '../geometry/cytoskeleton'
+import { detailPalette, palette } from '../palette'
+import { Selectable } from '../Selectable'
+import { OrganelleMaterial } from './OrganelleMaterial'
+
+export function Cytoskeleton() {
+  const microtubules = useMemo(
+    // Keep microtubules out of the line of sight between the home camera and the nucleus.
+    () => buildMicrotubules(CENTROSOME.center, PERINUCLEAR_CLEARANCE, (p) => inViewCorridor(p)),
+    [],
+  )
+  const actin = useMemo(() => buildActinCortex(), [])
+  const { center, radius } = labelAnchors.cytoskeleton.focus
+
+  return (
+    <Selectable id="cytoskeleton" center={center} radius={radius}>
+      <mesh geometry={microtubules}>
+        <OrganelleMaterial color={palette.cytoskeleton} />
+      </mesh>
+      <mesh geometry={actin}>
+        <OrganelleMaterial color={detailPalette.actin} />
+      </mesh>
+    </Selectable>
+  )
+}
