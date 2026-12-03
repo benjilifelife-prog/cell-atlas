@@ -2,6 +2,7 @@ import { atlas } from '../data/loader'
 import type { Stop } from '../data/study'
 import { type FocusTarget, useAtlasStore } from '../state/useAtlasStore'
 import { useQuizStore } from '../state/useQuizStore'
+import { isSightseeing } from '../state/useViewStore'
 import { labelAnchors } from './cellLayout'
 
 // Moving around the atlas by name rather than by clicking in the scene: from a search
@@ -35,6 +36,8 @@ export function visitStop(stop: Stop) {
 
 /** A click on an organelle, in the scene or on its label: fly in, unless a quiz is asking where something happens. */
 export function pickOrganelle(target: FocusTarget) {
+  // On the kinesin ride and under the microscope the cell is only looked at.
+  if (isSightseeing()) return
   if (useQuizStore.getState().takeLocationAnswer(target.organelleId)) return
   useAtlasStore.getState().focusOn(target)
 }

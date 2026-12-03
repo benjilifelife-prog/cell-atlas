@@ -1,5 +1,6 @@
 import { atlas } from '../data/loader'
 import { useAtlasStore } from '../state/useAtlasStore'
+import { ViewSwitcher } from './views/ViewSwitcher'
 
 /** Title bar showing where the camera is: the whole cell, or one organelle within it. */
 export function Breadcrumb() {
@@ -20,7 +21,7 @@ export function Breadcrumb() {
           <span className="breadcrumb-current">{focused.name}</span>
         </>
       ) : (
-        <span className="breadcrumb-current">Hepatocyte</span>
+        <ViewSwitcher />
       )}
     </nav>
   )

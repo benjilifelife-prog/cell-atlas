@@ -27,10 +27,10 @@ export function PlasmaMembrane() {
     <Selectable id="plasma-membrane" center={center} radius={radius} envelope focusAtHit>
       <group ref={body}>
         {/* Drawn after everything inside it so the film blends over the contents. */}
-        <mesh geometry={shell} renderOrder={10}>
+        <mesh geometry={shell} renderOrder={10} userData={{ part: 'shell' }}>
           <OrganelleMaterial color={palette['plasma-membrane']} opacity={0.4} roughness={0.25} side={DoubleSide} film />
         </mesh>
-        <Instances matrices={microvilli} hideWhenFaded>
+        <Instances matrices={microvilli} hideWhenFaded part="microvilli">
           <capsuleGeometry args={[0.035, 1, 2, 5]} />
           <OrganelleMaterial color={palette['plasma-membrane']} roughness={0.4} drift={0.03} />
         </Instances>

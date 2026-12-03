@@ -13,6 +13,8 @@ import { mulberry32, randomRange, randomUnitVector } from './geometry/seededRand
 // enlarged several-fold.
 
 export const HOME_CAMERA: Vec3 = [21.5, 14, 21.5]
+/** The camera's vertical field of view, in degrees. */
+export const CAMERA_FOV = 40
 const homeViewDirection = new Vector3(...HOME_CAMERA).normalize()
 
 export const NUCLEUS = { center: new Vector3(0, 0, 0), radius: 3 }

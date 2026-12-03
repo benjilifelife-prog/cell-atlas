@@ -2,8 +2,10 @@ import { CameraControls } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { MathUtils, Vector3 } from 'three'
-import { useAtlasStore } from '../state/useAtlasStore'
-import { HOME_CAMERA } from './cellLayout'
+import type { ViewId } from '../data/views'
+import { useAtlasStore, type Vec3 } from '../state/useAtlasStore'
+import { useViewStore } from '../state/useViewStore'
+import { CAMERA_FOV, HOME_CAMERA } from './cellLayout'
 import { interiors } from './interiors/registry'
 
 // Camera distance as a multiple of the focused radius; ~2.9 just fits a sphere at this FOV.
@@ -12,6 +14,12 @@ const HOME_DISTANCE = new Vector3(...HOME_CAMERA).length()
 // Width the side panels take from each edge of the view when open (px).
 const SIDEBAR_WIDTH = 372
 const REACTION_PANEL_WIDTH = 432
+// Where the camera starts in each of the views that replace the cell.
+const VIEW_CAMERA: Record<Exclude<ViewId, 'cell'>, Vec3> = {
+  mitosis: [0, 7, 30],
+  lobule: [0, 30, 22],
+  scales: [16, 10, 24],
+}
 // A bottom panel never squeezes the subject into less than this fraction of the view's height.
 const MIN_FREE_HEIGHT = 0.35
 
@@ -22,8 +30,8 @@ export function CameraRig() {
   const sidebarOpen = useAtlasStore((state) => state.sidebarOpen)
   const panelOpen = useAtlasStore((state) => state.selectedReactionId !== null)
   const bottomInset = useAtlasStore((state) => state.bottomInset)
+  const view = useViewStore((state) => state.view)
   const height = useThree((state) => state.size.height)
-  const fov = useThree((state) => ('fov' in state.camera ? state.camera.fov : 40))
   // The fraction of the view's height left free above a bottom panel; the camera backs
   // off by the same factor so the subject still fits.
   const free = Math.max(MIN_FREE_HEIGHT, 1 - bottomInset / height)
@@ -32,6 +40,10 @@ export function CameraRig() {
   useEffect(() => {
     const rig = controls.current
     if (!rig) return
+    if (view !== 'cell') {
+      void rig.setLookAt(...VIEW_CAMERA[view], 0, 0, 0, false)
+      return
+    }
     if (!focus) {
       void rig.setLookAt(...HOME_CAMERA, 0, 0, 0, true)
       return
@@ -39,13 +51,13 @@ export function CameraRig() {
     // Approach along the current viewing direction so the organelle stays where it was
     // clicked, unless its interior has to be seen from a particular side.
     const center = new Vector3(...focus.center)
-    const view = interiors[focus.organelleId]?.view
-    const direction = view ? new Vector3(...view) : rig.getPosition(new Vector3()).sub(rig.getTarget(new Vector3()))
+    const side = interiors[focus.organelleId]?.view
+    const direction = side ? new Vector3(...side) : rig.getPosition(new Vector3()).sub(rig.getTarget(new Vector3()))
     const eye = direction.setLength(focus.radius * fitDistance).add(center)
     void rig.setLookAt(eye.x, eye.y, eye.z, center.x, center.y, center.z, true)
     // Only a change of subject starts a fly-in; a change of panel height is handled below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focus])
+  }, [focus, view])
 
   // A bottom panel opening or changing height moves the camera in or out without turning it.
   useEffect(() => {
@@ -57,14 +69,15 @@ export function CameraRig() {
   useEffect(() => {
     const rig = controls.current
     if (!rig) return
-    const shift = ((sidebarOpen ? SIDEBAR_WIDTH : 0) - (panelOpen ? REACTION_PANEL_WIDTH : 0)) / 2
+    // The other views have no side panels to make room for.
+    const shift = view === 'cell' ? ((sidebarOpen ? SIDEBAR_WIDTH : 0) - (panelOpen ? REACTION_PANEL_WIDTH : 0)) / 2 : 0
     const distance = focus ? focus.radius * fitDistance : HOME_DISTANCE
-    const unitsPerPixel = (2 * distance * Math.tan(MathUtils.degToRad(fov) / 2)) / height
-    const lift = (focus ? Math.min(bottomInset, height * (1 - MIN_FREE_HEIGHT)) : 0) / 2
+    const unitsPerPixel = (2 * distance * Math.tan(MathUtils.degToRad(CAMERA_FOV) / 2)) / height
+    const lift = (focus || view !== 'cell' ? Math.min(bottomInset, height * (1 - MIN_FREE_HEIGHT)) : 0) / 2
     // Moving the focal point left on screen moves the subject right; the vertical offset
     // is measured downward, so a positive one moves the subject up.
     void rig.setFocalOffset(-shift * unitsPerPixel, lift * unitsPerPixel, 0, true)
-  }, [focus, sidebarOpen, panelOpen, height, fov, bottomInset, fitDistance])
+  }, [focus, view, sidebarOpen, panelOpen, height, bottomInset, fitDistance])
 
   return <CameraControls ref={controls} makeDefault minDistance={1} maxDistance={70} smoothTime={0.45} />
 }

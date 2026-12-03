@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { AtlasCanvas } from './scene/AtlasCanvas'
 import { useAtlasStore } from './state/useAtlasStore'
+import { useViewStore } from './state/useViewStore'
 import { Breadcrumb } from './ui/Breadcrumb'
 import { LabPanel } from './ui/LabPanel'
 import { LinkLabels } from './ui/LinkLabels'
@@ -11,13 +12,24 @@ import { showStats, StatsOverlay } from './scene/Stats'
 import { Sidebar } from './ui/Sidebar/Sidebar'
 import { StatusChips } from './ui/StatusChips'
 import { Toolbar } from './ui/Toolbar'
+import { MicroscopePanel } from './ui/views/MicroscopePanel'
+import { RidePanel } from './ui/views/RidePanel'
 
 export function App() {
   const stepBack = useAtlasStore((state) => state.stepBack)
+  const view = useViewStore((state) => state.view)
+  const riding = useViewStore((state) => state.riding)
+  const microscope = useViewStore((state) => state.microscope)
+  // The cell's own panels and labels step aside for the other views and for sightseeing.
+  const exploring = view === 'cell' && !riding && !microscope
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') stepBack()
+      if (event.key !== 'Escape') return
+      const { riding, microscope, setRiding, setMicroscope } = useViewStore.getState()
+      if (riding) setRiding(false)
+      else if (microscope) setMicroscope(false)
+      else stepBack()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -26,14 +38,20 @@ export function App() {
   return (
     <div className="app">
       <AtlasCanvas />
-      <OrganelleLabels />
-      <ReactionBadges />
-      <LinkLabels />
+      {exploring && (
+        <>
+          <OrganelleLabels />
+          <ReactionBadges />
+          <LinkLabels />
+          <Sidebar />
+          <ReactionPanel />
+          <LabPanel />
+          <StatusChips />
+        </>
+      )}
       <Breadcrumb />
-      <StatusChips />
-      <Sidebar />
-      <ReactionPanel />
-      <LabPanel />
+      <RidePanel />
+      <MicroscopePanel />
       <Toolbar />
       {showStats && <StatsOverlay />}
     </div>

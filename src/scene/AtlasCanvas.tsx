@@ -1,15 +1,18 @@
 import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { qualityPinnedLow, useAtlasStore } from '../state/useAtlasStore'
+import { useViewStore } from '../state/useViewStore'
 import { Backdrop } from './Backdrop'
 import { CameraRig } from './CameraRig'
 import { CellOverview } from './CellOverview'
-import { HOME_CAMERA } from './cellLayout'
+import { CAMERA_FOV, HOME_CAMERA } from './cellLayout'
 import { Effects } from './Effects'
 import { LabelProjector } from './LabelProjector'
 import { MotionClock } from './motion'
 import { BACKGROUND } from './palette'
 import { showStats, StatsReporter } from './Stats'
+import { KinesinRide } from './views/KinesinRide'
+import { OpticalSection } from './views/OpticalSection'
 
 /**
  * A white key light, plus coloured light panels for reflections: cyan from one side and
@@ -45,10 +48,14 @@ export function AtlasCanvas() {
   const quality = useAtlasStore((state) => state.quality)
   const setQuality = useAtlasStore((state) => state.setQuality)
   const high = quality === 'high'
+  const view = useViewStore((state) => state.view)
+  const riding = useViewStore((state) => state.riding)
+  const microscope = useViewStore((state) => state.microscope)
+  const sectioning = useViewStore((state) => state.microscope && state.section !== null)
 
   return (
     <div className={hovering ? 'atlas-canvas is-hovering' : 'atlas-canvas'}>
-      <Canvas shadows="percentage" camera={{ position: HOME_CAMERA, fov: 40, near: 0.1, far: 300 }} dpr={high ? [1, 2] : 1}>
+      <Canvas shadows="percentage" camera={{ position: HOME_CAMERA, fov: CAMERA_FOV, near: 0.1, far: 300 }} dpr={high ? [1, 2] : 1}>
         {/*
           If the frame rate stays under 24 for five seconds, drop to low quality (no shadows
           or ambient occlusion, lower resolution). The bar is set below 30 on purpose:
@@ -61,14 +68,17 @@ export function AtlasCanvas() {
           <PerformanceMonitor ms={500} iterations={10} bounds={() => [24, 1000]} onDecline={() => setQuality('low')} />
         )}
         <MotionClock />
-        <Backdrop />
+        {/* A fluorescence image is light on a dark field: no sky behind it. */}
+        {!microscope && <Backdrop />}
         {/* Fog starts just in front of the cell at the home view, so its far side recedes. */}
         <fog attach="fog" args={[BACKGROUND, 26, 62]} />
-        <Lighting shadows={high} />
+        <Lighting shadows={high && !microscope} />
         <CameraRig />
-        <CellOverview />
+        {view === 'cell' && <CellOverview />}
+        {riding && <KinesinRide />}
+        {sectioning && <OpticalSection />}
         <LabelProjector />
-        <Effects ambientOcclusion={high} />
+        <Effects ambientOcclusion={high && !microscope} glow={microscope} />
         {showStats && <StatsReporter />}
       </Canvas>
     </div>

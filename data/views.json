@@ -1,0 +1,143 @@
+{
+  "views": [
+    {
+      "id": "cell",
+      "name": "Hepatocyte",
+      "description": "One liver cell, cut open. Click an organelle to go inside."
+    },
+    {
+      "id": "mitosis",
+      "name": "Dividing cell",
+      "description": "Mitosis and cytokinesis: how microtubules and actin pull one cell into two."
+    },
+    {
+      "id": "lobule",
+      "name": "Liver lobule",
+      "description": "Zoom out: thousands of hepatocytes arranged around a central vein, each doing a different job depending on where it sits."
+    },
+    {
+      "id": "scales",
+      "name": "Powers of ten",
+      "description": "Zoom in: from the whole cell down to one GTP molecule in a tubulin dimer."
+    }
+  ],
+  "ride": {
+    "name": "Ride a kinesin",
+    "description": "Travel along a microtubule from the centrosome to the cell edge, as a vesicle does, at the motor's real speed.",
+    "speedMicrometresPerSecond": 0.8,
+    "stepNanometres": 8,
+    "facts": [
+      "You are travelling at about 0.8 µm a second, the real speed of kinesin-1 carrying cargo.",
+      "Each step is 8 nm, the length of one tubulin dimer, and costs one ATP.",
+      "That is about a hundred steps every second.",
+      "Scaled up to human size, the motor would be running at several hundred kilometres an hour through a crowd.",
+      "Kinesin-1 walks only toward the plus end, which is why cargo leaving the Golgi ends up at the cell surface."
+    ]
+  },
+  "stains": [
+    {
+      "id": "dapi",
+      "name": "DAPI",
+      "binds": "DNA",
+      "color": "#4d7cff",
+      "targets": [
+        "nucleus",
+        "nucleolus"
+      ],
+      "default": true,
+      "note": "Slips into the minor groove of DNA and fluoresces blue. The standard stain for nuclei."
+    },
+    {
+      "id": "tubulin",
+      "name": "Anti-tubulin antibody",
+      "binds": "Microtubules",
+      "color": "#3dff7a",
+      "targets": [
+        "cytoskeleton:microtubules",
+        "centrosome"
+      ],
+      "default": true,
+      "note": "An antibody to tubulin, detected with a fluorescent second antibody. In living cells, GFP-tubulin gives the same picture."
+    },
+    {
+      "id": "phalloidin",
+      "name": "Fluorescent phalloidin",
+      "binds": "Actin filaments",
+      "color": "#ff3b4e",
+      "targets": [
+        "cytoskeleton:actin",
+        "plasma-membrane:microvilli"
+      ],
+      "default": true,
+      "note": "The death cap toxin with a dye attached. It binds filaments but not free actin monomers, so only polymerised actin lights up."
+    },
+    {
+      "id": "mitotracker",
+      "name": "MitoTracker",
+      "binds": "Mitochondria",
+      "color": "#ff8a1f",
+      "targets": [
+        "mitochondrion"
+      ],
+      "default": false,
+      "note": "A positively charged dye drawn into mitochondria by their membrane potential, so it marks working mitochondria in living cells."
+    },
+    {
+      "id": "er-tracker",
+      "name": "ER-Tracker",
+      "binds": "Endoplasmic reticulum",
+      "color": "#35e0ff",
+      "targets": [
+        "rough-er",
+        "smooth-er"
+      ],
+      "default": false,
+      "note": "A dye attached to a drug that binds potassium channels abundant in the ER membrane."
+    },
+    {
+      "id": "golgi",
+      "name": "Anti-GM130 antibody",
+      "binds": "Golgi apparatus",
+      "color": "#ffd23b",
+      "targets": [
+        "golgi"
+      ],
+      "default": false,
+      "note": "GM130 is a protein of the cis face of the Golgi."
+    },
+    {
+      "id": "lysotracker",
+      "name": "LysoTracker",
+      "binds": "Lysosomes and late endosomes",
+      "color": "#ff4dd2",
+      "targets": [
+        "lysosome",
+        "endosome"
+      ],
+      "default": false,
+      "note": "A weak base that becomes charged, and so trapped, in acidic compartments."
+    },
+    {
+      "id": "bodipy",
+      "name": "BODIPY 493/503",
+      "binds": "Lipid droplets",
+      "color": "#c6ff3b",
+      "targets": [
+        "lipid-droplet"
+      ],
+      "default": false,
+      "note": "A greasy dye that dissolves in neutral lipid."
+    },
+    {
+      "id": "pmp70",
+      "name": "Anti-PMP70 antibody",
+      "binds": "Peroxisomes",
+      "color": "#b98cff",
+      "targets": [
+        "peroxisome"
+      ],
+      "default": false,
+      "note": "PMP70 is an abundant protein of the peroxisome membrane."
+    }
+  ]
+}
