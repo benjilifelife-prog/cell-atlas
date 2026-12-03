@@ -5,6 +5,7 @@ const MODES: { id: StudyMode; label: string; title: string }[] = [
   { id: 'journeys', label: 'Journeys', title: 'Follow one molecule through the cell' },
   { id: 'break', label: 'Break it', title: 'Apply a toxin, a drug or an inherited disease and see what fails' },
   { id: 'quiz', label: 'Quiz', title: 'Test yourself on what is in the atlas' },
+  { id: 'ask', label: 'Ask', title: 'Ask a tutor that answers from the atlas' },
 ]
 
 /** Switches what the sidebar is for. */

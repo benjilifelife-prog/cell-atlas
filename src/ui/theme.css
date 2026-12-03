@@ -1120,8 +1120,8 @@ h4 {
 
 .mode-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(5, auto);
+  gap: 2px;
   margin: 10px 12px 0;
   padding: 3px;
   background: rgba(0, 0, 0, 0.32);
@@ -1132,7 +1132,7 @@ h4 {
 .mode-tabs button,
 .segmented button {
   padding: 4px 0;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
   background: none;
   border: none;
@@ -1868,4 +1868,158 @@ h4 {
   padding-left: 16px;
   font-size: 12px;
   color: #cfd6f6;
+}
+
+/* ---- Ask: the tutor ---- */
+
+/* The conversation scrolls; the question box stays at the bottom. */
+.sidebar-body.is-chat {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tutor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tutor-turns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.tutor-welcome {
+  display: grid;
+  gap: 8px;
+}
+
+.tutor-welcome p {
+  margin: 0;
+  color: #cfd6f6;
+}
+
+.tutor-welcome code {
+  padding: 0 4px;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+}
+
+.tutor-question {
+  justify-self: end;
+  max-width: 88%;
+  margin: 4px 0 0;
+  padding: 7px 11px;
+  background: linear-gradient(110deg, rgba(94, 231, 255, 0.18), rgba(167, 139, 250, 0.2));
+  border: 1px solid var(--border-strong);
+  border-radius: 12px 12px 3px 12px;
+  white-space: pre-wrap;
+}
+
+.tutor-answer {
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e3e8ff;
+}
+
+.tutor-answer p,
+.tutor-answer ul {
+  margin: 0;
+}
+
+.tutor-answer ul {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+}
+
+.tutor-waiting {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.tutor-problem {
+  padding: 7px 10px;
+  font-size: 12.5px;
+  color: #ffd9de;
+  background: rgba(255, 43, 74, 0.12);
+  border-left: 3px solid #ff2b4a;
+  border-radius: 0 8px 8px 0;
+}
+
+.tutor-usage {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* A citation: a link from the answer to the place in the atlas it draws on. */
+.cite {
+  margin: 0 2px;
+  padding: 0 7px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--accent);
+  background: rgba(94, 231, 255, 0.1);
+  border: 1px solid rgba(94, 231, 255, 0.4);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cite:hover {
+  color: #060a18;
+  background: var(--accent);
+}
+
+.cite.is-unverified {
+  border-style: dotted;
+}
+
+.tutor-form {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.tutor-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  resize: none;
+}
+
+.tutor-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(94, 231, 255, 0.16);
+}
+
+.tutor-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.tutor-actions .step-button {
+  flex: none;
+  width: auto;
+  padding: 5px 16px;
 }

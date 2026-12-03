@@ -3,7 +3,7 @@ import { atlas } from '../data/loader'
 import { type CellEffect, type MetabolicStateId, organelleOf, type Perturbation, study } from '../data/study'
 
 /** What the sidebar is being used for. */
-export type StudyMode = 'explore' | 'journeys' | 'break' | 'quiz'
+export type StudyMode = 'explore' | 'journeys' | 'break' | 'quiz' | 'ask'
 
 interface StudyState {
   mode: StudyMode

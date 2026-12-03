@@ -10,8 +10,9 @@ import { PathwayBrowser } from './PathwayBrowser'
 import { QuizCard } from './QuizCard'
 import { ResultList } from './ResultList'
 import { SearchBox } from './SearchBox'
+import { TutorPanel } from './TutorPanel'
 
-const HEADINGS = { journeys: 'Guided journeys', break: 'Break the cell' }
+const HEADINGS = { journeys: 'Guided journeys', break: 'Break the cell', ask: 'Ask the cell' }
 
 /**
  * The left-hand panel, with a tab for each way of using the atlas. Exploring shows the
@@ -45,10 +46,11 @@ export function Sidebar() {
         <>
           <ModeTabs />
           {searchable && <Filters />}
-          <div className="sidebar-body">
+          <div className={mode === 'ask' ? 'sidebar-body is-chat' : 'sidebar-body'}>
             {mode === 'journeys' && <JourneyBrowser />}
             {mode === 'break' && <BreakBrowser />}
             {mode === 'quiz' && <QuizCard />}
+            {mode === 'ask' && <TutorPanel />}
             {mode === 'explore' &&
               (filtering ? <ResultList /> : focusedId ? <OrganelleCard organelleId={focusedId} /> : <PathwayBrowser />)}
           </div>

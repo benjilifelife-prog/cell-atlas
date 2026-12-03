@@ -11,6 +11,9 @@ It is an educational visualisation, not a physical simulation. Almost everything
 with procedural geometry. The exception is five protein structures from the Protein Data
 Bank, whose coordinates are saved in the repository. Nothing is downloaded at run time.
 
+There is no backend, with one optional exception: the "Ask" tab sends questions to
+Claude through the local dev server, and only if you give it an API key.
+
 ## Run it
 
 Built and tested with Node 24.
@@ -48,6 +51,8 @@ npm run build          # typecheck and build to /dist
 - **Quiz.** Questions generated from the data. Set a pathway or organelle filter to be
   quizzed on that alone. "Where does this happen?" can be answered by clicking the
   organelle in the cell.
+- **Ask.** A tutor that answers from the atlas's own data and links each answer back to
+  the reaction, organelle, toxin or structure it is about. See "The tutor" below.
 - **Fed / Fasted** (toolbar). Reaction markers grow or shrink, pathways and steps are
   marked up or down with the reason, and the glycogen store fills or empties.
 
@@ -96,6 +101,32 @@ Three switches can be added to the address:
 | `?stats` | Shows frame rate, draw calls and triangle count. |
 | `?quality=low` | Starts without shadows and ambient occlusion, at lower resolution, and stays that way. For a slow machine. |
 
+## The tutor
+
+The "Ask" tab is off until you give it an Anthropic API key:
+
+```sh
+cp .env.example .env.local   # then put your key after ANTHROPIC_API_KEY=
+npm run dev
+```
+
+- **Where the key lives.** In `.env.local`, which git ignores. It is read by the dev
+  server (`server/askPlugin.ts`) and never sent to the browser. The route refuses
+  requests that do not come from the atlas's own pages.
+- **What is sent.** Your question, the conversation so far, what you are looking at
+  (ids only), and the atlas's data: about 50,000 tokens of it, the same every time.
+- **What it costs.** With the default model (`claude-opus-5-5`, $4 per million input
+  tokens) the first question of a session costs roughly 25 cents, because the whole
+  atlas is read; it is then cached for five minutes at a tenth of the price, so
+  follow-up questions cost a cent or two each. Set `ATLAS_TUTOR_MODEL` in `.env.local`
+  to use a cheaper model. These figures are estimates; each answer shows its token counts.
+- **How far to trust it.** It is told to answer from the atlas, to mark anything else
+  "Beyond the atlas", and never to invent database identifiers. But most of the atlas is
+  itself unverified, and the model can be wrong. Citations to unverified entries have a
+  dotted outline.
+- **Where it works.** Under `npm run dev` and `npm run preview`. The static site in
+  `/dist` has no server, so the tab reports that the tutor is unavailable.
+
 ## How the project is laid out
 
 ```
@@ -115,9 +146,10 @@ data/                      All the biology. Nothing biological is written in com
   views.json               View names, kinesin ride facts, fluorescent stains
   NEEDS_REVIEW.md          Every missing ID and judgement call, for checking by hand
 tools/                     Script that turns PDB files into data/structures/*.json
+server/                    The tutor's route on the dev server, and the prompt it is given
 src/
   data/                    Schemas (zod), loaders, validation, derived links
-  lib/                     Search, and the quiz question generator
+  lib/                     Search, the quiz question generator, the tutor's client
   labs/                    The three cytoskeleton models (no rendering)
   state/                   zustand stores: the atlas, study tools, views, quiz
   scene/                   The 3D scene (React Three Fiber)
