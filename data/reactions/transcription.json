@@ -122,49 +122,5 @@
       "keggId": null
     },
     "verified": false
-  },
-  {
-    "id": "rna-polymerase-i",
-    "name": "RNA polymerase I",
-    "pathway": "transcription",
-    "organelle": "nucleolus",
-    "subCompartment": "fibrillar-centre",
-    "equation": "rRNA precursor (n nucleotides) + NTP → rRNA precursor (n + 1 nucleotides) + PPᵢ",
-    "enzyme": {
-      "name": "DNA-directed RNA polymerase I",
-      "gene": "POLR1A",
-      "uniprotId": "O95602",
-      "ecNumber": "2.7.7.6",
-      "note": "A multi-subunit enzyme. POLR1A, its largest subunit, forms the active site together with POLR1B and is listed as the representative."
-    },
-    "substrates": [
-      "rRNA precursor (n nucleotides)",
-      "NTP"
-    ],
-    "products": [
-      "rRNA precursor (n + 1 nucleotides)",
-      "PPᵢ"
-    ],
-    "cofactors": [
-      "Mg²⁺",
-      "Zn²⁺"
-    ],
-    "regulators": [
-      {
-        "name": "Growth signals through mTOR",
-        "effect": "activator"
-      },
-      {
-        "name": "Actinomycin D",
-        "effect": "inhibitor"
-      }
-    ],
-    "summary": "Makes one product in enormous amounts: the 47S precursor of ribosomal RNA, which is cut and modified into the 18S, 5.8S and 28S rRNAs. This single activity can account for more than half of all transcription in a growing cell, and it is what builds the nucleolus around the rRNA genes. Its rate sets how many ribosomes the cell can make, and so how fast it can grow.",
-    "sources": {
-      "reactomeId": "R-HSA-74986",
-      "rheaId": "RHEA:21248",
-      "keggId": null
-    },
-    "verified": false
   }
 ]

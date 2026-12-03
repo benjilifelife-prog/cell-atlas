@@ -9,6 +9,7 @@ export function Breadcrumb() {
 
   return (
     <nav className="breadcrumb" aria-label="Location">
+      <span className="breadcrumb-mark" aria-hidden="true" />
       <span className="breadcrumb-title">Cell Atlas</span>
       {focused ? (
         <>

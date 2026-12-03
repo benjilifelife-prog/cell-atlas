@@ -23,6 +23,7 @@ import { PlasmaMembrane } from './organelles/PlasmaMembrane'
 import { RoughER } from './organelles/RoughER'
 import { SmoothER } from './organelles/SmoothER'
 import { palette } from './palette'
+import { CompartmentLinks } from './reactions/CompartmentLinks'
 
 export function CellOverview() {
   // Unit sphere shared by the round organelles; each body's scale sets its size.
@@ -48,6 +49,7 @@ export function CellOverview() {
       <Cytosol />
       <PlasmaMembrane />
       <FocusedInterior />
+      <CompartmentLinks />
     </>
   )
 }

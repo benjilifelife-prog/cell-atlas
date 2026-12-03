@@ -1,26 +1,45 @@
+import type { CSSProperties } from 'react'
 import { atlas, stepNumber } from '../../data/loader'
 import type { Reaction } from '../../data/schema'
+import { goToReaction } from '../../scene/navigation'
+import { pathwayColor } from '../../scene/palette'
 import { useAtlasStore } from '../../state/useAtlasStore'
 import { StepBadge } from '../StepBadge'
 import { ReactionAnimation } from './ReactionAnimation'
 import { EnzymeCard, Participants, SourceLinks } from './ReactionDetails'
 
-/** Previous and next reaction in the pathway, staying within the organelle being viewed. */
+/** Previous and next reaction in the pathway, wherever in the cell they are. */
 function neighbours(reaction: Reaction): { previous?: Reaction; next?: Reaction } {
   const pathway = atlas.pathwayById.get(reaction.pathway)!
-  const here = pathway.steps
-    .map((step) => atlas.reactionById.get(step)!)
-    .filter((step) => step.organelle === reaction.organelle)
-  const at = here.indexOf(reaction)
-  const wrap = pathway.cyclic && here.length === pathway.steps.length
-  const pick = (i: number) => (wrap ? here[(i + here.length) % here.length] : here[i])
+  const steps = pathway.steps.map((step) => atlas.reactionById.get(step)!)
+  const at = steps.indexOf(reaction)
+  const pick = (i: number) => (pathway.cyclic && steps.length > 1 ? steps[(i + steps.length) % steps.length] : steps[i])
   return { previous: pick(at - 1), next: pick(at + 1) }
 }
 
 function locationOf(reaction: Reaction): string {
   const organelle = atlas.organelleById.get(reaction.organelle)!
   const subCompartment = organelle.subCompartments.find((sub) => sub.id === reaction.subCompartment)!
-  return `${organelle.name} · ${subCompartment.name}`
+  return organelle.name === subCompartment.name ? organelle.name : `${organelle.name} · ${subCompartment.name}`
+}
+
+interface StepButtonProps {
+  step: Reaction | undefined
+  from: Reaction
+  direction: 'previous' | 'next'
+}
+
+/** Moves to a neighbouring step, saying so when that step is in another organelle. */
+function StepButton({ step, from, direction }: StepButtonProps) {
+  const elsewhere = step && step.organelle !== from.organelle ? atlas.organelleById.get(step.organelle)!.name : undefined
+  const label = step?.name ?? (direction === 'next' ? 'End of pathway' : 'Start of pathway')
+
+  return (
+    <button type="button" className="step-button" disabled={!step} onClick={() => step && goToReaction(step.id)}>
+      <span className="step-button-name">{direction === 'next' ? `${label} →` : `← ${label}`}</span>
+      {elsewhere && <span className="step-button-place">in {elsewhere}</span>}
+    </button>
+  )
 }
 
 /** Everything about the selected reaction, with buttons to walk through its pathway. */
@@ -34,7 +53,7 @@ export function ReactionPanel() {
   const { previous, next } = neighbours(reaction)
 
   return (
-    <aside className="reaction-panel">
+    <aside className="reaction-panel" style={{ '--pathway': pathwayColor(pathway.id) } as CSSProperties}>
       <header>
         <div className="reaction-panel-pathway">
           <StepBadge reaction={reaction} />
@@ -57,12 +76,8 @@ export function ReactionPanel() {
       <SourceLinks reaction={reaction} />
 
       <nav className="reaction-panel-steps">
-        <button type="button" className="button" disabled={!previous} onClick={() => previous && selectReaction(previous.id)}>
-          ← {previous?.name ?? 'Start of pathway'}
-        </button>
-        <button type="button" className="button" disabled={!next} onClick={() => next && selectReaction(next.id)}>
-          {next?.name ?? 'End of pathway'} →
-        </button>
+        <StepButton step={previous} from={reaction} direction="previous" />
+        <StepButton step={next} from={reaction} direction="next" />
       </nav>
     </aside>
   )

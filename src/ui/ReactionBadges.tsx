@@ -1,5 +1,6 @@
 import { reactionsIn } from '../data/loader'
 import type { Reaction } from '../data/schema'
+import { goToReaction } from '../scene/navigation'
 import { pinTo, reactionAnchorKey } from '../scene/screenAnchors'
 import { useAtlasStore } from '../state/useAtlasStore'
 import { StepBadge } from './StepBadge'
@@ -7,7 +8,6 @@ import { StepBadge } from './StepBadge'
 function ReactionBadge({ reaction }: { reaction: Reaction }) {
   const selected = useAtlasStore((state) => state.selectedReactionId === reaction.id)
   const hovered = useAtlasStore((state) => state.hoveredReactionId === reaction.id)
-  const selectReaction = useAtlasStore((state) => state.selectReaction)
   const setHoveredReaction = useAtlasStore((state) => state.setHoveredReaction)
   const state = selected ? 'is-selected' : hovered ? 'is-hovered' : ''
 
@@ -17,7 +17,7 @@ function ReactionBadge({ reaction }: { reaction: Reaction }) {
         type="button"
         className={`reaction-badge ${state}`}
         aria-label={reaction.name}
-        onClick={() => selectReaction(reaction.id)}
+        onClick={() => goToReaction(reaction.id)}
         onPointerEnter={() => setHoveredReaction(reaction.id)}
         onPointerLeave={() => setHoveredReaction(null)}
       >

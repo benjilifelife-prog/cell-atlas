@@ -2,10 +2,11 @@ import { useEffect } from 'react'
 import { AtlasCanvas } from './scene/AtlasCanvas'
 import { useAtlasStore } from './state/useAtlasStore'
 import { Breadcrumb } from './ui/Breadcrumb'
-import { OrganelleCard } from './ui/OrganelleCard'
+import { LinkLabels } from './ui/LinkLabels'
 import { OrganelleLabels } from './ui/OrganelleLabels'
 import { ReactionBadges } from './ui/ReactionBadges'
 import { ReactionPanel } from './ui/ReactionPanel/ReactionPanel'
+import { Sidebar } from './ui/Sidebar/Sidebar'
 import { Toolbar } from './ui/Toolbar'
 
 export function App() {
@@ -24,8 +25,9 @@ export function App() {
       <AtlasCanvas />
       <OrganelleLabels />
       <ReactionBadges />
+      <LinkLabels />
       <Breadcrumb />
-      <OrganelleCard />
+      <Sidebar />
       <ReactionPanel />
       <Toolbar />
     </div>

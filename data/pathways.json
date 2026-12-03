@@ -169,12 +169,20 @@
   {
     "id": "transcription",
     "name": "Transcription and RNA processing",
-    "description": "Synthesis of RNA from a DNA template and its processing into a mature message: RNA polymerase II makes the transcript, which is capped and spliced as it is made. RNA polymerase I separately makes ribosomal RNA in the nucleolus.",
+    "description": "Synthesis of messenger RNA from a DNA template and its processing into a mature message: RNA polymerase II makes the transcript, which is capped and spliced as it is made.",
     "cyclic": false,
     "steps": [
       "rna-polymerase-ii",
       "mrna-capping-enzyme",
-      "spliceosome",
+      "spliceosome"
+    ]
+  },
+  {
+    "id": "rrna-synthesis",
+    "name": "Ribosomal RNA synthesis",
+    "description": "Transcription of the ribosomal RNA genes by RNA polymerase I in the nucleolus, the first step in building ribosomes.",
+    "cyclic": false,
+    "steps": [
       "rna-polymerase-i"
     ]
   },

@@ -14,7 +14,7 @@ const FACING = 'clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0)'
 // Rim light: surfaces glow slightly where they turn away from the viewer, which
 // separates overlapping organelles and gives them a soft, wet look.
 const RIM_LIGHT = `#include <emissivemap_fragment>
-  totalEmissiveRadiance += mix(diffuseColor.rgb, vec3(1.0), 0.35) * pow(1.0 - ${FACING}, 3.0) * 0.55;`
+  totalEmissiveRadiance += mix(diffuseColor.rgb, vec3(1.0), 0.35) * pow(1.0 - ${FACING}, 3.0) * 0.7;`
 
 const FILM_ALPHA = `diffuseColor.a *= mix(0.08, 1.0, pow(1.0 - ${FACING}, 2.0));
   #include <opaque_fragment>`
