@@ -1,0 +1,25 @@
+[
+  {
+    "id": "tca-cycle",
+    "name": "TCA cycle",
+    "description": "Also called the citric acid or Krebs cycle. Eight steps that oxidise the acetyl group of acetyl-CoA to two CO₂, capturing the energy as three NADH, one FADH₂ (as ubiquinol) and one GTP per turn, and regenerating oxaloacetate to start again.",
+    "cyclic": true,
+    "steps": [
+      "citrate-synthase",
+      "aconitase",
+      "isocitrate-dehydrogenase",
+      "alpha-ketoglutarate-dehydrogenase",
+      "succinyl-coa-synthetase",
+      "succinate-dehydrogenase",
+      "fumarase",
+      "malate-dehydrogenase"
+    ]
+  },
+  {
+    "id": "electron-transport",
+    "name": "Electron transport and ATP synthesis",
+    "description": "Oxidative phosphorylation. Electrons from NADH and ubiquinol pass along complexes in the inner mitochondrial membrane to oxygen, the energy released pumps protons out of the matrix, and ATP synthase uses the return flow of protons to make ATP.",
+    "cyclic": false,
+    "steps": ["complex-i", "complex-iii", "complex-iv", "atp-synthase"]
+  }
+]

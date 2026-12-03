@@ -1,0 +1,104 @@
+[
+  {
+    "id": "complex-i",
+    "name": "Complex I",
+    "pathway": "electron-transport",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "NADH + H⁺ + Q + 4 H⁺ (matrix) → NAD⁺ + QH₂ + 4 H⁺ (intermembrane space)",
+    "enzyme": {
+      "name": "NADH:ubiquinone oxidoreductase (Complex I)",
+      "gene": "NDUFV1",
+      "uniprotId": "P49821",
+      "ecNumber": "7.1.1.2",
+      "note": "About 45 subunits, seven of them encoded by mitochondrial DNA. NDUFV1 carries the NADH-binding site and the FMN, and is listed as the representative subunit."
+    },
+    "substrates": ["NADH", "Ubiquinone (Q)", "4 H⁺ (matrix)"],
+    "products": ["NAD⁺", "Ubiquinol (QH₂)", "4 H⁺ (intermembrane space)"],
+    "cofactors": ["FMN", "Fe-S clusters"],
+    "regulators": [
+      { "name": "Rotenone", "effect": "inhibitor" },
+      { "name": "Piericidin A", "effect": "inhibitor" }
+    ],
+    "summary": "The main entrance to the respiratory chain and its largest complex. It takes the two electrons carried by NADH, most of them made by the TCA cycle and β-oxidation, passes them through FMN and a wire of iron-sulfur clusters to ubiquinone, and uses the energy released to pump four protons out of the matrix. Reoxidising NADH to NAD⁺ here is what lets the TCA cycle keep running. Complex I is also a major source of reactive oxygen species, and its failure underlies many mitochondrial diseases.",
+    "sources": { "reactomeId": "R-HSA-163217", "rheaId": "RHEA:29091", "keggId": "R11945" },
+    "verified": false
+  },
+  {
+    "id": "complex-iii",
+    "name": "Complex III",
+    "pathway": "electron-transport",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "QH₂ + 2 cytochrome c (Fe³⁺) + 2 H⁺ (matrix) → Q + 2 cytochrome c (Fe²⁺) + 4 H⁺ (intermembrane space)",
+    "enzyme": {
+      "name": "Ubiquinol:cytochrome c oxidoreductase (cytochrome bc₁ complex)",
+      "gene": "UQCRFS1",
+      "uniprotId": "P47985",
+      "ecNumber": "7.1.1.8",
+      "note": "Works as a dimer. Its three redox subunits are cytochrome b (MT-CYB, P00156, encoded by mitochondrial DNA), cytochrome c₁ (CYC1, P08574) and the Rieske iron-sulfur protein (UQCRFS1), which is listed as the representative subunit."
+    },
+    "substrates": ["Ubiquinol (QH₂)", "2 Cytochrome c (oxidised)", "2 H⁺ (matrix)"],
+    "products": ["Ubiquinone (Q)", "2 Cytochrome c (reduced)", "4 H⁺ (intermembrane space)"],
+    "cofactors": ["Heme b_L", "Heme b_H", "Heme c₁", "Rieske [2Fe-2S] cluster"],
+    "regulators": [
+      { "name": "Antimycin A", "effect": "inhibitor" },
+      { "name": "Myxothiazol", "effect": "inhibitor" }
+    ],
+    "summary": "Complex III collects electrons from ubiquinol, whether they came from Complex I, Complex II or β-oxidation, and hands them one at a time to cytochrome c, a small soluble protein in the intermembrane space. Through the Q cycle, one electron from each ubiquinol is sent back across the membrane, so four protons are released outside for every two electrons passed on. It is the junction through which nearly all respiratory electrons must flow.",
+    "sources": { "reactomeId": "R-HSA-164651", "rheaId": "RHEA:11484", "keggId": "R02161" },
+    "verified": false
+  },
+  {
+    "id": "complex-iv",
+    "name": "Complex IV",
+    "pathway": "electron-transport",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "4 cytochrome c (Fe²⁺) + O₂ + 8 H⁺ (matrix) → 4 cytochrome c (Fe³⁺) + 2 H₂O + 4 H⁺ (intermembrane space)",
+    "enzyme": {
+      "name": "Cytochrome c oxidase (Complex IV)",
+      "gene": "MT-CO1",
+      "uniprotId": "P00395",
+      "ecNumber": "7.1.1.9",
+      "note": "The catalytic core is three subunits encoded by mitochondrial DNA: MT-CO1 (heme a, heme a₃ and Cu_B; listed as the representative subunit), MT-CO2 (P00403, Cu_A) and MT-CO3. They are surrounded by nuclear-encoded subunits."
+    },
+    "substrates": ["4 Cytochrome c (reduced)", "O₂", "8 H⁺ (matrix)"],
+    "products": ["4 Cytochrome c (oxidised)", "2 H₂O", "4 H⁺ (intermembrane space)"],
+    "cofactors": ["Heme a", "Heme a₃", "Cu_A", "Cu_B"],
+    "regulators": [
+      { "name": "Cyanide", "effect": "inhibitor" },
+      { "name": "Carbon monoxide", "effect": "inhibitor" },
+      { "name": "Nitric oxide", "effect": "inhibitor" }
+    ],
+    "summary": "The end of the chain and the reason we breathe. Complex IV takes electrons from four cytochrome c molecules and uses them to reduce one O₂ to two molecules of water, pumping four more protons across the membrane as it does so. It consumes nearly all the oxygen the cell takes up, and it holds the oxygen until it is fully reduced, which prevents the release of damaging intermediates. Cyanide and carbon monoxide kill by binding its heme a₃ site, which stops electron flow and, with it, oxidative ATP production.",
+    "sources": { "reactomeId": "R-HSA-163214", "rheaId": "RHEA:11436", "keggId": "R00081" },
+    "verified": false
+  },
+  {
+    "id": "atp-synthase",
+    "name": "ATP synthase (Complex V)",
+    "pathway": "electron-transport",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "3 ADP + 3 Pᵢ + 8 H⁺ (intermembrane space) → 3 ATP + 3 H₂O + 8 H⁺ (matrix)",
+    "enzyme": {
+      "name": "F₁Fₒ ATP synthase",
+      "gene": "ATP5F1B",
+      "uniprotId": "P06576",
+      "ecNumber": "7.1.2.2",
+      "note": "Rotary enzyme with a membrane-embedded Fₒ motor and a catalytic F₁ head made of three α (ATP5F1A, P25705) and three β subunits. The β subunit ATP5F1B holds the catalytic sites and is listed as the representative subunit. Two subunits (MT-ATP6 and MT-ATP8) are encoded by mitochondrial DNA."
+    },
+    "substrates": ["3 ADP", "3 Pᵢ", "8 H⁺ (intermembrane space)"],
+    "products": ["3 ATP", "3 H₂O", "8 H⁺ (matrix)"],
+    "cofactors": ["Mg²⁺"],
+    "regulators": [
+      { "name": "Oligomycin", "effect": "inhibitor" },
+      { "name": "IF1 (ATPase inhibitory factor 1)", "effect": "inhibitor" },
+      { "name": "ADP availability", "effect": "activator" }
+    ],
+    "summary": "The payoff for the whole chain. Protons pumped out by Complexes I, III and IV flow back into the matrix through the Fₒ motor in the membrane, turning a ring of c subunits and the central stalk attached to it. The rotating stalk forces the three catalytic sites in the F₁ head through a cycle of shapes that binds ADP and phosphate, joins them, and releases ATP. In mammals one full turn takes eight protons and makes three ATP. This enzyme supplies most of the cell's ATP, and rows of ATP synthase dimers also bend the inner membrane to shape the cristae.",
+    "sources": { "reactomeId": null, "rheaId": "RHEA:57720", "keggId": null },
+    "verified": false
+  }
+]

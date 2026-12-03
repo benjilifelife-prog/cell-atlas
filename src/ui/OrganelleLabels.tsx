@@ -1,6 +1,7 @@
-import { type Organelle, organelles } from '../data/organelles'
+import { atlas } from '../data/loader'
+import type { Organelle } from '../data/schema'
 import { type LabelAnchor, labelAnchors } from '../scene/cellLayout'
-import { labelElements } from '../scene/LabelProjector'
+import { organelleAnchorKey, pinTo } from '../scene/screenAnchors'
 import { useAtlasStore } from '../state/useAtlasStore'
 
 function OrganelleLabel({ organelle, anchor }: { organelle: Organelle; anchor: LabelAnchor }) {
@@ -12,14 +13,7 @@ function OrganelleLabel({ organelle, anchor }: { organelle: Organelle; anchor: L
   const setHovered = useAtlasStore((state) => state.setHovered)
 
   return (
-    <div
-      className="organelle-label-anchor"
-      ref={(element) => {
-        if (!element) return
-        labelElements.set(organelle.id, element)
-        return () => void labelElements.delete(organelle.id)
-      }}
-    >
+    <div className="screen-anchor has-dot" ref={pinTo(organelleAnchorKey(organelle.id))}>
       <button
         type="button"
         className={highlighted ? 'organelle-label is-highlighted' : 'organelle-label'}
@@ -40,7 +34,7 @@ export function OrganelleLabels() {
 
   return (
     <div className="label-layer">
-      {organelles.map((organelle) => {
+      {atlas.organelles.map((organelle) => {
         const anchor = labelAnchors[organelle.id]
         return anchor ? <OrganelleLabel key={organelle.id} organelle={organelle} anchor={anchor} /> : null
       })}

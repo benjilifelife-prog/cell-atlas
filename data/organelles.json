@@ -37,7 +37,13 @@
   {
     "id": "mitochondrion",
     "name": "Mitochondrion",
-    "description": "Double-membrane organelle and the main site of ATP production. The matrix houses the TCA cycle, β-oxidation and the first steps of the urea cycle; the folded inner membrane carries the electron transport chain and ATP synthase. A hepatocyte contains roughly 1,000–2,000 of them."
+    "description": "Double-membrane organelle and the main site of ATP production. The matrix houses the TCA cycle, β-oxidation and the first steps of the urea cycle; the folded inner membrane carries the electron transport chain and ATP synthase. A hepatocyte contains roughly 1,000–2,000 of them.",
+    "subCompartments": [
+      { "id": "outer-membrane", "name": "Outer membrane" },
+      { "id": "intermembrane-space", "name": "Intermembrane space" },
+      { "id": "inner-membrane", "name": "Inner membrane" },
+      { "id": "matrix", "name": "Matrix" }
+    ]
   },
   {
     "id": "lysosome",

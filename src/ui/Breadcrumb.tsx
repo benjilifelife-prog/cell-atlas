@@ -1,11 +1,11 @@
-import { organelleById } from '../data/organelles'
+import { atlas } from '../data/loader'
 import { useAtlasStore } from '../state/useAtlasStore'
 
 /** Title bar showing where the camera is: the whole cell, or one organelle within it. */
 export function Breadcrumb() {
   const focusedId = useAtlasStore((state) => state.focus?.organelleId)
   const clearFocus = useAtlasStore((state) => state.clearFocus)
-  const focused = focusedId ? organelleById.get(focusedId) : undefined
+  const focused = focusedId ? atlas.organelleById.get(focusedId) : undefined
 
   return (
     <nav className="breadcrumb" aria-label="Location">

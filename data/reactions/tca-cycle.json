@@ -1,0 +1,192 @@
+[
+  {
+    "id": "citrate-synthase",
+    "name": "Citrate synthase",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Acetyl-CoA + oxaloacetate + H₂O → citrate + CoA-SH + H⁺",
+    "enzyme": {
+      "name": "Citrate synthase",
+      "gene": "CS",
+      "uniprotId": "O75390",
+      "ecNumber": "2.3.3.1"
+    },
+    "substrates": ["Acetyl-CoA", "Oxaloacetate", "H₂O"],
+    "products": ["Citrate", "CoA-SH"],
+    "cofactors": [],
+    "regulators": [
+      { "name": "ATP", "effect": "inhibitor" },
+      { "name": "NADH", "effect": "inhibitor" },
+      { "name": "Succinyl-CoA", "effect": "inhibitor" },
+      { "name": "Citrate", "effect": "inhibitor" },
+      { "name": "ADP", "effect": "activator" }
+    ],
+    "summary": "The entry point of the cycle. The two-carbon acetyl group of acetyl-CoA, which may have come from glucose, fatty acids or amino acids, is joined to four-carbon oxaloacetate to make six-carbon citrate. Hydrolysis of the thioester bond makes the step strongly favourable and effectively irreversible, so it sets the pace at which fuel carbon is committed to oxidation. Without it the cell cannot fully oxidise any fuel. Citrate exported from the mitochondrion also supplies the cytosol with acetyl-CoA for fatty acid and cholesterol synthesis.",
+    "sources": { "reactomeId": "R-HSA-70975", "rheaId": "RHEA:16845", "keggId": "R00351" },
+    "verified": false
+  },
+  {
+    "id": "aconitase",
+    "name": "Aconitase",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Citrate ⇌ isocitrate",
+    "enzyme": {
+      "name": "Aconitate hydratase (aconitase 2)",
+      "gene": "ACO2",
+      "uniprotId": "Q99798",
+      "ecNumber": "4.2.1.3"
+    },
+    "substrates": ["Citrate"],
+    "products": ["Isocitrate"],
+    "cofactors": ["[4Fe-4S] cluster"],
+    "regulators": [],
+    "summary": "Citrate's hydroxyl group sits on a carbon that cannot be oxidised. Aconitase moves it to the neighbouring carbon by removing water to form enzyme-bound cis-aconitate and then adding water back the other way round, giving isocitrate, which the next enzyme can oxidise. The iron-sulfur cluster that does the chemistry is easily damaged by reactive oxygen species, which makes this step an early casualty of oxidative stress.",
+    "sources": { "reactomeId": "R-HSA-70971", "rheaId": "RHEA:10336", "keggId": "R01324" },
+    "verified": false
+  },
+  {
+    "id": "isocitrate-dehydrogenase",
+    "name": "Isocitrate dehydrogenase",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Isocitrate + NAD⁺ → α-ketoglutarate + CO₂ + NADH",
+    "enzyme": {
+      "name": "Isocitrate dehydrogenase 3 (NAD⁺-dependent)",
+      "gene": "IDH3A",
+      "uniprotId": "P50213",
+      "ecNumber": "1.1.1.41",
+      "note": "Built from α (IDH3A, catalytic), β (IDH3B, O43837) and γ (IDH3G, P51553) subunits. IDH3A is listed as the representative subunit."
+    },
+    "substrates": ["Isocitrate", "NAD⁺"],
+    "products": ["α-Ketoglutarate", "CO₂", "NADH"],
+    "cofactors": ["Mg²⁺ or Mn²⁺"],
+    "regulators": [
+      { "name": "ADP", "effect": "activator" },
+      { "name": "Ca²⁺", "effect": "activator" },
+      { "name": "ATP", "effect": "inhibitor" },
+      { "name": "NADH", "effect": "inhibitor" }
+    ],
+    "summary": "The first of the cycle's two oxidative decarboxylations and its main rate-limiting step. Isocitrate is oxidised and loses a carbon as CO₂, and the electrons are captured as NADH. The enzyme reads the cell's energy state directly: ADP and Ca²⁺ switch it on when ATP is being used, while ATP and NADH switch it off when energy is plentiful, so fuel is burned only as fast as it is needed.",
+    "sources": { "reactomeId": "R-HSA-70967", "rheaId": "RHEA:23632", "keggId": "R00709" },
+    "verified": false
+  },
+  {
+    "id": "alpha-ketoglutarate-dehydrogenase",
+    "name": "α-Ketoglutarate dehydrogenase",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "α-Ketoglutarate + NAD⁺ + CoA-SH → succinyl-CoA + CO₂ + NADH",
+    "enzyme": {
+      "name": "2-Oxoglutarate dehydrogenase complex",
+      "gene": "OGDH",
+      "uniprotId": "Q02218",
+      "ecNumber": "1.2.1.105",
+      "note": "Multi-enzyme complex of E1 (OGDH, EC 1.2.4.2), E2 (DLST, P36957, EC 2.3.1.61) and E3 (DLD, P09622, EC 1.8.1.4). OGDH is listed as the representative subunit; EC 1.2.1.105 describes the overall reaction."
+    },
+    "substrates": ["α-Ketoglutarate", "NAD⁺", "CoA-SH"],
+    "products": ["Succinyl-CoA", "CO₂", "NADH"],
+    "cofactors": ["Thiamine pyrophosphate (TPP)", "Lipoamide", "FAD", "Mg²⁺"],
+    "regulators": [
+      { "name": "Succinyl-CoA", "effect": "inhibitor" },
+      { "name": "NADH", "effect": "inhibitor" },
+      { "name": "Ca²⁺", "effect": "activator" }
+    ],
+    "summary": "The second oxidative decarboxylation. A three-enzyme complex, built on the same plan as pyruvate dehydrogenase, removes another carbon as CO₂, captures electrons as NADH and stores the remaining energy in the thioester bond of succinyl-CoA. It is a second control point of the cycle, inhibited by its own products and stimulated by Ca²⁺. Succinyl-CoA is also the starting material for heme, so this step feeds the synthesis of the cytochromes used in the respiratory chain.",
+    "sources": { "reactomeId": null, "rheaId": "RHEA:27786", "keggId": "R08549" },
+    "verified": false
+  },
+  {
+    "id": "succinyl-coa-synthetase",
+    "name": "Succinyl-CoA synthetase",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Succinyl-CoA + GDP + Pᵢ ⇌ succinate + GTP + CoA-SH",
+    "enzyme": {
+      "name": "Succinate–CoA ligase (GDP-forming)",
+      "gene": "SUCLG2",
+      "uniprotId": "Q96I99",
+      "ecNumber": "6.2.1.4",
+      "note": "Heterodimer of a shared α subunit (SUCLG1, P53597) and a β subunit that sets the nucleotide specificity. The GDP-specific β subunit SUCLG2 predominates in liver and is listed as the representative; the ADP-specific SUCLA2 (Q9P2R7, EC 6.2.1.5) predominates in brain, heart and muscle."
+    },
+    "substrates": ["Succinyl-CoA", "GDP", "Pᵢ"],
+    "products": ["Succinate", "GTP", "CoA-SH"],
+    "cofactors": ["Mg²⁺"],
+    "regulators": [],
+    "summary": "The only step of the cycle that makes a nucleoside triphosphate directly. The energy of the succinyl-CoA thioester is used to phosphorylate GDP, an example of substrate-level phosphorylation that does not depend on oxygen or the proton gradient. Liver mainly uses the GTP-forming enzyme. That GTP is used inside the mitochondrion, for example by mitochondrial PEPCK in gluconeogenesis, and is readily exchanged for ATP by nucleoside diphosphate kinase.",
+    "sources": { "reactomeId": "R-HSA-71775", "rheaId": "RHEA:22120", "keggId": "R00432" },
+    "verified": false
+  },
+  {
+    "id": "succinate-dehydrogenase",
+    "name": "Succinate dehydrogenase (Complex II)",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "inner-membrane",
+    "equation": "Succinate + ubiquinone (Q) → fumarate + ubiquinol (QH₂)",
+    "enzyme": {
+      "name": "Succinate dehydrogenase (Complex II)",
+      "gene": "SDHA",
+      "uniprotId": "P31040",
+      "ecNumber": "1.3.5.1",
+      "note": "Four subunits: SDHA (flavoprotein, catalytic), SDHB (P21912, iron-sulfur protein) and the membrane anchors SDHC and SDHD. SDHA is listed as the representative subunit."
+    },
+    "substrates": ["Succinate", "Ubiquinone (Q)"],
+    "products": ["Fumarate", "Ubiquinol (QH₂)"],
+    "cofactors": ["FAD (covalently bound)", "Fe-S clusters", "Heme b"],
+    "regulators": [
+      { "name": "Oxaloacetate", "effect": "inhibitor" },
+      { "name": "Malonate", "effect": "inhibitor" }
+    ],
+    "summary": "The one enzyme that belongs to both the TCA cycle and the electron transport chain. Bound to the inner membrane, it oxidises succinate to fumarate and passes the two electrons through FAD and a chain of iron-sulfur clusters straight to ubiquinone in the membrane. It pumps no protons itself, which is why electrons entering here yield less ATP than those from NADH. If the enzyme is lost, succinate builds up, and inherited defects cause tumours such as paraganglioma.",
+    "sources": { "reactomeId": "R-HSA-70994", "rheaId": "RHEA:13713", "keggId": "R02164" },
+    "verified": false
+  },
+  {
+    "id": "fumarase",
+    "name": "Fumarase",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "Fumarate + H₂O ⇌ L-malate",
+    "enzyme": {
+      "name": "Fumarate hydratase",
+      "gene": "FH",
+      "uniprotId": "P07954",
+      "ecNumber": "4.2.1.2"
+    },
+    "substrates": ["Fumarate", "H₂O"],
+    "products": ["L-Malate"],
+    "cofactors": [],
+    "regulators": [],
+    "summary": "Water is added across the double bond of fumarate to give L-malate, with strict stereospecificity. The step restores a hydroxyl group that the next enzyme can oxidise. The same gene also produces a cytosolic form of the enzyme, which handles the fumarate released there by the urea cycle and purine synthesis.",
+    "sources": { "reactomeId": "R-HSA-70982", "rheaId": "RHEA:12460", "keggId": "R01082" },
+    "verified": false
+  },
+  {
+    "id": "malate-dehydrogenase",
+    "name": "Malate dehydrogenase",
+    "pathway": "tca-cycle",
+    "organelle": "mitochondrion",
+    "subCompartment": "matrix",
+    "equation": "L-Malate + NAD⁺ ⇌ oxaloacetate + NADH + H⁺",
+    "enzyme": {
+      "name": "Malate dehydrogenase 2 (mitochondrial)",
+      "gene": "MDH2",
+      "uniprotId": "P40926",
+      "ecNumber": "1.1.1.37"
+    },
+    "substrates": ["L-Malate", "NAD⁺"],
+    "products": ["Oxaloacetate", "NADH"],
+    "cofactors": [],
+    "regulators": [{ "name": "High NADH/NAD⁺ ratio", "effect": "inhibitor" }],
+    "summary": "The last step regenerates oxaloacetate, ready to accept another acetyl group, and yields the cycle's third NADH. The reaction is strongly unfavourable on its own and runs forward only because citrate synthase keeps oxaloacetate very low. The same enzyme is the mitochondrial half of the malate–aspartate shuttle, which carries electrons from cytosolic NADH into the matrix, and during gluconeogenesis it runs in reverse to make malate for export to the cytosol.",
+    "sources": { "reactomeId": "R-HSA-70979", "rheaId": "RHEA:21432", "keggId": "R00342" },
+    "verified": false
+  }
+]

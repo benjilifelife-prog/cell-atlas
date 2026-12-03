@@ -1,6 +1,7 @@
-import { Quaternion, Vector3 } from 'three'
+import { Matrix4, Quaternion, Vector3 } from 'three'
 import type { FocusTarget, Vec3 } from '../state/useAtlasStore'
 import { CELL_RADIUS, insideCell, surfacePoint } from './geometry/cellShape'
+import { MITOCHONDRION_RADIUS } from './geometry/mitochondrion'
 import { mulberry32, randomRange, randomUnitVector } from './geometry/seededRandom'
 
 // Where everything sits in the overview cell. Positions are generated once from a
@@ -237,9 +238,8 @@ export const erStacks: ErStack[] = Array.from({ length: 12 }, () => ({
 export const lipidDroplets: Body[] = sphereBodies(packSpheres(7, () => randomRange(rng, 0.5, 0.85)), 0.05)
 export const endosomes: Body[] = sphereBodies(packSpheres(16, () => randomRange(rng, 0.3, 0.42)), 0.04)
 
-// Mitochondria are capsules of radius 0.4 (about 1.1 µm across). The unit geometry has a
-// 1-unit mid-section; `stretch` scales its length.
-const MITOCHONDRION_RADIUS = 0.4
+// Mitochondria are capsules about 1.1 µm across. The unit geometry has a 1-unit
+// mid-section; `stretch` scales its length.
 export const mitochondria: Body[] = pack(240, (center) => {
   const stretch = randomRange(rng, 0.7, 1.4)
   const direction = randomUnitVector(rng)
@@ -259,6 +259,25 @@ export const mitochondria: Body[] = pack(240, (center) => {
     radius: 1.15,
   }
 })
+
+const OPEN_MITOCHONDRIA = 7
+
+/**
+ * Indices of the mitochondria drawn cut open in the overview, so that their cristae show:
+ * the ones nearest the home camera whose long axis lies across the view. Each is rolled
+ * about its axis so the cut face is toward that camera.
+ */
+export const openMitochondria: number[] = mitochondria
+  .map((body, index) => ({ body, index, axis: Y_AXIS.clone().applyQuaternion(body.quaternion) }))
+  .filter(({ axis }) => Math.abs(axis.dot(homeViewDirection)) < 0.55)
+  .sort((a, b) => b.body.position.dot(homeViewDirection) - a.body.position.dot(homeViewDirection))
+  .slice(0, OPEN_MITOCHONDRIA)
+  .map(({ body, index, axis }) => {
+    const facing = homeViewDirection.clone().addScaledVector(axis, -axis.dot(homeViewDirection)).normalize()
+    const across = new Vector3().crossVectors(axis, facing)
+    body.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(across, axis, facing))
+    return index
+  })
 
 export const lysosomes: Body[] = sphereBodies(packSpheres(40, () => randomRange(rng, 0.32, 0.46)), 0.04)
 export const peroxisomes: Body[] = sphereBodies(packSpheres(70, () => randomRange(rng, 0.24, 0.32)), 0.04)

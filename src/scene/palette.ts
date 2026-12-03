@@ -25,6 +25,28 @@ export const palette: Record<string, string> = {
   glycogen: '#d9c9a3',
 }
 
+/** Colours of the layers shown when a mitochondrion is opened up. */
+export const mitochondrionPalette = {
+  outerMembrane: '#ee6f4e',
+  outerMembraneCut: '#b9472e',
+  intermembraneSpace: '#ffd9c7',
+  innerMembrane: '#f7b267',
+  matrix: '#74292a',
+  atpSynthase: '#fff0b8',
+  granule: '#35100f',
+  mtDna: '#8fd3ff',
+}
+
+const pathwayPalette: Record<string, string> = {
+  'tca-cycle': '#ffd84d',
+  'electron-transport': '#5fe3ff',
+}
+
+/** Colour used for a pathway's reaction markers and links. */
+export function pathwayColor(pathwayId: string): string {
+  return pathwayPalette[pathwayId] ?? '#ffffff'
+}
+
 /** Colours for structures that are drawn but are not organelles in their own right. */
 export const detailPalette = {
   nucleoplasm: '#8f93e6',

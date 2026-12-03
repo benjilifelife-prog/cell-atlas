@@ -18,11 +18,18 @@ export interface HoverTarget {
 interface AtlasState {
   focus: FocusTarget | null
   hovered: HoverTarget | null
+  /** The reaction whose panel is open; always one located in the focused organelle. */
+  selectedReactionId: string | null
+  hoveredReactionId: string | null
   showLabels: boolean
   focusOn: (target: FocusTarget) => void
   clearFocus: () => void
   setHovered: (target: HoverTarget | null) => void
+  selectReaction: (reactionId: string | null) => void
+  setHoveredReaction: (reactionId: string | null) => void
   toggleLabels: () => void
+  /** Escape: close the reaction panel if one is open, otherwise return to the whole cell. */
+  stepBack: () => void
 }
 
 const sameHover = (a: HoverTarget | null, b: HoverTarget | null) =>
@@ -31,10 +38,20 @@ const sameHover = (a: HoverTarget | null, b: HoverTarget | null) =>
 export const useAtlasStore = create<AtlasState>((set) => ({
   focus: null,
   hovered: null,
+  selectedReactionId: null,
+  hoveredReactionId: null,
   showLabels: true,
-  focusOn: (target) => set({ focus: target, hovered: null }),
-  clearFocus: () => set({ focus: null }),
+  focusOn: (target) => set({ focus: target, hovered: null, selectedReactionId: null, hoveredReactionId: null }),
+  clearFocus: () => set({ focus: null, selectedReactionId: null, hoveredReactionId: null }),
   // Called on every pointer move, so skip the update when nothing changed.
   setHovered: (target) => set((state) => (sameHover(state.hovered, target) ? state : { hovered: target })),
+  selectReaction: (reactionId) => set({ selectedReactionId: reactionId }),
+  setHoveredReaction: (reactionId) => set({ hoveredReactionId: reactionId }),
   toggleLabels: () => set((state) => ({ showLabels: !state.showLabels })),
+  stepBack: () =>
+    set((state) =>
+      state.selectedReactionId
+        ? { selectedReactionId: null }
+        : { focus: null, selectedReactionId: null, hoveredReactionId: null },
+    ),
 }))

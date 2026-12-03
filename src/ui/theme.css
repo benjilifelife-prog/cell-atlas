@@ -41,6 +41,7 @@ body {
 /* Panels float above the canvas and its labels. */
 .breadcrumb,
 .organelle-card,
+.reaction-panel,
 .toolbar {
   position: absolute;
   z-index: 30;
@@ -95,7 +96,9 @@ body {
 .organelle-card {
   left: 16px;
   bottom: 16px;
-  width: min(360px, calc(100vw - 32px));
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
   box-sizing: border-box;
   padding: 16px 18px;
 }
@@ -165,7 +168,7 @@ kbd {
 }
 
 /* Zero-size point that LabelProjector moves to the organelle's position on screen. */
-.organelle-label-anchor {
+.screen-anchor {
   position: absolute;
   left: 0;
   top: 0;
@@ -206,7 +209,7 @@ kbd {
 }
 
 /* Dot marking the exact point the label refers to. */
-.organelle-label-anchor::after {
+.screen-anchor.has-dot::after {
   content: '';
   position: absolute;
   left: -2.5px;
@@ -222,4 +225,417 @@ kbd {
 .organelle-label.is-highlighted {
   color: #fff;
   border-color: var(--accent);
+}
+
+/* ---- Reactions ---- */
+
+/* Step number within a pathway, in the pathway's colour (set as --pathway). */
+.step-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #06101a;
+  background: var(--pathway);
+}
+
+.reaction-list h3,
+.enzyme-card h3 {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.reaction-list {
+  margin-bottom: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.reaction-list h4 {
+  margin: 8px 0 2px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.reaction-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reaction-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reaction-list-item:hover,
+.reaction-list-item.is-hovered {
+  background: rgba(150, 172, 222, 0.12);
+}
+
+.reaction-list-item.is-selected {
+  background: rgba(124, 196, 255, 0.16);
+  border-color: rgba(124, 196, 255, 0.45);
+}
+
+/* Badge pinned over a reaction marker in the scene. */
+.reaction-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-9px, -9px);
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #fff;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.reaction-badge .step-badge {
+  box-shadow: 0 0 0 2px rgba(6, 16, 26, 0.7);
+}
+
+.reaction-badge-name {
+  display: none;
+  padding: 2px 8px 2px 0;
+}
+
+/* The open name must sit above neighbouring badges. */
+.screen-anchor.is-hovered,
+.screen-anchor.is-selected {
+  z-index: 1;
+}
+
+.reaction-badge.is-hovered,
+.reaction-badge.is-selected {
+  background: rgba(8, 14, 24, 0.86);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.reaction-badge.is-hovered .reaction-badge-name,
+.reaction-badge.is-selected .reaction-badge-name {
+  display: inline;
+}
+
+.reaction-badge.is-selected .step-badge {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.reaction-panel {
+  top: 16px;
+  right: 16px;
+  bottom: 64px;
+  width: min(400px, calc(100vw - 32px));
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 16px 18px;
+}
+
+.reaction-panel-pathway {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.icon-button {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  color: var(--text);
+}
+
+.reaction-panel h2 {
+  margin: 10px 0 2px;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.reaction-panel-location {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.equation {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.4;
+  background: rgba(150, 172, 222, 0.08);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+.summary {
+  margin: 12px 0;
+  color: #c6d0e4;
+}
+
+/* Substrates -> enzyme -> products. One loop lasts 5 s. */
+.reaction-animation {
+  display: grid;
+  grid-template-columns: 1fr 76px 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 96px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.reaction-animation-side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reaction-token {
+  padding: 3px 8px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 999px;
+  animation: 5s ease-in-out infinite both;
+}
+
+.reaction-token.is-substrate {
+  color: #06101a;
+  background: #9fd6ff;
+  animation-name: substrate-enters;
+}
+
+.reaction-token.is-product {
+  color: #06101a;
+  background: #ffd98a;
+  animation-name: product-leaves;
+}
+
+.reaction-enzyme {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #8d7bff, #4a3fb8);
+  border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%;
+  animation: enzyme-works 5s ease-in-out infinite both;
+}
+
+@keyframes substrate-enters {
+  0%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  46%,
+  92% {
+    opacity: 0;
+    transform: translateX(95%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes enzyme-works {
+  0%,
+  40%,
+  62%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  50% {
+    transform: scale(1.14) rotate(8deg);
+    filter: brightness(1.5);
+  }
+}
+
+@keyframes product-leaves {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translateX(-95%) scale(0.5);
+  }
+  68%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaction-token,
+  .reaction-enzyme {
+    animation: none;
+  }
+}
+
+.enzyme-card {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.enzyme-name {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.enzyme-ids {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+}
+
+.enzyme-ids dt,
+.details dt {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.enzyme-ids dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.enzyme-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.details {
+  margin: 0;
+}
+
+.detail-row {
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 4px 0 0;
+}
+
+.chips span {
+  padding: 2px 8px;
+  font-size: 12px;
+  background: rgba(150, 172, 222, 0.12);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.chips .is-activator {
+  color: #9be8b0;
+  border-color: rgba(120, 220, 150, 0.45);
+}
+
+.chips .is-inhibitor {
+  color: #ffaca6;
+  border-color: rgba(255, 130, 120, 0.45);
+}
+
+.chips em {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.reaction-panel a {
+  color: var(--accent);
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 14px 0;
+  padding-top: 12px;
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.verification {
+  padding: 2px 8px;
+  color: #ffd98a;
+  border: 1px solid rgba(255, 217, 138, 0.45);
+  border-radius: 999px;
+}
+
+.verification.is-verified {
+  color: #9be8b0;
+  border-color: rgba(120, 220, 150, 0.45);
+}
+
+.reaction-panel-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reaction-panel-steps .button {
+  flex: 1;
+  font-size: 12.5px;
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
