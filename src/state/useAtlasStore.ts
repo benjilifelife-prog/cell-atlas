@@ -33,6 +33,10 @@ interface AtlasState {
   filter: ReactionFilter
   showLabels: boolean
   sidebarOpen: boolean
+  /** Whether things in the scene drift, flow and walk. Starts off for people who ask their system for less motion. */
+  motion: boolean
+  /** Lowered automatically if the frame rate cannot be held: drops shadows, ambient occlusion and resolution. */
+  quality: 'high' | 'low'
   focusOn: (target: FocusTarget) => void
   clearFocus: () => void
   setHovered: (target: HoverTarget | null) => void
@@ -44,9 +48,14 @@ interface AtlasState {
   clearFilter: () => void
   toggleLabels: () => void
   toggleSidebar: () => void
+  toggleMotion: () => void
+  setQuality: (quality: 'high' | 'low') => void
   /** Escape: close the reaction panel if one is open, otherwise return to the whole cell. */
   stepBack: () => void
 }
+
+// Open the app with ?quality=low to start in low quality and stay there, for a slow machine.
+export const qualityPinnedLow = new URLSearchParams(window.location.search).get('quality') === 'low'
 
 const sameHover = (a: HoverTarget | null, b: HoverTarget | null) =>
   a?.organelleId === b?.organelleId && a?.instance === b?.instance
@@ -59,6 +68,8 @@ export const useAtlasStore = create<AtlasState>((set) => ({
   filter: NO_FILTER,
   showLabels: true,
   sidebarOpen: true,
+  motion: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  quality: qualityPinnedLow ? 'low' : 'high',
   focusOn: (target) => set({ focus: target, hovered: null, selectedReactionId: null, hoveredReactionId: null }),
   clearFocus: () => set({ focus: null, selectedReactionId: null, hoveredReactionId: null }),
   // Called on every pointer move, so skip the update when nothing changed.
@@ -71,6 +82,8 @@ export const useAtlasStore = create<AtlasState>((set) => ({
   clearFilter: () => set({ filter: NO_FILTER }),
   toggleLabels: () => set((state) => ({ showLabels: !state.showLabels })),
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
+  toggleMotion: () => set((state) => ({ motion: !state.motion })),
+  setQuality: (quality) => set({ quality }),
   stepBack: () =>
     set((state) =>
       state.selectedReactionId

@@ -455,13 +455,14 @@ h4 {
     0 0 12px var(--organelle);
 }
 
-/* The pill is lifted above its anchor point on a stem. */
+/* The pill is lifted above its anchor point on a stem. LabelProjector lengthens the stem
+   (--lift) when the pill would otherwise cover a neighbour. */
 .organelle-label {
   position: absolute;
   display: flex;
   align-items: center;
   gap: 6px;
-  transform: translate(-50%, calc(-100% - 18px));
+  transform: translate(-50%, calc(-100% - var(--lift, 18px)));
   padding: 4px 10px 4px 8px;
   font-size: 10.5px;
   font-weight: 650;
@@ -478,7 +479,8 @@ h4 {
   transition:
     border-color 120ms,
     box-shadow 120ms,
-    opacity 160ms;
+    opacity 160ms,
+    transform 180ms;
 }
 
 .organelle-label::after {
@@ -487,7 +489,7 @@ h4 {
   left: 50%;
   top: 100%;
   width: 1px;
-  height: 18px;
+  height: var(--lift, 18px);
   background: linear-gradient(color-mix(in srgb, var(--organelle) 80%, transparent), transparent);
 }
 
@@ -928,4 +930,20 @@ h4 {
 
 .toolbar-toggle input {
   accent-color: var(--accent-2);
+}
+
+/* Frame rate and rendering load, shown when the address ends in ?stats. */
+.stats {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
 }

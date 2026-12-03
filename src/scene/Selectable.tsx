@@ -114,6 +114,7 @@ export function Selectable(props: SelectableProps) {
       // A ghosted organelle should not keep throwing a solid shadow.
       const castsShadow: boolean = (object.userData.castsShadow ??= object.castShadow)
       object.castShadow = castsShadow && fade > 0.5
+      if (object.userData.hideWhenFaded) object.visible = fade > 0.3
       const materials: Material[] = Array.isArray(object.material) ? object.material : [object.material]
       for (const material of materials) applyAppearance(material, fade, highlighted)
     })

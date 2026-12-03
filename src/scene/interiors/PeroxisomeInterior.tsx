@@ -40,8 +40,8 @@ export function PeroxisomeInterior({ focus }: { focus: FocusTarget }) {
   return (
     <InteriorStage focus={focus} slots={slots}>
       <CutSphere membrane={palette.peroxisome} lining={colors.lining}>
-        <InstancedSpheres points={matrixGranules} radius={0.03} color={colors.matrix} />
-        <InstancedSpheres points={catalase} radius={0.075} color={colors.catalase} />
+        <InstancedSpheres points={matrixGranules} radius={0.03} color={colors.matrix} drift={0.012} />
+        <InstancedSpheres points={catalase} radius={0.075} color={colors.catalase} drift={0.02} />
         <InstancedSpheres points={importers} radius={0.06} color={colors.importer} />
       </CutSphere>
     </InteriorStage>

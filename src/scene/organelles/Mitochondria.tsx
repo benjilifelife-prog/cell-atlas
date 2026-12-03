@@ -36,6 +36,7 @@ export function Mitochondria() {
         geometry={geometry}
         color={palette.mitochondrion}
         detached={openMitochondria}
+        drift={0.04}
       />
       {openMitochondria.map((index) => (
         <OpenMitochondrion key={index} index={index} />

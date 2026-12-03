@@ -1,4 +1,6 @@
+import { useMemo } from 'react'
 import type { Side, WebGLProgramParametersWithUniforms } from 'three'
+import { motionTime } from '../motion'
 
 interface OrganelleMaterialProps {
   color: string
@@ -7,6 +9,11 @@ interface OrganelleMaterialProps {
   side?: Side
   /** Fade the surface out where it faces the viewer, like a thin glassy film. */
   film?: boolean
+  /**
+   * For instanced meshes: how far each copy drifts about its place, in the mesh's own
+   * units. Every copy moves on its own slow path, like a particle jostled in the cytosol.
+   */
+  drift?: number
 }
 
 const FACING = 'clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0)'
@@ -19,20 +26,41 @@ const RIM_LIGHT = `#include <emissivemap_fragment>
 const FILM_ALPHA = `diffuseColor.a *= mix(0.08, 1.0, pow(1.0 - ${FACING}, 2.0));
   #include <opaque_fragment>`
 
-function addRimLight(shader: WebGLProgramParametersWithUniforms) {
-  shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', RIM_LIGHT)
-}
-
-function addRimLightAndFilm(shader: WebGLProgramParametersWithUniforms) {
-  addRimLight(shader)
-  shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', FILM_ALPHA)
-}
+// Drift is computed on the graphics card, so thousands of particles cost nothing extra.
+// Each copy's phase comes from where it sits, which makes neighbours move independently.
+const DRIFT = `#include <begin_vertex>
+  #ifdef USE_INSTANCING
+    float driftPhase = dot(instanceMatrix[3].xyz, vec3(12.9898, 78.233, 37.719));
+    transformed += uDrift * vec3(
+      sin(uTime * 0.9 + driftPhase),
+      sin(uTime * 1.13 + driftPhase * 1.3),
+      sin(uTime * 0.71 + driftPhase * 1.7)
+    );
+  #endif`
 
 /**
  * Shared look for organelle surfaces. The faint emissive tint keeps colours readable in
  * shadow and is what Selectable brightens on hover.
  */
-export function OrganelleMaterial({ color, opacity = 1, roughness = 0.5, side, film = false }: OrganelleMaterialProps) {
+export function OrganelleMaterial({ color, opacity = 1, roughness = 0.5, side, film = false, drift = 0 }: OrganelleMaterialProps) {
+  const drifts = drift > 0
+
+  const customise = useMemo(
+    () => (shader: WebGLProgramParametersWithUniforms) => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', RIM_LIGHT)
+      if (film) shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', FILM_ALPHA)
+      if (drift > 0) {
+        shader.uniforms.uTime = motionTime
+        shader.uniforms.uDrift = { value: drift }
+        shader.vertexShader = `uniform float uTime;\nuniform float uDrift;\n${shader.vertexShader}`.replace(
+          '#include <begin_vertex>',
+          DRIFT,
+        )
+      }
+    },
+    [film, drift],
+  )
+
   return (
     <meshStandardMaterial
       color={color}
@@ -44,7 +72,10 @@ export function OrganelleMaterial({ color, opacity = 1, roughness = 0.5, side, f
       transparent={opacity < 1}
       depthWrite={opacity >= 1}
       side={side}
-      onBeforeCompile={film ? addRimLightAndFilm : addRimLight}
+      onBeforeCompile={customise}
+      // Compiled shaders are shared between materials with the same key, so the key must
+      // name every variation made above.
+      customProgramCacheKey={() => `organelle:${film}:${drifts}`}
     />
   )
 }

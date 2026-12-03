@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Vector3 } from 'three'
 import type { FocusTarget } from '../../state/useAtlasStore'
+import { FlowingBeads } from '../FlowingBeads'
 import { lump } from '../geometry/section'
 import { InstancedSpheres } from '../organelles/InstancedSpheres'
 import { OrganelleMaterial } from '../organelles/OrganelleMaterial'
@@ -19,6 +20,10 @@ const colors = {
   insulin: '#ffd84d',
   kinases: '#7fca55',
   bileSaltPump: '#ee6f4e',
+  sodium: '#ffe45c',
+  potassium: '#c4a8ff',
+  glucose: '#ffffff',
+  bileSalt: '#c9f277',
 }
 
 // A strip of bilayer seen edge-on: outside the cell is up, the cytosol is down. The
@@ -54,6 +59,10 @@ const canalicularHeads = lipidHeads(JUNCTION, HALF_LENGTH)
 const signalLipids = [0.42, 0.52, 0.62].map((x) => new Vector3(x, -LEAFLET, -0.04))
 
 const Z = -0.12
+
+/** Route straight through the membrane at x, in front of the protein there. `outward` is toward the outside of the cell. */
+const crossingAt = (x: number, outward: boolean) => (t: number, target: Vector3) =>
+  target.set(x, (outward ? t - 0.5 : 0.5 - t) * 1.1, 0.08)
 const slots: Slots = {
   'sinusoidal-membrane': [SODIUM_PUMP, GLUCOSE_TRANSPORTER, INSULIN_RECEPTOR, -0.82].map((x) => new Vector3(x, 0, 0.12)),
   'canalicular-membrane': [BILE_SALT_PUMP, 1.5].map((x) => new Vector3(x, 0, 0.12)),
@@ -108,8 +117,8 @@ export function PlasmaMembraneInterior({ focus }: { focus: FocusTarget }) {
         <boxGeometry args={[HALF_LENGTH * 2 + 0.08, LEAFLET * 1.5, DEPTH]} />
         <OrganelleMaterial color={colors.tails} roughness={0.8} />
       </mesh>
-      <InstancedSpheres points={sinusoidalHeads} radius={0.045} color={colors.sinusoidalLipid} />
-      <InstancedSpheres points={canalicularHeads} radius={0.045} color={colors.canalicularLipid} />
+      <InstancedSpheres points={sinusoidalHeads} radius={0.045} color={colors.sinusoidalLipid} drift={0.012} />
+      <InstancedSpheres points={canalicularHeads} radius={0.045} color={colors.canalicularLipid} drift={0.012} />
       <InstancedSpheres points={signalLipids} radius={0.055} color={colors.signalLipid} />
       {/* Tight junction: the seal between neighbouring cells that separates the two membrane domains. */}
       <mesh position={[JUNCTION, 0, -DEPTH / 2 - 0.02]}>
@@ -136,6 +145,12 @@ export function PlasmaMembraneInterior({ focus }: { focus: FocusTarget }) {
       <mesh geometry={shapes.bileSaltPump} castShadow>
         <OrganelleMaterial color={colors.bileSaltPump} />
       </mesh>
+
+      {/* What each carrier moves: sodium out and potassium in, glucose in, bile salts out. */}
+      <FlowingBeads count={3} radius={0.032} color={colors.sodium} speed={0.12} pathAt={crossingAt(SODIUM_PUMP - 0.07, true)} />
+      <FlowingBeads count={2} radius={0.038} color={colors.potassium} speed={0.12} pathAt={crossingAt(SODIUM_PUMP + 0.08, false)} />
+      <FlowingBeads count={3} radius={0.036} color={colors.glucose} speed={0.1} pathAt={crossingAt(GLUCOSE_TRANSPORTER, false)} />
+      <FlowingBeads count={3} radius={0.036} color={colors.bileSalt} speed={0.1} pathAt={crossingAt(BILE_SALT_PUMP, true)} />
     </InteriorStage>
   )
 }

@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { CatmullRomCurve3, DoubleSide, TubeGeometry, Vector3 } from 'three'
 import type { FocusTarget } from '../../state/useAtlasStore'
+import { FlowingBeads } from '../FlowingBeads'
 import { halfSphere, lumpyCutFace } from '../geometry/section'
-import { InstancedSpheres } from '../organelles/InstancedSpheres'
 import { OrganelleMaterial } from '../organelles/OrganelleMaterial'
 import { InteriorStage } from './InteriorStage'
 import type { Slots } from './placeReactions'
@@ -51,13 +51,15 @@ function Subunit({ shape, color, cutColor }: { shape: SubunitShape; color: strin
 const PEPTIDYL_CENTRE = new Vector3(0.02, 0.36, 0.05)
 const TUNNEL_EXIT = new Vector3(0.08, 1.04, 0.05)
 
-// The growing protein: up the exit tunnel from the peptidyl-transferase centre, then out.
-const peptide = Array.from({ length: 18 }, (_, i) => {
-  const along = i / 11
-  if (along <= 1) return PEPTIDYL_CENTRE.clone().lerp(TUNNEL_EXIT, along)
-  const out = i - 11
-  return new Vector3(TUNNEL_EXIT.x + 0.14 * Math.sin(out * 1.3), TUNNEL_EXIT.y + out * 0.065, 0.05)
-})
+// Route of the growing protein: up the exit tunnel from the peptidyl-transferase centre, then out.
+const peptideRoute = new CatmullRomCurve3(
+  Array.from({ length: 18 }, (_, i) => {
+    const along = i / 11
+    if (along <= 1) return PEPTIDYL_CENTRE.clone().lerp(TUNNEL_EXIT, along)
+    const out = i - 11
+    return new Vector3(TUNNEL_EXIT.x + 0.14 * Math.sin(out * 1.3), TUNNEL_EXIT.y + out * 0.065, 0.05)
+  }),
+)
 
 const slots: Slots = {
   // Decoding centre (where codon meets anticodon), then elsewhere on the subunit.
@@ -99,7 +101,7 @@ export function RibosomeInterior({ focus }: { focus: FocusTarget }) {
           <OrganelleMaterial color={colors.trna[site]} />
         </mesh>
       ))}
-      <InstancedSpheres points={peptide} radius={0.036} color={colors.peptide} />
+      <FlowingBeads count={18} radius={0.036} color={colors.peptide} speed={0.05} pathAt={(t, target) => peptideRoute.getPoint(t, target)} />
     </InteriorStage>
   )
 }

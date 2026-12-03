@@ -19,9 +19,9 @@ export function PlasmaMembrane() {
       <mesh geometry={shell} renderOrder={10}>
         <OrganelleMaterial color={palette['plasma-membrane']} opacity={0.4} roughness={0.25} side={DoubleSide} film />
       </mesh>
-      <Instances matrices={microvilli}>
+      <Instances matrices={microvilli} hideWhenFaded>
         <capsuleGeometry args={[0.035, 1, 2, 5]} />
-        <OrganelleMaterial color={palette['plasma-membrane']} roughness={0.4} />
+        <OrganelleMaterial color={palette['plasma-membrane']} roughness={0.4} drift={0.03} />
       </Instances>
     </Selectable>
   )

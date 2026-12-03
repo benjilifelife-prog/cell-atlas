@@ -6,6 +6,7 @@ import { LinkLabels } from './ui/LinkLabels'
 import { OrganelleLabels } from './ui/OrganelleLabels'
 import { ReactionBadges } from './ui/ReactionBadges'
 import { ReactionPanel } from './ui/ReactionPanel/ReactionPanel'
+import { showStats, StatsOverlay } from './scene/Stats'
 import { Sidebar } from './ui/Sidebar/Sidebar'
 import { Toolbar } from './ui/Toolbar'
 
@@ -30,6 +31,7 @@ export function App() {
       <Sidebar />
       <ReactionPanel />
       <Toolbar />
+      {showStats && <StatsOverlay />}
     </div>
   )
 }

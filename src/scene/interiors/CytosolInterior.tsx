@@ -77,9 +77,9 @@ function Proteasome() {
 export function CytosolInterior({ focus }: { focus: FocusTarget }) {
   return (
     <InteriorStage focus={focus} slots={slots} tilt={0.12}>
-      <InstancedSpheres points={smallProteins} radius={0.06} color={colors.smallProteins} />
-      <InstancedSpheres points={mediumProteins} radius={0.09} color={colors.mediumProteins} />
-      <InstancedSpheres points={largeProteins} radius={0.13} color={colors.largeProteins} />
+      <InstancedSpheres points={smallProteins} radius={0.06} color={colors.smallProteins} drift={0.05} />
+      <InstancedSpheres points={mediumProteins} radius={0.09} color={colors.mediumProteins} drift={0.035} />
+      <InstancedSpheres points={largeProteins} radius={0.13} color={colors.largeProteins} drift={0.02} />
       <Proteasome />
       <InstancedSpheres points={ubiquitinChain} radius={0.055} color={colors.ubiquitin} />
     </InteriorStage>

@@ -37,7 +37,7 @@ export function MitochondrionModel({ parts }: { parts: MitochondrionInterior }) 
         <OrganelleMaterial color={colors.mtDna} />
       </mesh>
       <InstancedSpheres points={parts.atpSynthaseHeads} radius={0.012} color={colors.atpSynthase} />
-      <InstancedSpheres points={parts.matrixGranules} radius={0.008} color={colors.granule} />
+      <InstancedSpheres points={parts.matrixGranules} radius={0.008} color={colors.granule} drift={0.006} />
     </>
   )
 }

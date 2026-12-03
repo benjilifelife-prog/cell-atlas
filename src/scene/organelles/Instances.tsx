@@ -5,10 +5,16 @@ interface InstancesProps {
   matrices: Matrix4[]
   /** The geometry and material shared by every instance. */
   children: ReactNode
+  /**
+   * Leave the instances out altogether, rather than drawing them as ghosts, while their
+   * organelle is faded. For swarms of small things: thousands of overlapping see-through
+   * particles are slow to draw and add nothing but noise behind a focused organelle.
+   */
+  hideWhenFaded?: boolean
 }
 
 /** Many copies of one shape in a single draw call, one per matrix. */
-export function Instances({ matrices, children }: InstancesProps) {
+export function Instances({ matrices, children, hideWhenFaded = false }: InstancesProps) {
   const mesh = useRef<InstancedMesh>(null)
 
   useLayoutEffect(() => {
@@ -19,7 +25,7 @@ export function Instances({ matrices, children }: InstancesProps) {
   }, [matrices])
 
   return (
-    <instancedMesh ref={mesh} args={[undefined, undefined, matrices.length]}>
+    <instancedMesh ref={mesh} args={[undefined, undefined, matrices.length]} userData={{ hideWhenFaded }}>
       {children}
     </instancedMesh>
   )

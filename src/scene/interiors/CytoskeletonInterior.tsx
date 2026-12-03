@@ -1,6 +1,8 @@
-import { useMemo } from 'react'
-import { CatmullRomCurve3, TubeGeometry, Vector3 } from 'three'
+import { useFrame } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
+import { CatmullRomCurve3, type Group, TubeGeometry, Vector3 } from 'three'
 import type { FocusTarget } from '../../state/useAtlasStore'
+import { motionTime } from '../motion'
 import { InstancedSpheres } from '../organelles/InstancedSpheres'
 import { OrganelleMaterial } from '../organelles/OrganelleMaterial'
 import { palette } from '../palette'
@@ -49,6 +51,9 @@ const actinSubunits = Array.from({ length: 52 }, (_, i) => {
 const MICROTUBULE_TOP = MICROTUBULE_Y + MICROTUBULE_RADIUS
 const kinesinHeads = [-0.09, 0.08].map((x) => new Vector3(x, MICROTUBULE_TOP + 0.07, 0.03))
 const CARGO = new Vector3(0.25, 1.1, 0)
+// How far either side of the middle the motor travels before starting again, and how fast.
+const WALK_REACH = 1.1
+const WALKS_PER_SECOND = 0.045
 
 const slots: Slots = {
   microtubule: [
@@ -68,20 +73,30 @@ export function CytoskeletonInterior({ focus }: { focus: FocusTarget }) {
     const path = [new Vector3(0, MICROTUBULE_TOP + 0.1, 0.03), new Vector3(-0.05, 0.6, 0.03), new Vector3(0.12, 0.85, 0.02)]
     return new TubeGeometry(new CatmullRomCurve3(path), 20, 0.02, 6)
   }, [])
+  const motor = useRef<Group>(null)
+
+  useFrame(() => {
+    if (!motor.current) return
+    // Toward the plus end of the microtubule, starting again once it gets there.
+    const along = (motionTime.value * WALKS_PER_SECOND) % 1
+    motor.current.position.x = (along * 2 - 1) * WALK_REACH
+  })
 
   return (
     <InteriorStage focus={focus} slots={slots} tilt={0.2}>
       <InstancedSpheres points={alphaTubulins} radius={0.046} color={colors.alphaTubulin} />
       <InstancedSpheres points={betaTubulins} radius={0.046} color={colors.betaTubulin} />
       <InstancedSpheres points={actinSubunits} radius={0.052} color={colors.actin} />
-      <InstancedSpheres points={kinesinHeads} radius={0.075} color={colors.kinesin} />
-      <mesh geometry={stalk}>
-        <OrganelleMaterial color={colors.kinesin} />
-      </mesh>
-      <mesh position={CARGO} castShadow>
-        <icosahedronGeometry args={[0.3, 3]} />
-        <OrganelleMaterial color={palette.vesicle} />
-      </mesh>
+      <group ref={motor}>
+        <InstancedSpheres points={kinesinHeads} radius={0.075} color={colors.kinesin} />
+        <mesh geometry={stalk}>
+          <OrganelleMaterial color={colors.kinesin} />
+        </mesh>
+        <mesh position={CARGO} castShadow>
+          <icosahedronGeometry args={[0.3, 3]} />
+          <OrganelleMaterial color={palette.vesicle} />
+        </mesh>
+      </group>
     </InteriorStage>
   )
 }

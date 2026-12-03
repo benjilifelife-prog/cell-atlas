@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Vector3 } from 'three'
 import type { FocusTarget } from '../../state/useAtlasStore'
+import { FlowingBeads } from '../FlowingBeads'
 import { mergeParts } from '../geometry/parametric'
 import { cisternaSection } from '../geometry/section'
 import { mulberry32, randomRange } from '../geometry/seededRandom'
@@ -44,10 +45,10 @@ const ribosomes = HEIGHTS.flatMap((height) =>
 const largeSubunits = ribosomes.map(({ x, z, side, membrane }) => new Vector3(x, membrane + side * 0.075, z))
 const smallSubunits = ribosomes.map(({ x, z, side, membrane }) => new Vector3(x, membrane + side * 0.2, z))
 
-// New protein chains threading from a ribosome through the membrane into the lumen.
-const nascentChains = [-0.6, 0, 0.6].flatMap((x) =>
-  Array.from({ length: 8 }, (_, i) => new Vector3(x + 0.03 * Math.sin(i * 1.9), surface(x, 0, 1) + 0.06 - i * 0.03, -0.02)),
-)
+// Where new protein chains thread from a ribosome through the membrane into the lumen.
+const TRANSLOCATION_SITES = [-0.6, 0, 0.6]
+const nascentChainAt = (x: number) => (t: number, target: Vector3) =>
+  target.set(x + 0.03 * Math.sin(t * 15), surface(x, 0, 1) + 0.06 - t * 0.24, -0.02)
 
 const foldedProteins = (() => {
   const rng = mulberry32(91)
@@ -101,8 +102,10 @@ export function RoughErInterior({ focus }: { focus: FocusTarget }) {
       </mesh>
       <InstancedSpheres points={largeSubunits} radius={0.075} color={colors.largeSubunit} />
       <InstancedSpheres points={smallSubunits} radius={0.055} color={colors.smallSubunit} />
-      <InstancedSpheres points={nascentChains} radius={0.02} color={colors.nascentChain} />
-      <InstancedSpheres points={foldedProteins} radius={0.045} color={colors.foldedProtein} />
+      {TRANSLOCATION_SITES.map((x) => (
+        <FlowingBeads key={x} count={8} radius={0.02} color={colors.nascentChain} speed={0.07} pathAt={nascentChainAt(x)} />
+      ))}
+      <InstancedSpheres points={foldedProteins} radius={0.045} color={colors.foldedProtein} drift={0.012} />
     </InteriorStage>
   )
 }

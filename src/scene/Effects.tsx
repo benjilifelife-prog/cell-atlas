@@ -9,16 +9,38 @@ import {
 } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 
+interface AmbientOcclusionPass {
+  autoDetectTransparency: boolean
+  configuration: { transparencyAware: boolean }
+}
+
+/**
+ * Left to itself, the ambient occlusion pass draws every transparent object a second time
+ * so that it can leave them unshaded. While an organelle is focused the whole rest of the
+ * cell is transparent, which made that second pass cost more than the scene itself.
+ */
+function skipTransparencyPass(pass: AmbientOcclusionPass | null) {
+  if (!pass) return
+  pass.autoDetectTransparency = false
+  pass.configuration.transparencyAware = false
+}
+
 /**
  * Screen-space finishing: ambient occlusion darkens the crevices between packed
  * organelles (the main depth cue in a crowded cell), bloom lets rim-lit edges and
  * reaction markers glow, a little added saturation and contrast makes the colours
- * vivid, and the vignette settles the cell into the backdrop.
+ * vivid, and the vignette settles the cell into the backdrop. Ambient occlusion is the
+ * costly one and can be left out.
  */
-export function Effects() {
+export function Effects({ ambientOcclusion }: { ambientOcclusion: boolean }) {
   return (
-    <EffectComposer>
-      <N8AO aoRadius={1.4} distanceFalloff={1} intensity={3} quality="medium" halfRes />
+    // Keyed so the chain of passes is rebuilt cleanly when ambient occlusion comes or goes.
+    <EffectComposer key={String(ambientOcclusion)}>
+      {ambientOcclusion ? (
+        <N8AO ref={skipTransparencyPass} aoRadius={1.4} distanceFalloff={1} intensity={3} quality="medium" halfRes />
+      ) : (
+        <></>
+      )}
       <Bloom mipmapBlur intensity={0.55} luminanceThreshold={0.72} luminanceSmoothing={0.25} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       {/* Colour grading comes after tone mapping: applied to unbounded light values it clips shadows to black. */}

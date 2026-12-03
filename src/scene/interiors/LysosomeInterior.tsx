@@ -41,9 +41,9 @@ export function LysosomeInterior({ focus }: { focus: FocusTarget }) {
   return (
     <InteriorStage focus={focus} slots={slots}>
       <CutSphere membrane={palette.lysosome} lining={colors.lining}>
-        <InstancedSpheres points={hydrolases} radius={0.06} color={colors.hydrolase} />
-        <InstancedSpheres points={substrates} radius={0.09} color={colors.substrate} />
-        <InstancedSpheres points={innerVesicles} radius={0.17} color={colors.innerVesicle} />
+        <InstancedSpheres points={hydrolases} radius={0.06} color={colors.hydrolase} drift={0.035} />
+        <InstancedSpheres points={substrates} radius={0.09} color={colors.substrate} drift={0.025} />
+        <InstancedSpheres points={innerVesicles} radius={0.17} color={colors.innerVesicle} drift={0.02} />
         <InstancedSpheres points={protonPumps} radius={0.055} color={colors.protonPump} />
       </CutSphere>
     </InteriorStage>

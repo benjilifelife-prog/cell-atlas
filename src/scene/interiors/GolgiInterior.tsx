@@ -76,8 +76,8 @@ export function GolgiInterior({ focus }: { focus: FocusTarget }) {
       <mesh geometry={lumens}>
         <OrganelleMaterial color={colors.lumen} roughness={0.9} />
       </mesh>
-      <InstancedSpheres points={vesicles} radius={0.1} color={palette.vesicle} />
-      <InstancedSpheres points={cargo} radius={0.035} color={colors.cargo} />
+      <InstancedSpheres points={vesicles} radius={0.1} color={palette.vesicle} drift={0.03} />
+      <InstancedSpheres points={cargo} radius={0.035} color={colors.cargo} drift={0.012} />
     </InteriorStage>
   )
 }

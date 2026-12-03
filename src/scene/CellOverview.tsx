@@ -27,7 +27,7 @@ import { CompartmentLinks } from './reactions/CompartmentLinks'
 
 export function CellOverview() {
   // Unit sphere shared by the round organelles; each body's scale sets its size.
-  const sphere = useMemo(() => new IcosahedronGeometry(1, 3), [])
+  const sphere = useMemo(() => new IcosahedronGeometry(1, 2), [])
   const rounds = { lysosome: lysosomes, peroxisome: peroxisomes, endosome: endosomes, 'lipid-droplet': lipidDroplets }
 
   return (
@@ -39,11 +39,11 @@ export function CellOverview() {
       <Golgi />
       <Mitochondria />
       {Object.entries(rounds).map(([id, bodies]) => (
-        <InstancedOrganelles key={id} id={id} bodies={bodies} geometry={sphere} color={palette[id]} />
+        <InstancedOrganelles key={id} id={id} bodies={bodies} geometry={sphere} color={palette[id]} drift={0.12} />
       ))}
-      <ParticleSwarm id="ribosome" points={freeRibosomes} radius={0.055} />
-      <ParticleSwarm id="vesicle" points={transportVesicles} radius={0.12} />
-      <ParticleSwarm id="glycogen" points={glycogenGranules} radius={0.065} />
+      <ParticleSwarm id="ribosome" points={freeRibosomes} radius={0.055} drift={0.035} />
+      <ParticleSwarm id="vesicle" points={transportVesicles} radius={0.12} drift={0.09} />
+      <ParticleSwarm id="glycogen" points={glycogenGranules} radius={0.065} drift={0.02} />
       <Centrosome />
       <Cytoskeleton />
       <Cytosol />

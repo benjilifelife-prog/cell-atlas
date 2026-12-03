@@ -51,8 +51,8 @@ export function EndosomeInterior({ focus }: { focus: FocusTarget }) {
         <mesh geometry={tubule}>
           <OrganelleMaterial color={palette.endosome} />
         </mesh>
-        <InstancedSpheres points={cargo} radius={0.07} color={colors.cargo} />
-        <InstancedSpheres points={innerVesicles} radius={0.14} color={colors.innerVesicle} />
+        <InstancedSpheres points={cargo} radius={0.07} color={colors.cargo} drift={0.035} />
+        <InstancedSpheres points={innerVesicles} radius={0.14} color={colors.innerVesicle} drift={0.02} />
         <InstancedSpheres points={rabs} radius={0.05} color={colors.rab} />
       </CutSphere>
     </InteriorStage>

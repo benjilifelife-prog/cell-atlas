@@ -13,6 +13,8 @@ interface InstancedOrganellesProps {
   color: string
   /** Indices of bodies the caller draws itself; they are left out of the shared mesh. */
   detached?: number[]
+  /** How far each copy drifts about its place, in the geometry's own units. */
+  drift?: number
 }
 
 const HIDDEN = new Vector3(0, 0, 0)
@@ -25,7 +27,7 @@ const NO_TINT = new Color(1, 1, 1)
  * be hovered and clicked on its own. The focused copy is lifted out of the shared mesh:
  * its interior view takes its place, or a solid copy if the organelle has no interior.
  */
-export function InstancedOrganelles({ id, bodies, geometry, color, detached }: InstancedOrganellesProps) {
+export function InstancedOrganelles({ id, bodies, geometry, color, detached, drift }: InstancedOrganellesProps) {
   const mesh = useRef<InstancedMesh>(null)
   const focusedInstance = useAtlasStore((state) => (state.focus?.organelleId === id ? state.focus.instance : null))
   const hoveredInstance = useAtlasStore((state) => (state.hovered?.organelleId === id ? state.hovered.instance : null))
@@ -53,7 +55,7 @@ export function InstancedOrganelles({ id, bodies, geometry, color, detached }: I
     <>
       <Selectable id={id} instances={bodies}>
         <instancedMesh ref={mesh} args={[undefined, undefined, bodies.length]} geometry={geometry} castShadow receiveShadow>
-          <OrganelleMaterial color={color} />
+          <OrganelleMaterial color={color} drift={drift} />
         </instancedMesh>
       </Selectable>
       {focused && !interiors[id] && (

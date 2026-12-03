@@ -19,19 +19,19 @@ export function buildCentrioles(): BufferGeometry {
 }
 
 /**
- * Microtubules radiating from the centrosome to the cell cortex, bent around the nucleus
- * and rough ER: any sample point closer to the centre than `clearance` is pushed out to it.
- * Paths that enter a region where `blocked` is true are discarded.
+ * Routes of the microtubules, radiating from the centrosome to the cell cortex and bent
+ * around the nucleus and rough ER: any sample point closer to the centre than `clearance`
+ * is pushed out to it. Routes that enter a region where `blocked` is true are discarded.
  */
-export function buildMicrotubules(
+export function microtubulePaths(
   centrosome: Vector3,
   clearance: number,
   blocked: (p: Vector3) => boolean,
   seed = 41,
-): BufferGeometry {
+): CatmullRomCurve3[] {
   const rng = mulberry32(seed)
   const outward = centrosome.clone().normalize()
-  const parts: BufferGeometry[] = []
+  const paths: CatmullRomCurve3[] = []
 
   let made = 0
   while (made < MICROTUBULE_COUNT) {
@@ -46,11 +46,15 @@ export function buildMicrotubules(
       points.push(p)
     }
     if (points.some(blocked)) continue
-    parts.push(new TubeGeometry(new CatmullRomCurve3(points), 28, MICROTUBULE_RADIUS, 5))
+    paths.push(new CatmullRomCurve3(points))
     made++
   }
 
-  return mergeParts(parts)
+  return paths
+}
+
+export function buildMicrotubules(paths: CatmullRomCurve3[]): BufferGeometry {
+  return mergeParts(paths.map((path) => new TubeGeometry(path, 28, MICROTUBULE_RADIUS, 5)))
 }
 
 /** Cortical actin: short filaments lying just under the plasma membrane. */

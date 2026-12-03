@@ -51,7 +51,7 @@ export function VesicleInterior({ focus }: { focus: FocusTarget }) {
         <mesh geometry={cage}>
           <OrganelleMaterial color={colors.coat} />
         </mesh>
-        <InstancedSpheres points={cargo} radius={0.1} color={colors.cargo} />
+        <InstancedSpheres points={cargo} radius={0.1} color={colors.cargo} drift={0.03} />
         <InstancedSpheres points={gtpases} radius={0.06} color={colors.gtpase} />
       </CutSphere>
     </InteriorStage>

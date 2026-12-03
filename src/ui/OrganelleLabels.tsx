@@ -26,6 +26,7 @@ function OrganelleLabel({ organelle, anchor, dimmed }: OrganelleLabelProps) {
   return (
     <div
       className="screen-anchor has-dot"
+      data-pin="stem"
       style={{ '--organelle': palette[organelle.id] } as CSSProperties}
       ref={pinTo(organelleAnchorKey(organelle.id))}
     >

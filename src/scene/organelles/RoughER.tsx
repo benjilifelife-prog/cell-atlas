@@ -17,7 +17,7 @@ export function RoughER() {
         <OrganelleMaterial color={palette['rough-er']} side={DoubleSide} />
       </mesh>
       {/* Same colour as the free ribosomes: they are the same particle, bound to the membrane. */}
-      <InstancedSpheres points={ribosomes} radius={0.055} color={palette.ribosome} />
+      <InstancedSpheres points={ribosomes} radius={0.055} color={palette.ribosome} detail={0} hideWhenFaded />
     </Selectable>
   )
 }

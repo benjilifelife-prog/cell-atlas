@@ -35,7 +35,7 @@ const bend = (y: number) => BEND * y * y
 
 /** The closed capsule used for every mitochondrion in the overview. */
 export function createMitochondrionGeometry(): BufferGeometry {
-  const geometry = new CapsuleGeometry(MITOCHONDRION_RADIUS, HALF_MID * 2, 8, 20, 8)
+  const geometry = new CapsuleGeometry(MITOCHONDRION_RADIUS, HALF_MID * 2, 6, 14, 6)
   const position = geometry.attributes.position
   for (let i = 0; i < position.count; i++) {
     position.setX(i, position.getX(i) + bend(position.getY(i)))

@@ -1,25 +1,27 @@
-import { Environment, Lightformer } from '@react-three/drei'
+import { Environment, Lightformer, PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
+import { qualityPinnedLow, useAtlasStore } from '../state/useAtlasStore'
 import { Backdrop } from './Backdrop'
-import { useAtlasStore } from '../state/useAtlasStore'
 import { CameraRig } from './CameraRig'
 import { CellOverview } from './CellOverview'
 import { HOME_CAMERA } from './cellLayout'
 import { Effects } from './Effects'
 import { LabelProjector } from './LabelProjector'
+import { MotionClock } from './motion'
 import { BACKGROUND } from './palette'
+import { showStats, StatsReporter } from './Stats'
 
 /**
  * A white key light, plus coloured light panels for reflections: cyan from one side and
  * pink from the other, so surfaces pick up two tones. Nothing has to be downloaded.
  */
-function Lighting() {
+function Lighting({ shadows }: { shadows: boolean }) {
   return (
     <>
       <directionalLight
         position={[14, 22, 16]}
         intensity={2.6}
-        castShadow
+        castShadow={shadows}
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.05}
@@ -40,18 +42,34 @@ function Lighting() {
 
 export function AtlasCanvas() {
   const hovering = useAtlasStore((state) => state.hovered !== null)
+  const quality = useAtlasStore((state) => state.quality)
+  const setQuality = useAtlasStore((state) => state.setQuality)
+  const high = quality === 'high'
 
   return (
     <div className={hovering ? 'atlas-canvas is-hovering' : 'atlas-canvas'}>
-      <Canvas shadows="percentage" camera={{ position: HOME_CAMERA, fov: 40, near: 0.1, far: 300 }} dpr={[1, 2]}>
+      <Canvas shadows="percentage" camera={{ position: HOME_CAMERA, fov: 40, near: 0.1, far: 300 }} dpr={high ? [1, 2] : 1}>
+        {/*
+          If the frame rate stays under 24 for five seconds, drop to low quality (no shadows
+          or ambient occlusion, lower resolution). The bar is set below 30 on purpose:
+          browsers cap the frame rate at 30 when saving power, and that is not a sign of
+          struggling. It is also slow to act, so that the brief stutter of flying into an
+          organelle does not trigger it, and it never switches back by itself: the toolbar
+          offers that instead.
+        */}
+        {!qualityPinnedLow && (
+          <PerformanceMonitor ms={500} iterations={10} bounds={() => [24, 1000]} onDecline={() => setQuality('low')} />
+        )}
+        <MotionClock />
         <Backdrop />
         {/* Fog starts just in front of the cell at the home view, so its far side recedes. */}
         <fog attach="fog" args={[BACKGROUND, 26, 62]} />
-        <Lighting />
+        <Lighting shadows={high} />
         <CameraRig />
         <CellOverview />
         <LabelProjector />
-        <Effects />
+        <Effects ambientOcclusion={high} />
+        {showStats && <StatsReporter />}
       </Canvas>
     </div>
   )

@@ -32,9 +32,13 @@ export function placeReactions(
   const bySubCompartment = Map.groupBy(reactions, (reaction) => reaction.subCompartment)
 
   return [...bySubCompartment].flatMap(([subCompartment, members]) => {
-    const available = slots[subCompartment]
+    let available = slots[subCompartment]
     if (!available?.length) {
-      throw new Error(`The ${organelleId} interior has no slots for sub-compartment "${subCompartment}"`)
+      // Keep the atlas usable when data gets ahead of the scene: borrow another
+      // sub-compartment's slots and say so, rather than failing to draw the organelle.
+      console.warn(`The ${organelleId} interior has no slots for sub-compartment "${subCompartment}"; see the README.`)
+      available = Object.values(slots).find((list) => list.length > 0) ?? []
+      if (available.length === 0) return []
     }
     return members.map((reaction, i) => {
       const spread = members.length <= available.length ? Math.floor((i * available.length) / members.length) : i
