@@ -432,6 +432,829 @@
         }
       ],
       "verified": false
+    },
+    {
+      "id": "lecture-14",
+      "name": "Chromosome organization and the mitotic spindle",
+      "number": 14,
+      "summary": "How two metres of DNA are packed into a nucleus, from the nucleosome to the mitotic chromosome, and then how the spindle is built, attaches to every chromosome, pulls the sister chromatids apart and tells the cell where to divide.",
+      "objectives": [
+        {
+          "id": "14-compaction",
+          "text": "Explain why chromatin has to be compacted.",
+          "answer": "A human cell carries about 2 metres of DNA, 3 billion base pairs per copy of the genome in 23 pairs of linear chromosomes, and has to fit it in a nucleus 5 to 8 µm across. (A bacterium such as E. coli has a single circular chromosome of a few million base pairs.) DNA is also fragile: long, loose threads would tangle and break when the cell divides, so they must be packaged safely first. And packing is not only storage, because how tightly a stretch is packed decides whether its genes can be read.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "chromatin"
+            },
+            {
+              "kind": "journey",
+              "id": "packing-the-genome"
+            }
+          ]
+        },
+        {
+          "id": "14-nucleosome",
+          "text": "Describe the structure of a nucleosome and what it does.",
+          "answer": "A nucleosome is about 147 base pairs of DNA wound around a core of eight histone proteins: two each of H2A, H2B, H3 and H4. Histones are small, positively charged and highly conserved. Neighbouring nucleosomes are joined by about 50 base pairs of linker DNA, giving 'beads on a string'. The nucleosome is the first level of packing, and the histone tails that stick out of it carry the chemical marks that open or close chromatin.",
+          "see": [
+            {
+              "kind": "structure",
+              "id": "1KX5"
+            },
+            {
+              "kind": "view",
+              "id": "chromatin"
+            }
+          ]
+        },
+        {
+          "id": "14-levels",
+          "text": "Describe the levels of chromosome condensation.",
+          "answer": "The DNA double helix is 2 nm wide. Wound on histones it makes nucleosomes, a string 11 nm thick; a nucleosome with histone H1 attached is called a chromatosome. The string folds into a fibre 30 nm thick. The fibre forms loops averaging about 300 nm long, the loops are compressed and folded into a fibre about 250 nm wide, and tight coiling of that gives the chromatid of a mitotic chromosome, about 700 nm across. The two sister chromatids together are about 1,400 nm wide.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "chromatin"
+            }
+          ]
+        },
+        {
+          "id": "14-chromatin-types",
+          "text": "Compare euchromatin and heterochromatin.",
+          "answer": "Euchromatin is rich in genes, loosely packed and actively transcribed. Its histones are acetylated (for example H3 lysine 27), and active genes also carry methylated H3 lysine 4. Heterochromatin is poor in genes, tightly packed and its transcription is repressed. Its histone H3 is methylated on lysine 9, and that mark is bound by repressive proteins such as HP1 (heterochromatin protein 1).",
+          "see": [
+            {
+              "kind": "view",
+              "id": "chromatin"
+            },
+            {
+              "kind": "reaction",
+              "id": "histone-acetyltransferase"
+            },
+            {
+              "kind": "reaction",
+              "id": "h3k9-methyltransferase"
+            }
+          ]
+        },
+        {
+          "id": "14-smc-roles",
+          "text": "Explain the roles of cohesin and condensin.",
+          "answer": "Both are scaffold proteins of the SMC family (structural maintenance of chromosomes). Cohesin joins the two copies of a replicated DNA molecule, holding sister chromatids together until anaphase, and it mediates the shorter-range contacts that organise interphase chromosomes. Condensin stabilises loops of chromatin and drives the longer-range associations that compact a chromosome into a 700 nm chromatid for mitosis.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "cohesin"
+            },
+            {
+              "kind": "reaction",
+              "id": "condensin"
+            },
+            {
+              "kind": "journey",
+              "id": "packing-the-genome"
+            },
+            {
+              "kind": "perturbation",
+              "id": "cornelia-de-lange"
+            }
+          ]
+        },
+        {
+          "id": "14-smc-structure",
+          "text": "Explain how the structures of cohesin and condensin suit what they do.",
+          "answer": "The basic unit of both is a ring. Each SMC protein is a long coiled coil with a hinge at one end and an ATPase at the other. Two SMC proteins join at their hinges, and other subunits connect their ATPase ends, closing a ring big enough to hold DNA. Cohesin has four subunits: SMC1 and SMC3, connected by Scc1 and Scc3. A ring that encloses two DNA molecules holds them together, and cutting one subunit, Scc1, opens it and releases them at once. Condensin has five: SMC2 and SMC4, connected by CAP-H, CAP-G and CAP-D2. Its rings hold the bases of loops within one DNA molecule, which shortens it.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "cohesin"
+            },
+            {
+              "kind": "reaction",
+              "id": "condensin"
+            },
+            {
+              "kind": "reaction",
+              "id": "separase"
+            },
+            {
+              "kind": "view",
+              "id": "chromatin"
+            }
+          ]
+        },
+        {
+          "id": "14-tads",
+          "text": "Define topologically associating domains (TADs).",
+          "answer": "A TAD is a stretch of a chromosome whose DNA contacts itself much more often than it contacts DNA outside it: a stabilised loop, or set of loops, held by SMC rings. TADs are found with Hi-C, a method that counts how often each pair of places in the genome touch. On a Hi-C map each TAD is a block of frequent contacts along the diagonal, so the blocks can be counted, and a block with smaller blocks inside it has more internal structure. If cohesin is defective (for example mutated SMC1), contacts within TADs fall. TADs matter because a gene and its control sequences sit in the same one. Mutations that disrupt a TAD boundary can put a gene under the wrong controls: some forms of syndactyly, fused fingers, are caused this way.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "chromatin"
+            },
+            {
+              "kind": "reaction",
+              "id": "cohesin"
+            },
+            {
+              "kind": "perturbation",
+              "id": "cornelia-de-lange"
+            }
+          ]
+        },
+        {
+          "id": "14-centrosome",
+          "text": "Describe the structure of the centrosome and its centrioles.",
+          "answer": "A centrosome is a pair of centrioles, lying at right angles to each other, surrounded by pericentriolar material, from which microtubules are nucleated. The two centrioles are not alike. The mother is the older and more complex, with appendages at its far end; the daughter is smaller and simpler.",
+          "see": [
+            {
+              "kind": "organelle",
+              "id": "centrosome"
+            },
+            {
+              "kind": "reaction",
+              "id": "gamma-tubulin-ring"
+            }
+          ]
+        },
+        {
+          "id": "14-centriole-replication",
+          "text": "Explain what is known about how centrioles replicate.",
+          "answer": "Centrioles are copied in S phase, at the same time as the DNA, and the process is semiconservative: each new centrosome gets one old centriole and one new one. In the worm C. elegans, where it has been followed closely, a procentriole assembles beside each existing centriole at the start of S phase, at a right angle to it. It elongates through S and G2. The pair stays at right angles until about halfway through M phase. In late M and the next G1 the two change orientation, and microtubules begin to assemble around the new centriole. How the cell makes exactly one new centriole per old one is still poorly understood.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "polo-like-kinase-4"
+            },
+            {
+              "kind": "organelle",
+              "id": "centrosome"
+            },
+            {
+              "kind": "journey",
+              "id": "building-the-spindle"
+            }
+          ]
+        },
+        {
+          "id": "14-prophase-prometaphase",
+          "text": "Describe what happens in prophase and in prometaphase.",
+          "answer": "Prophase: mitosis begins. Chromosomes condense. Each centrosome becomes a microtubule-organising centre that nucleates a radial array of microtubules, an aster, and the two asters move to opposite sides of the nucleus to form the two poles of the spindle. Prometaphase: the nuclear envelope breaks down, and spindle microtubules can now reach the chromosomes and attach to the sister chromatids at their kinetochores.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "reaction",
+              "id": "cyclin-b-cdk1"
+            },
+            {
+              "kind": "reaction",
+              "id": "condensin"
+            },
+            {
+              "kind": "reaction",
+              "id": "gamma-tubulin-ring"
+            }
+          ]
+        },
+        {
+          "id": "14-spindle-players",
+          "text": "Name the key players in building the metaphase spindle and what each contributes.",
+          "answer": "Three kinds of protein. Microtubule-associated proteins (MAPs) change how stable microtubules are. Motor proteins arrange the microtubules into a spindle. Kinetochores attach the sister chromatids to it. The cell also has to know where its chromosomes are: RCC1, the exchange factor for Ran, is bound to chromatin, so Ran·GTP is concentrated near chromosomes. There it binds importin and makes it release TPX2, a protein that promotes microtubule growth, so microtubules grow and are stabilised near chromosomes. Once the spindle is built, microtubule flux keeps it dynamic.",
+          "see": [
+            {
+              "kind": "journey",
+              "id": "building-the-spindle"
+            },
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "reaction",
+              "id": "ran-gef"
+            }
+          ]
+        },
+        {
+          "id": "14-three-microtubules",
+          "text": "Name the three classes of spindle microtubule and what each does.",
+          "answer": "Kinetochore microtubules attach each sister chromatid to a spindle pole; about three-quarters of them are anchored at the centrosome. Interpolar microtubules from the two poles overlap and hold the two halves of the spindle together; about three-quarters of them are not anchored at the centrosome. Astral microtubules radiate outward to the cell membrane and help orient and stabilise the spindle. They are colour-coded in the dividing cell view.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            }
+          ]
+        },
+        {
+          "id": "14-instability",
+          "text": "Define microtubule instability and name proteins that change it.",
+          "answer": "A microtubule end switches between steady growth and rapid shrinking; this is dynamic instability, and spindle assembly depends on it. Proteins that bind microtubule ends change the balance dramatically. XMAP215 binds ends and stabilises the protofilaments, favouring growth. Catastrophin, a kinesin-13 that does not walk, makes ends unstable and triggers shrinking. Katanin severs microtubules. In a metaphase spindle the astral microtubules show dynamic instability, while the kinetochore and interpolar microtubules flux toward the poles.",
+          "see": [
+            {
+              "kind": "organelle",
+              "id": "cytoskeleton"
+            },
+            {
+              "kind": "reaction",
+              "id": "tubulin-gtp-hydrolysis"
+            },
+            {
+              "kind": "reaction",
+              "id": "kinesin-13"
+            },
+            {
+              "kind": "reaction",
+              "id": "katanin"
+            }
+          ]
+        },
+        {
+          "id": "14-motors",
+          "text": "Explain what each motor protein does in assembling the metaphase spindle.",
+          "answer": "Kinesin-5 has motors at both ends and walks toward plus ends. It bundles interpolar microtubules from the two poles and slides them apart, which increases the distance between the centrosomes. Kinesin-14 walks toward minus ends on the same microtubules and decreases that distance, so the spindle's length is a balance of the two. Kinesin-4 and kinesin-10, the chromokinesins, sit on chromosome arms and walk toward plus ends, which moves the chromosomes toward the spindle equator. Dynein walks toward minus ends and regulates the length of the astral microtubules.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "kinesin-5"
+            },
+            {
+              "kind": "reaction",
+              "id": "dynein"
+            },
+            {
+              "kind": "perturbation",
+              "id": "monastrol"
+            },
+            {
+              "kind": "view",
+              "id": "mitosis"
+            }
+          ]
+        },
+        {
+          "id": "14-centromere-kinetochore",
+          "text": "Compare the centromere and the kinetochore.",
+          "answer": "The centromere is part of the chromosome: the constricted region of a mitotic chromosome, where the kinetochore forms and where cohesin holds the sister chromatids together most tightly. The kinetochore is a structure built of many proteins on the centromere of each chromatid. It captures microtubules from the spindle and plays an active part in moving the chromatid to its pole.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "chromatin"
+            },
+            {
+              "kind": "reaction",
+              "id": "aurora-b"
+            },
+            {
+              "kind": "reaction",
+              "id": "cohesin"
+            }
+          ]
+        },
+        {
+          "id": "14-biorientation",
+          "text": "Define biorientation and explain how tension regulates it.",
+          "answer": "A chromosome is bioriented when one sister kinetochore is attached to microtubules from one pole and the other to microtubules from the opposite pole. This is the only stable arrangement, and what makes it stable is tension. Aurora B kinase sits between the sister kinetochores and phosphorylates the Ndc80 complex, the kinetochore's attachment to microtubule plus ends. Phosphorylated Ndc80 binds microtubules weakly, so attachments under low tension are short-lived. When the sisters are pulled toward opposite poles, the kinetochores are stretched away from Aurora B, Ndc80 loses its phosphates and its grip tightens.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "aurora-b"
+            },
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "perturbation",
+              "id": "monastrol"
+            }
+          ]
+        },
+        {
+          "id": "14-checkpoint",
+          "text": "Explain why a cell does not begin anaphase until every chromosome is attached.",
+          "answer": "The metaphase-to-anaphase transition needs protein destruction: active APC/C adds ubiquitin to securin, which frees separase, and separase cleaves the cohesin holding the sister chromatids together. While any kinetochore is unattached, the spindle assembly checkpoint is active: Mad2 inhibits the APC/C, so none of this can start. Try it in the dividing cell view with one kinetochore left unattached.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "reaction",
+              "id": "apc-c"
+            },
+            {
+              "kind": "reaction",
+              "id": "separase"
+            },
+            {
+              "kind": "view",
+              "id": "cycle"
+            },
+            {
+              "kind": "perturbation",
+              "id": "vincristine"
+            }
+          ]
+        },
+        {
+          "id": "14-flux",
+          "text": "Define microtubule flux and explain how Klp10A may be involved.",
+          "answer": "Flux is the steady movement of the spindle's microtubule lattice toward the poles, together with disassembly of the microtubules at their minus ends. It was seen by injecting a little fluorescent tubulin into living cells: specks of label in the spindle drift poleward at under a micrometre a minute. In metaphase a kinetochore microtubule keeps its length, because tubulin is added at the plus end as fast as it is removed at the minus end, a form of treadmilling. In one model from fruit flies, katanin severs microtubules at the centrosome, and Klp10A, a kinesin that depolymerises microtubules, anchors itself to the spindle pole, binds the freed minus ends and drives flux by disassembling them.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "reaction",
+              "id": "kinesin-13"
+            },
+            {
+              "kind": "reaction",
+              "id": "katanin"
+            }
+          ]
+        },
+        {
+          "id": "14-anaphase-ab",
+          "text": "Compare anaphase A and anaphase B.",
+          "answer": "Anaphase A is the movement of the sister chromatids to opposite poles. It depends on activity at the kinetochore, and three things act on the chromatids: the kinetochore's poleward pull at the plus end, flux at the minus end, and polar ejection forces. Anaphase B is the separation of the spindle poles themselves. It depends on motor proteins acting on the interpolar and astral microtubules.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "journey",
+              "id": "one-cell-into-two"
+            }
+          ]
+        },
+        {
+          "id": "14-flux-anaphase",
+          "text": "Explain how the kinetochore's pull and microtubule flux move chromatids in anaphase A.",
+          "answer": "At the kinetochore, the attachment site is a collar that holds on to a microtubule while tubulin is added or lost at its end. In anaphase the plus end depolymerises inside the collar, which generates a force that pulls the kinetochore poleward; how is not well understood. Flux adds to this. In metaphase, addition at the plus end balanced removal at the minus end. In anaphase addition stops and there is net removal at the minus end as well, so the microtubule shortens from both ends. For the minus end to lose tubulin, the microtubule cannot be firmly anchored in the pole.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "kinesin-13"
+            },
+            {
+              "kind": "view",
+              "id": "mitosis"
+            }
+          ]
+        },
+        {
+          "id": "14-polar-ejection",
+          "text": "Define polar ejection forces.",
+          "answer": "Forces that push chromosome arms away from the spindle poles. They showed up when a chromosome attached to one pole was cut in two: the piece with the kinetochore moved toward the pole, and the piece without it was pushed away. Kinesin-4 and kinesin-10 on the arms, walking toward the plus ends of spindle microtubules, are thought to generate the push. Poleward forces, in contrast, come from depolymerisation at the kinetochore and from flux.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            }
+          ]
+        },
+        {
+          "id": "14-kinesin5-dynein",
+          "text": "Explain the roles of kinesin-5 and dynein in separating the poles in anaphase B.",
+          "answer": "Interpolar microtubules growing from one centrosome overlap with those from the other. Kinesin-5, a plus-end-directed motor with heads at both ends, cross-links them where they overlap and pushes them apart. Dynein, a minus-end-directed motor, pulls on the two sets of astral microtubules, drawing the centrosomes apart. Push from the middle and pull from the outside together drive the poles away from each other.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "kinesin-5"
+            },
+            {
+              "kind": "reaction",
+              "id": "dynein"
+            },
+            {
+              "kind": "journey",
+              "id": "one-cell-into-two"
+            }
+          ]
+        },
+        {
+          "id": "14-telophase-cytokinesis",
+          "text": "Describe what happens in telophase and cytokinesis.",
+          "answer": "The two sets of segregated chromosomes are packaged into nuclei, and the cell is divided in two by a contractile ring of actin and myosin II. Proteins that live in the nucleus are released into the cytoplasm when the nuclear envelope breaks down, and are imported again once the new envelopes have formed.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "reaction",
+              "id": "myosin-ii"
+            },
+            {
+              "kind": "journey",
+              "id": "one-cell-into-two"
+            }
+          ]
+        },
+        {
+          "id": "14-rhoa",
+          "text": "Describe how RhoA controls the contractile ring.",
+          "answer": "RhoA is a small GTPase, active when it holds GTP. Its exchange factor (RhoGEF) is Ect2. Ect2 travels with centralspindlin on the microtubules of the spindle midzone, and the two activate RhoA on the cortex at the equator. Active RhoA promotes assembly of the actin filaments of the ring, and it activates Rho-activated kinase (ROCK), which stimulates myosin II to form filaments and contract. If the RhoGEF is not delivered to the right place, RhoA is not switched on at the equator, no working ring forms there, and the cell fails to divide: it is left with two nuclei.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "rhoa-gtpase"
+            },
+            {
+              "kind": "reaction",
+              "id": "rho-kinase"
+            },
+            {
+              "kind": "reaction",
+              "id": "myosin-ii"
+            },
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "perturbation",
+              "id": "myh9-related-disease"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "14-q1",
+          "objective": "14-compaction",
+          "prompt": "About how long is the DNA of one human cell, laid end to end?",
+          "options": [
+            "2 micrometres",
+            "2 millimetres",
+            "2 metres",
+            "2 kilometres"
+          ],
+          "answer": 2,
+          "explanation": "About 2 metres, in a nucleus 5 to 8 micrometres across."
+        },
+        {
+          "id": "14-q2",
+          "objective": "14-nucleosome",
+          "prompt": "What is the protein core of a nucleosome made of?",
+          "options": [
+            "Two each of H2A, H2B, H3 and H4",
+            "Eight copies of histone H1",
+            "One each of H1, H2A, H2B, H3 and H4",
+            "Two SMC proteins joined at a hinge"
+          ],
+          "answer": 0,
+          "explanation": "An octamer: two copies of each of the four core histones. H1 is not part of the core."
+        },
+        {
+          "id": "14-q3",
+          "objective": "14-nucleosome",
+          "prompt": "About how much DNA is wrapped around one histone octamer?",
+          "options": [
+            "10 base pairs",
+            "50 base pairs",
+            "147 base pairs",
+            "1,000 base pairs"
+          ],
+          "answer": 2,
+          "explanation": "About 147 base pairs. Fifty is roughly the length of the linker between one nucleosome and the next."
+        },
+        {
+          "id": "14-q4",
+          "objective": "14-levels",
+          "prompt": "Put these in order from least to most compact: (1) 30 nm fibre, (2) string of nucleosomes, (3) mitotic chromatid, (4) loops about 300 nm long.",
+          "options": [
+            "2, 1, 4, 3",
+            "1, 2, 4, 3",
+            "2, 4, 1, 3",
+            "4, 2, 1, 3"
+          ],
+          "answer": 0,
+          "explanation": "Nucleosomes (11 nm), then the 30 nm fibre, then loops, then the 700 nm chromatid."
+        },
+        {
+          "id": "14-q5",
+          "objective": "14-chromatin-types",
+          "prompt": "Which is a mark of heterochromatin?",
+          "options": [
+            "Acetylation of histone H3 lysine 27",
+            "Methylation of histone H3 lysine 4",
+            "Methylation of histone H3 lysine 9, bound by HP1",
+            "Loss of all histones from the DNA"
+          ],
+          "answer": 2,
+          "explanation": "H3 lysine 9 methylation, read by HP1, marks tightly packed, repressed chromatin. Methylation is not always repressive: on lysine 4 it marks active genes."
+        },
+        {
+          "id": "14-q6",
+          "objective": "14-smc-roles",
+          "prompt": "Which complex holds sister chromatids together from S phase until anaphase?",
+          "options": [
+            "Condensin",
+            "Cohesin",
+            "The kinetochore",
+            "The APC/C"
+          ],
+          "answer": 1,
+          "explanation": "Cohesin joins the two replicated DNA molecules. Condensin compacts each one."
+        },
+        {
+          "id": "14-q7",
+          "objective": "14-smc-structure",
+          "prompt": "Cohesin and condensin are built on the same plan. What is it?",
+          "options": [
+            "A ring: two long coiled-coil SMC proteins joined at a hinge, with ATPase ends connected by other subunits",
+            "A hollow tube of thirteen protofilaments",
+            "A disc of eight small basic proteins",
+            "A two-headed motor that walks along microtubules"
+          ],
+          "answer": 0,
+          "explanation": "Both are SMC rings. The ring can enclose DNA, which is how one holds sisters together and the other holds loops."
+        },
+        {
+          "id": "14-q8",
+          "objective": "14-smc-structure",
+          "prompt": "Which set of subunits is condensin?",
+          "options": [
+            "SMC1 and SMC3 with Scc1 and Scc3",
+            "SMC2 and SMC4 with CAP-H, CAP-G and CAP-D2",
+            "H2A, H2B, H3 and H4",
+            "Ndc80, Mad2 and Aurora B"
+          ],
+          "answer": 1,
+          "explanation": "Condensin has five subunits built around SMC2 and SMC4. SMC1 and SMC3 with Scc1 and Scc3 make the four-subunit cohesin."
+        },
+        {
+          "id": "14-q9",
+          "objective": "14-tads",
+          "prompt": "What is a topologically associating domain?",
+          "options": [
+            "A stretch of chromosome whose DNA contacts itself far more than it contacts DNA outside it",
+            "The region of a chromosome where the kinetochore assembles",
+            "A nucleosome together with histone H1",
+            "The overlap zone of interpolar microtubules"
+          ],
+          "answer": 0,
+          "explanation": "A TAD is a self-contacting neighbourhood, seen in Hi-C data as a block of frequent contacts."
+        },
+        {
+          "id": "14-q10",
+          "objective": "14-centrosome",
+          "prompt": "What is a centrosome made of?",
+          "options": [
+            "A pair of centrioles surrounded by pericentriolar material",
+            "A single centriole inside a membrane",
+            "A ring of cohesin around two chromatids",
+            "A bundle of interpolar microtubules"
+          ],
+          "answer": 0,
+          "explanation": "Two centrioles at right angles, a more complex mother and a simpler daughter, in a cloud of pericentriolar material."
+        },
+        {
+          "id": "14-q11",
+          "objective": "14-centriole-replication",
+          "prompt": "When and where does a new centriole begin to form?",
+          "options": [
+            "At the start of S phase, at a right angle beside an existing centriole",
+            "In M phase, by an existing centriole splitting down its length",
+            "In G1, alone in the cytoplasm",
+            "In G2, end to end with an existing centriole"
+          ],
+          "answer": 0,
+          "explanation": "A procentriole assembles beside each existing centriole as S phase begins, and elongates through S and G2."
+        },
+        {
+          "id": "14-q12",
+          "objective": "14-prophase-prometaphase",
+          "prompt": "Which event marks the start of prometaphase?",
+          "options": [
+            "Chromosomes begin to condense",
+            "The nuclear envelope breaks down",
+            "Sister chromatids separate",
+            "The contractile ring assembles"
+          ],
+          "answer": 1,
+          "explanation": "With the envelope gone, spindle microtubules can reach the kinetochores."
+        },
+        {
+          "id": "14-q13",
+          "objective": "14-three-microtubules",
+          "prompt": "Which class of spindle microtubule reaches out toward the cell membrane and helps orient the spindle?",
+          "options": [
+            "Kinetochore microtubules",
+            "Interpolar microtubules",
+            "Astral microtubules",
+            "Central spindle microtubules"
+          ],
+          "answer": 2,
+          "explanation": "Astral microtubules radiate from each pole to the cortex."
+        },
+        {
+          "id": "14-q14",
+          "objective": "14-spindle-players",
+          "prompt": "How does a cell favour microtubule growth near its chromosomes?",
+          "options": [
+            "RCC1 on chromatin makes Ran·GTP, which frees TPX2 from importin",
+            "Kinetochores release free tubulin",
+            "Condensin nucleates microtubules directly",
+            "Cohesin carries γ-tubulin to the chromosome arms"
+          ],
+          "answer": 0,
+          "explanation": "Ran·GTP is high only near chromatin. It makes importin let go of TPX2, which promotes microtubule growth."
+        },
+        {
+          "id": "14-q15",
+          "objective": "14-instability",
+          "prompt": "Which protein makes microtubule ends unstable?",
+          "options": [
+            "XMAP215",
+            "Catastrophin, a kinesin-13",
+            "γ-Tubulin",
+            "TPX2"
+          ],
+          "answer": 1,
+          "explanation": "Kinesin-13 destabilises ends and triggers catastrophe. XMAP215 does the opposite: it stabilises the protofilaments at a growing end."
+        },
+        {
+          "id": "14-q16",
+          "objective": "14-motors",
+          "prompt": "Kinesin-5 is inhibited as a cell enters mitosis. What forms?",
+          "options": [
+            "A spindle with one pole, ringed by chromosomes",
+            "A normal spindle that cannot be taken apart",
+            "A spindle with four poles",
+            "No microtubules at all"
+          ],
+          "answer": 0,
+          "explanation": "Nothing pushes the centrosomes apart, so the two asters stay together as one."
+        },
+        {
+          "id": "14-q17",
+          "objective": "14-motors",
+          "prompt": "Which motor walks toward minus ends on interpolar microtubules and so opposes kinesin-5?",
+          "options": [
+            "Kinesin-4",
+            "Kinesin-10",
+            "Kinesin-14",
+            "Myosin II"
+          ],
+          "answer": 2,
+          "explanation": "Kinesin-14 pulls the poles together; kinesin-5 pushes them apart. Kinesin-4 and -10 act on chromosome arms."
+        },
+        {
+          "id": "14-q18",
+          "objective": "14-centromere-kinetochore",
+          "prompt": "Which statement is correct?",
+          "options": [
+            "The centromere is a region of the chromosome; the kinetochore is the protein structure built on it that captures microtubules",
+            "The kinetochore is a region of DNA; the centromere is the protein structure on it",
+            "They are two names for the same thing",
+            "The centromere is at the spindle pole and the kinetochore is on the chromosome"
+          ],
+          "answer": 0,
+          "explanation": "Centromere: the constricted part of the chromosome. Kinetochore: the many-protein machine assembled there."
+        },
+        {
+          "id": "14-q19",
+          "objective": "14-biorientation",
+          "prompt": "Both sister kinetochores of a chromosome are attached to the same pole. What does Aurora B do?",
+          "options": [
+            "Phosphorylates Ndc80, which weakens its grip so the attachment lets go",
+            "Removes phosphates from Ndc80, which strengthens the attachment",
+            "Activates the APC/C",
+            "Cleaves cohesin"
+          ],
+          "answer": 0,
+          "explanation": "Without tension the kinetochore stays within reach of Aurora B. Phosphorylated Ndc80 binds microtubule ends weakly, so the wrong attachment is released."
+        },
+        {
+          "id": "14-q20",
+          "objective": "14-flux",
+          "prompt": "In metaphase, a kinetochore microtubule fluxes poleward yet keeps the same length. Why?",
+          "options": [
+            "Tubulin is added at the plus end as fast as it is removed at the minus end",
+            "Tubulin is added at both ends equally",
+            "No tubulin is exchanged at either end",
+            "Motors carry the whole microtubule back as fast as it moves"
+          ],
+          "answer": 0,
+          "explanation": "Addition at the kinetochore balances removal at the pole: treadmilling."
+        },
+        {
+          "id": "14-q21",
+          "objective": "14-anaphase-ab",
+          "prompt": "Which describes anaphase B?",
+          "options": [
+            "The spindle poles move apart",
+            "Sister chromatids move toward the poles",
+            "Chromosomes line up at the equator",
+            "Nuclear envelopes re-form"
+          ],
+          "answer": 0,
+          "explanation": "Anaphase A moves chromatids to the poles; anaphase B moves the poles apart."
+        },
+        {
+          "id": "14-q22",
+          "objective": "14-flux-anaphase",
+          "prompt": "In anaphase A, where do kinetochore microtubules lose tubulin?",
+          "options": [
+            "At both ends: at the kinetochore, and at the pole through flux",
+            "Only at the pole",
+            "Nowhere: motors carry them intact",
+            "Only from the middle, by severing"
+          ],
+          "answer": 0,
+          "explanation": "Depolymerisation at the plus end pulls the kinetochore poleward, and net removal at the minus end adds to it."
+        },
+        {
+          "id": "14-q23",
+          "objective": "14-polar-ejection",
+          "prompt": "A chromosome arm is cut free of its kinetochore near a spindle pole. Which way does the loose arm move?",
+          "options": [
+            "Away from the pole, pushed by kinesin-4 and kinesin-10",
+            "Toward the pole, pulled by dynein",
+            "It stays where it is",
+            "Toward the pole, by depolymerisation at a kinetochore"
+          ],
+          "answer": 0,
+          "explanation": "With no kinetochore to pull it poleward, the arm feels only the polar ejection force."
+        },
+        {
+          "id": "14-q24",
+          "objective": "14-kinesin5-dynein",
+          "prompt": "How does dynein help separate the spindle poles in anaphase B?",
+          "options": [
+            "It pulls on the astral microtubules",
+            "It slides interpolar microtubules apart at the midzone",
+            "It depolymerises kinetochore microtubules",
+            "It cuts cohesin"
+          ],
+          "answer": 0,
+          "explanation": "Dynein pulls the poles outward by their asters, while kinesin-5 pushes them apart from the overlap zone."
+        },
+        {
+          "id": "14-q25",
+          "objective": "14-telophase-cytokinesis",
+          "prompt": "What is the contractile ring made of?",
+          "options": [
+            "Actin filaments and myosin II",
+            "Microtubules and kinesin-5",
+            "Cohesin and condensin",
+            "Histones and DNA"
+          ],
+          "answer": 0,
+          "explanation": "A ring of actin and myosin II under the membrane at the equator."
+        },
+        {
+          "id": "14-q26",
+          "objective": "14-rhoa",
+          "prompt": "Put these in order: (1) myosin II forms filaments and contracts, (2) RhoA is activated at the equator, (3) the cell is pinched in two, (4) Rho-activated kinase is switched on.",
+          "options": [
+            "2, 4, 1, 3",
+            "4, 2, 1, 3",
+            "2, 1, 4, 3",
+            "1, 2, 4, 3"
+          ],
+          "answer": 0,
+          "explanation": "Active RhoA switches on ROCK, ROCK stimulates myosin II, and the ring contracts."
+        },
+        {
+          "id": "14-q27",
+          "objective": "14-rhoa",
+          "prompt": "A cell fails to deliver its RhoGEF, Ect2, to the equator. What is the most likely result?",
+          "options": [
+            "The cell does not divide and is left with two nuclei",
+            "The chromosomes fail to separate",
+            "No spindle forms",
+            "The cell divides sooner than usual"
+          ],
+          "answer": 0,
+          "explanation": "The chromosomes segregate normally, but RhoA is not activated where the ring should form, so cytokinesis fails."
+        },
+        {
+          "id": "14-q28",
+          "objective": "14-checkpoint",
+          "prompt": "Which protein inhibits the APC/C while a kinetochore is unattached?",
+          "options": [
+            "Mad2",
+            "Securin",
+            "Separase",
+            "Scc1"
+          ],
+          "answer": 0,
+          "explanation": "Mad2 carries the spindle assembly checkpoint's signal. Securin and Scc1 are downstream: the APC/C's target, and separase's."
+        }
+      ],
+      "verified": false
     }
   ]
 }

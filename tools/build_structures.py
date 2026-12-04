@@ -13,7 +13,7 @@ tools, raw, out = sys.argv[1:4]
 sys.path.insert(0, tools)
 from cif import read_atoms
 
-IDS = ['6DPU', '3J8Y', '6T1Y', '7TPT', '1JFF']
+IDS = ['6DPU', '3J8Y', '6T1Y', '7TPT', '1JFF', '1KX5']
 COVALENT = {'C': 0.76, 'N': 0.71, 'O': 0.66, 'P': 1.07, 'S': 1.05, 'F': 0.57}
 
 QUERY = '''{ entries(entry_ids: %s) { rcsb_id struct { title } exptl { method } rcsb_entry_info { resolution_combined }
@@ -74,6 +74,16 @@ def orient(entry_id, atoms):
             return polymer.mean(axis=0), frame_from(plus, centroid(atoms, 'K') - tubulin), 'x: toward the plus end; y: from tubulin toward the kinesin, which is the outside of the microtubule', {}
         axes = principal_frame(polymer)
         return polymer.mean(axis=0), frame_from(plus, axes[1]), 'x: from alpha- toward beta-tubulin, the plus-end direction', {}
+    if entry_id == '1KX5':
+        # The nucleosome is a disc. Its thinnest dimension is the axis the DNA winds around, and
+        # the middle base pair of the DNA lies on the dyad, the disc's axis of twofold symmetry.
+        phosphates = {chain: [a for a in atoms if a['chain'] == chain and a['name'] == 'P'] for chain in ('I', 'J')}
+        middle = np.mean([p[len(p) // 2]['xyz'] for p in phosphates.values()], axis=0)
+        centre = polymer.mean(axis=0)
+        winding = principal_frame(polymer)[2]
+        dyad = middle - centre
+        assert abs(np.dot(unit(dyad), winding)) < 0.2, 'the dyad should lie in the plane of the disc'
+        return centre, frame_from(np.cross(dyad, winding), dyad), 'z: the axis the DNA winds around; y: the dyad axis, toward the middle of the DNA', {}
     return polymer.mean(axis=0), principal_frame(polymer), 'x: the longest dimension of the assembly', {}
 
 def ints(points):
@@ -99,11 +109,14 @@ for entry_id in IDS:
     for chain in dict.fromkeys(a['chain'] for a in atoms if not a['het']):
         own = [a for a in atoms if a['chain'] == chain and not a['het']]
         trace = [a for a in own if a['name'] == 'CA']
+        # A strand of DNA or RNA has no alpha carbons; its path is traced through its phosphorus atoms.
+        nucleic = not trace
+        if nucleic: trace = [a for a in own if a['name'] == 'P']
         # Stretches of chain that could not be modelled leave gaps in the trace.
-        breaks = [i for i in range(1, len(trace)) if np.linalg.norm(np.subtract(trace[i]['xyz'], trace[i - 1]['xyz'])) > 4.3]
+        breaks = [i for i in range(1, len(trace)) if np.linalg.norm(np.subtract(trace[i]['xyz'], trace[i - 1]['xyz'])) > (8.5 if nucleic else 4.3)]
         description, organism = described[chain]
         chains.append({
-            'id': chain, 'description': description, 'organism': organism, 'residues': len(trace),
+            'id': chain, 'description': description, 'organism': organism, 'residues': len(trace), **({'nucleic': True} if nucleic else {}),
             'elements': ''.join(a['element'] if a['element'] in 'CNOS' else 'X' for a in own),
             'xyz': ints([place(a['xyz']) for a in own]),
             'trace': ints([place(a['xyz']) for a in trace]), 'breaks': breaks,

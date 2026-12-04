@@ -336,3 +336,56 @@ Reactome ID.
   lecture's topics. The answer on organelle inheritance (ER around the spindle poles and
   cell edge, Golgi fragmenting, mitochondria fragmenting) and the answer about a broken
   chromosome go a little beyond the slides and should be checked against what was taught.
+
+## Lecture 14: chromosome organization and the mitotic spindle (added 2026-12-03)
+
+Fourteen reactions in two new pathways, four perturbations, three journeys, the chromosome
+packing view, additions to the dividing cell view, one more structure and the course entry.
+UniProt accessions, EC numbers and Rhea IDs were looked up, and all fourteen reactions pass
+the automatic comparisons. None has a KEGG or Reactome ID. Several of these "reactions"
+are machines that use ATP to do mechanical work, or switches, so their equations are
+descriptions and they have no EC number or Rhea reaction.
+
+| Reaction | What to check |
+| --- | --- |
+| `histone-acetyltransferase` | p300 stands for the many histone acetyltransferases. The link from acetyl-CoA to metabolism is general knowledge. |
+| `h3k9-methyltransferase` | SUV39H1; UniProt gives only the partial EC number 2.1.1.-. The Rhea ID is the di- to trimethyl step. |
+| `cohesin`, `condensin` | One SMC subunit is listed for each complex (SMC1A, SMC2); the others are in the note. Neither has an EC number in UniProt. Loop extrusion is described only as "gathering chromatin into loops". |
+| `polo-like-kinase-4` | The substrate named (STIL) and the self-destruction of the kinase are general knowledge, not from the lecture. |
+| `gamma-tubulin-ring` | Not an enzyme. |
+| `ran-gef` | RCC1 has no EC number. The cytosolic enzyme that switches Ran off (RanGAP) is in the text only. |
+| `kinesin-13` | KIF2C (MCAK) is listed; the lecture's Klp10A is the fruit fly protein, whose nearest human relative at spindle poles is KIF2A. Placed on microtubules in the cytoskeleton. |
+| `katanin` | EC 5.6.1.1 as UniProt gives. |
+| `kinesin-5` | KIF11. Monastrol and kinesin-14 are listed as inhibitors; kinesin-14 opposes it, it does not bind it. |
+| `aurora-b` | Placed on chromatin (the inner centromere). The Rhea ID is the generic serine phosphorylation. |
+| `rhoa-gtpase` | As with Ras, the equation is the switch-off step. Placed on the cytosolic face of the plasma membrane. |
+| `rho-kinase` | ROCK1 is listed; ROCK2 does the same job. |
+| `myosin-ii` | MYH9 (non-muscle myosin IIA) is listed, on actin filaments in the cytoskeleton. |
+
+- **Perturbations:** OMIM numbers for `cornelia-de-lange` (122470, NIPBL) and
+  `myh9-related-disease` (155100) are ones UniProt lists for the gene; inheritance is from
+  memory for both. `cornelia-de-lange` is attached to the cohesin step although the gene,
+  NIPBL, is cohesin's loader, not a subunit. The clinical statements for vincristine, the
+  history of monastrol and the blood-film findings of MYH9-related disease are from
+  general knowledge and should be checked.
+- **`chromatin.json`:** the sizes (2, 11, 30, 300, 700 and 1,400 nm), 147 base pairs per
+  nucleosome and about 50 of linker are the lecture's figures. The packing ratios
+  (sevenfold, fortyfold, ten-thousandfold) are standard textbook figures that were not on
+  the slides. The 30 nm fibre is drawn as a solenoid of six nucleosomes a turn, which is
+  one of two competing models, and its existence in living cells is disputed; the view
+  says so. Rings of cohesin on the chromosome are drawn much larger than life.
+- **`structures.json`, 1KX5:** the summary says the histones are the frog's and the DNA
+  human, as the PDB entry records. "About one and two-thirds left-handed turns" and the
+  positions of the histones relative to the DNA's middle are from general knowledge of
+  the structure. The stored orientation assumes the middle of each DNA strand lies on
+  the dyad axis.
+- **`mitosis.json`:** the monopolar spindle is drawn with both sisters of every
+  chromosome attached to the one pole; in real cells treated with monastrol some
+  chromosomes have only one sister attached. Flux specks move at an arbitrary speed.
+- **`course.json`, lecture 14:** written in the atlas's own words from the lecture's
+  topics. These go beyond the slides and should be checked against what was taught:
+  how to read a Hi-C map and what losing SMC1 does to it (the two class activities); the
+  answer to "what happens to nuclear proteins during mitosis"; the answer to "what if
+  RhoGEF is not localised"; and the explanation of syndactyly as a disrupted TAD boundary.
+  The slide on the centromere describes it as "formed by the kinetochore"; the answer
+  here uses the usual definition, that the kinetochore forms on the centromere.

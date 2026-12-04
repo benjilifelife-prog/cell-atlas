@@ -1754,5 +1754,164 @@
     ],
     "note": "Standard doses of radiotherapy can be fatal to people with this condition.",
     "verified": false
+  },
+  {
+    "id": "vincristine",
+    "name": "Vincristine",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "tubulin-gtp-hydrolysis",
+        "effect": "disrupts"
+      }
+    ],
+    "mechanism": "Vincristine, from the Madagascar periwinkle, binds tubulin at the ends of microtubules and stops dimers adding. It is the opposite of paclitaxel: paclitaxel freezes microtubules in place, vincristine stops them forming.",
+    "cascade": [
+      {
+        "reactionId": "tubulin-gtp-hydrolysis",
+        "text": "Microtubules stop growing and shrink away. The cell cannot build a spindle."
+      },
+      {
+        "reactionId": "aurora-b",
+        "text": "Kinetochores are left without microtubules, or attached without tension."
+      },
+      {
+        "reactionId": "apc-c",
+        "text": "The spindle assembly checkpoint holds the APC/C off. Securin survives, cohesin stays intact, and the cell waits in mitosis."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "A cell held in mitosis for hours dies. Fast-dividing cells, such as those of leukaemias and lymphomas, are hit hardest."
+      }
+    ],
+    "accumulates": [
+      "Cells arrested in mitosis",
+      "Free tubulin"
+    ],
+    "depleted": [
+      "Spindle microtubules"
+    ],
+    "note": "Used against leukaemias, lymphomas and some childhood cancers. Its main side effect is damage to peripheral nerves, whose long axons rely on microtubules for transport.",
+    "cellEffects": [
+      "microtubules-lost"
+    ],
+    "verified": false
+  },
+  {
+    "id": "monastrol",
+    "name": "Monastrol",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "kinesin-5",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Monastrol binds the motor domain of kinesin-5 and stops it releasing ADP, so the motor can no longer push on microtubules. Interphase cells, which do not use kinesin-5, are untouched.",
+    "cascade": [
+      {
+        "reactionId": "kinesin-5",
+        "text": "Nothing pushes the two centrosomes apart, so they stay side by side."
+      },
+      {
+        "organelle": "centrosome",
+        "text": "The cell builds half a spindle: a single aster with the chromosomes arranged around it. The drug is named for this monoastral spindle."
+      },
+      {
+        "reactionId": "aurora-b",
+        "text": "Sister kinetochores cannot be attached to opposite poles, so there is no tension across them and Aurora B keeps loosening the attachments."
+      },
+      {
+        "reactionId": "apc-c",
+        "text": "The spindle assembly checkpoint is never satisfied and the cell stays in mitosis. See it in the dividing cell view."
+      }
+    ],
+    "accumulates": [
+      "Cells arrested in mitosis with one aster"
+    ],
+    "depleted": [],
+    "note": "A laboratory tool, found in 1999 by screening small molecules for ones that arrest cells in mitosis without touching microtubules. Drugs of this kind were tried against cancers, in the hope of sparing nerves, but have not matched the tubulin drugs.",
+    "verified": false
+  },
+  {
+    "id": "cornelia-de-lange",
+    "name": "Cornelia de Lange syndrome",
+    "kind": "disease",
+    "gene": "NIPBL",
+    "inheritance": "Autosomal dominant",
+    "omimId": 122470,
+    "targets": [
+      {
+        "reactionId": "cohesin",
+        "effect": "disrupts"
+      }
+    ],
+    "mechanism": "One copy of NIPBL, the protein that loads cohesin rings onto DNA, is defective, so less cohesin is loaded. Mutations in the cohesin subunits SMC1A, SMC3 and RAD21 cause milder forms.",
+    "cascade": [
+      {
+        "reactionId": "cohesin",
+        "text": "Fewer cohesin rings are on the chromosomes. There is still enough to hold sister chromatids together, so cells divide normally."
+      },
+      {
+        "organelle": "nucleus",
+        "text": "What suffers is the folding of interphase chromosomes into loops. The neighbourhoods that keep a gene together with its own control sequences are weakened."
+      },
+      {
+        "reactionId": "rna-polymerase-ii",
+        "text": "Many genes, especially ones that guide development, are transcribed a little too much or too little."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "The result is a disorder of development, not of cell division: slow growth, characteristic facial features, limb differences and intellectual disability."
+      }
+    ],
+    "accumulates": [],
+    "depleted": [
+      "Cohesin on chromatin"
+    ],
+    "note": "Usually a new mutation, not inherited from a parent. It is the best-known example of a disease caused by a fault in chromosome organisation.",
+    "verified": false
+  },
+  {
+    "id": "myh9-related-disease",
+    "name": "MYH9-related disease (May–Hegglin anomaly)",
+    "kind": "disease",
+    "gene": "MYH9",
+    "inheritance": "Autosomal dominant",
+    "omimId": 155100,
+    "targets": [
+      {
+        "reactionId": "myosin-ii",
+        "effect": "disrupts"
+      }
+    ],
+    "mechanism": "One copy of the gene for the heavy chain of non-muscle myosin IIA is altered. The altered protein joins myosin filaments and weakens them, and clumps in the cytoplasm.",
+    "cascade": [
+      {
+        "reactionId": "myosin-ii",
+        "text": "Myosin II filaments form poorly and pull weakly."
+      },
+      {
+        "organelle": "cytoskeleton",
+        "text": "Most cells cope, because they also make myosin IIB. Platelets and their parent cells, megakaryocytes, make only IIA."
+      },
+      {
+        "organelle": "plasma-membrane",
+        "text": "A megakaryocyte uses myosin II to shape and pinch off platelets. Without it, it releases too few, and they are far too large."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "On a blood film there are few platelets, some as big as red cells, and pale blue clumps of myosin in the neutrophils."
+      }
+    ],
+    "accumulates": [
+      "Giant platelets",
+      "Myosin clumps in white blood cells"
+    ],
+    "depleted": [
+      "Platelets"
+    ],
+    "note": "Automated blood counters miss giant platelets, so the count reads lower than it is, and the condition is often mistaken for immune thrombocytopenia until someone looks at the film. Some patients later develop kidney disease, hearing loss or cataracts.",
+    "verified": false
   }
 ]

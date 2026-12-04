@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { structureIndex } from '../data/structures'
+import { labStructures } from '../data/structures'
 import type { Representation } from '../scene/structures/StructureModel'
 import { lab, type LabScene } from './labData'
 
@@ -33,7 +33,7 @@ export const useLabStore = create<LabState>((set) => ({
   actinDrug: null,
   atp: lab.motors.controls.atp.default,
   analogue: false,
-  structureId: structureIndex.structures[0].id,
+  structureId: labStructures[0].id,
   representation: 'atoms',
   set: (change) => set(change),
   toggleRegulator: (id) => set((state) => ({ regulators: { ...state.regulators, [id]: !state.regulators[id] } })),

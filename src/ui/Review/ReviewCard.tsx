@@ -1,7 +1,6 @@
 import type { Evidence, Fact, ReviewItem } from '../../data/review'
 import { reviewKey } from '../../data/review'
-import { useLabStore } from '../../labs/useLabStore'
-import { goToOrganelle, goToReaction, visitStop } from '../../scene/navigation'
+import { goToReaction, goToStructure, visitStop } from '../../scene/navigation'
 import { study } from '../../data/study'
 import { useAtlasStore } from '../../state/useAtlasStore'
 import { useReviewStore } from '../../state/useReviewStore'
@@ -20,8 +19,10 @@ function show(item: ReviewItem) {
     return visitStop(study.journeyById.get(item.id)!.stops[0])
   }
   if (item.kind === 'structure') {
-    useLabStore.getState().set({ scene: 'structures', structureId: item.id })
-    return goToOrganelle('cytoskeleton')
+    goToStructure(item.id)
+    // A structure shown in a view of its own would be hidden behind the review screen.
+    if (useViewStore.getState().view !== 'cell') useReviewStore.getState().setOpen(false)
+    return
   }
   if (item.kind === 'lecture') {
     useReviewStore.getState().setOpen(false)

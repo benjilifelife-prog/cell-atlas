@@ -66,7 +66,7 @@ const crossingAt = (x: number, outward: boolean) => (t: number, target: Vector3)
 const slots: Slots = {
   'sinusoidal-membrane': [SODIUM_PUMP, GLUCOSE_TRANSPORTER, INSULIN_RECEPTOR, -0.82].map((x) => new Vector3(x, 0, 0.12)),
   'canalicular-membrane': [BILE_SALT_PUMP, 1.5].map((x) => new Vector3(x, 0, 0.12)),
-  'cytosolic-face': [0.45, 0.62, -0.1].map((x, i) => new Vector3(x, -0.42 - i * 0.14, 0.12)),
+  'cytosolic-face': [0.45, 0.62, -0.1, -0.5, -0.66].map((x, i) => new Vector3(x, -0.42 - (i % 3) * 0.14, 0.12)),
 }
 
 /**

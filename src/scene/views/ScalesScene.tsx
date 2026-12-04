@@ -9,13 +9,12 @@ import { detailPalette, palette } from '../palette'
 import { anchorPosition } from '../screenAnchors'
 import { StructureModel } from '../structures/StructureModel'
 import { useStructure } from '../structures/useStructure'
+import { VIEW_UNITS } from './worldZoom'
 
 // Everything in this scene is placed in nanometres, around the nucleotide held by one β-tubulin,
 // and the whole world is scaled so that the chosen field of view fills the frame. Zooming
 // changes that scale; the camera never moves.
 
-/** Scene units that the field of view is fitted to. */
-export const VIEW_UNITS = 22
 /** The field of view: its width in nanometres, as a logarithm, and where it is heading. */
 export const scalesClock = { logWidth: Math.log(WIDEST), target: Math.log(WIDEST) }
 export const fieldOfView = () => Math.exp(scalesClock.logWidth)

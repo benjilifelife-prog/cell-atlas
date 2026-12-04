@@ -58,6 +58,7 @@ export function atlasForTutor(dataDir: string): Json {
     powersOfTen: read(dataDir, 'scales.json'),
     views: read(dataDir, 'views.json'),
     cellCycleControl: read(dataDir, 'cellcycle.json'),
+    chromosomePacking: read(dataDir, 'chromatin.json'),
     course: read(dataDir, 'course.json'),
   }
 }

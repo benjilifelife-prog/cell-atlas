@@ -21,6 +21,14 @@ const slots: Slots = {
     [-0.58, -0.32],
     [0.32, 0.68],
     [-0.32, 0.68],
+    [0.8, 0.3],
+    [-0.8, 0.3],
+    [0.82, -0.14],
+    [-0.82, -0.14],
+    [0.12, 0.82],
+    [-0.12, 0.82],
+    [0.36, 0.44],
+    [-0.36, 0.44],
   ].map(onFace),
   // In the spaces between chromatin, where RNA is processed.
   nucleoplasm: [

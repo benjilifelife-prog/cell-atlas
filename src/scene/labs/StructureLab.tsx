@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { type Group, MathUtils } from 'three'
-import { structureIndex } from '../../data/structures'
+import { labStructures } from '../../data/structures'
 import { useLabStore } from '../../labs/useLabStore'
 import { anchorPosition } from '../screenAnchors'
 import { boundsOf, ligandCentre, StructureModel } from '../structures/StructureModel'
@@ -16,7 +16,7 @@ export const ligandAnchorKey = (ligandId: string) => `structure:ligand:${ligandI
 export function StructureLab() {
   const structureId = useLabStore((state) => state.structureId)
   const representation = useLabStore((state) => state.representation)
-  const entry = structureIndex.structures.find((candidate) => candidate.id === structureId) ?? structureIndex.structures[0]
+  const entry = labStructures.find((candidate) => candidate.id === structureId) ?? labStructures[0]
   const data = useStructure(entry.id)
   const model = useRef<Group>(null)
   const bounds = useMemo(() => data && boundsOf(data), [data])

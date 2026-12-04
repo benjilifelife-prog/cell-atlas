@@ -1,6 +1,6 @@
 # Cell Atlas
 
-An interactive 3D atlas of a human liver cell (hepatocyte) and 121 of the reactions that
+An interactive 3D atlas of a human liver cell (hepatocyte) and 135 of the reactions that
 keep it alive. Click an organelle to fly inside it, see which reactions happen in which
 compartment, and open any reaction for its equation, enzyme, regulators and a short
 explanation. Then experiment: grow and poison microtubules, break a step and watch what
@@ -97,9 +97,14 @@ drugs inside.
   - *Cell cycle control:* the cycle as a ring that a cell travels round, with a gate at
     each of the three transitions. Remove mitogens, damage the DNA, leave a chromosome
     unattached, or take away Rb or p53, and see where the cell stops and why.
+  - *Chromosome packing:* how two metres of DNA fit in a nucleus, level by level, from
+    the double helix through a real nucleosome (PDB 1KX5) to a mitotic chromosome, with
+    a scale bar. Chromatin can be switched between its open and closed states.
   - *Dividing cell:* mitosis and cytokinesis on a timeline you can play or drag, with
-    what microtubules and actin are doing at each stage, and a switch that makes
-    cytokinesis fail and leaves a binucleate cell.
+    what microtubules and actin are doing at each stage. The spindle's three classes of
+    microtubule are colour-coded, and specks ride the poleward flux. Three switches break
+    it: inhibit kinesin-5 (one aster), leave a kinetochore unattached (the checkpoint
+    holds the cell in metaphase), or let cytokinesis fail (a binucleate cell).
   - *Liver lobule:* thousands of hepatocytes between the portal triads and the central
     vein, coloured by any of ten functions that differ along that route.
   - *Powers of ten:* one continuous zoom from the whole cell to the nucleotide held by
@@ -152,6 +157,7 @@ data/                      All the biology. Nothing biological is written in com
   labs/cytoskeleton.json   The cytoskeleton lab: drugs, regulators, motors, model constants
   course.json              Lectures: objectives, answers, links into the atlas, questions
   cellcycle.json           The cell cycle view: phases, gates, conditions, outcomes
+  chromatin.json           The chromosome packing view: levels, what holds each, chromatin states
   mitosis.json             Stages of cell division
   lobule.json              The liver lobule and its zoned functions
   scales.json              Stops of the powers-of-ten zoom
@@ -177,7 +183,8 @@ src/
     labs/                  The cytoskeleton experiments, drawn
     reactions/             Reaction markers and the links between compartments
     structures/            Drawing a protein structure from its atoms
-    views/                 Kinesin ride, optical section, real cell, cell cycle, mitosis, lobule, powers of ten
+    views/                 Kinesin ride, optical section, real cell, cell cycle, chromosome packing,
+                           mitosis, lobule, powers of ten
   ui/                      Sidebar, reaction panel, review screen, labels, toolbar, view panels
 ```
 
@@ -344,7 +351,10 @@ whoever made them, and the `lectures/` folder that holds them is kept out of git
    holding every structure in `IDS`, since it rewrites them all.
 3. Describe it in `data/structures.json`: `name`, `summary`, `lookFor`, how its chains
    are grouped and coloured, which ligands to label, and `verified: false`. Every chain
-   in the file must belong to a group.
+   in the file must belong to a group. It appears in the cytoskeleton lab's "Real
+   structures" tab unless `shownIn` says otherwise.
+
+DNA and RNA chains are handled too: their backbone is traced through the phosphorus atoms.
 
 PDB coordinates are in the public domain (CC0). Cite the entry and its paper, which the
 app shows beside each structure.
@@ -388,7 +398,7 @@ its own.
 
 ## Data from other people
 
-- **Protein structures:** Protein Data Bank entries 6DPU, 3J8Y, 6T1Y, 7TPT and 1JFF
+- **Protein structures:** Protein Data Bank entries 6DPU, 3J8Y, 6T1Y, 7TPT, 1JFF and 1KX5
   (public domain). Each is shown with its title and paper.
 - **The real hepatocyte:** OpenOrganelle dataset
   [jrc_mus-liver](https://openorganelle.janelia.org/datasets/jrc_mus-liver), HHMI Janelia,
@@ -422,7 +432,11 @@ the toolbar then shows "Performance mode", which can be clicked to switch them b
   section through a mitochondrion shows a ring rather than a filled shape.
 - **Cell cycle control** follows the textbook rules for three gates and four inputs. M
   phase is drawn wider than its true share of the cycle, and real cells have more inputs.
-- **The dividing cell** has 12 chromosomes rather than 46 and its timing is compressed.
+- **Chromosome packing** draws only the nucleosome from real coordinates. The 30 nm
+  fibre, the loops and the chromosome are the textbook scheme; chromatin in a living
+  nucleus is folded less regularly, and the 30 nm fibre in particular is disputed.
+- **The dividing cell** has 12 chromosomes rather than 46 and its timing is compressed. Anaphase A
+  and B are shown happening together, and the speed of the flux specks is not to scale.
 - **The lobule** is a tidy hexagon three cells deep with qualitative gradients.
 - **Powers of ten** shows four tubulins from a real structure (in which β-tubulin holds
   the GTP analogue GMPCPP); the rest of the microtubule is spheres, and everything else

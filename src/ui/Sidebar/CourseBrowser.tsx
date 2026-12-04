@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { course, type CourseLink, lectureById, linkName } from '../../data/course'
 import { study } from '../../data/study'
 import type { ViewId } from '../../data/views'
-import { useLabStore } from '../../labs/useLabStore'
-import { goToOrganelle, goToReaction, visitStop } from '../../scene/navigation'
+import { goToOrganelle, goToReaction, goToStructure, visitStop } from '../../scene/navigation'
 import { useAtlasStore } from '../../state/useAtlasStore'
 import { useQuizStore } from '../../state/useQuizStore'
 import { useStudyStore } from '../../state/useStudyStore'
@@ -37,8 +36,7 @@ function follow(link: CourseLink) {
       setMode('journeys')
       return visitStop(study.journeyById.get(link.id)!.stops[0])
     case 'structure':
-      useLabStore.getState().set({ scene: 'structures', structureId: link.id })
-      return goToOrganelle('cytoskeleton')
+      return goToStructure(link.id)
   }
 }
 
@@ -97,7 +95,7 @@ function LectureCard({ lectureId, onBack }: { lectureId: string; onBack: () => v
 
 /** The course, lecture by lecture, with each objective tied to the place in the atlas that shows it. */
 export function CourseBrowser() {
-  const [lectureId, setLectureId] = useState<string | null>(course.lectures.length === 1 ? course.lectures[0].id : null)
+  const [lectureId, setLectureId] = useState<string | null>(null)
   if (lectureId) return <LectureCard lectureId={lectureId} onBack={() => setLectureId(null)} />
 
   return (

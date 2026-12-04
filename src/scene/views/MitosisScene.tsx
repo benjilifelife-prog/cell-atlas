@@ -1,12 +1,14 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
-import { BufferAttribute, BufferGeometry, CylinderGeometry, DoubleSide, type InstancedMesh, Matrix4, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
-import { useAtlasStore } from '../../state/useAtlasStore'
+import { BufferAttribute, BufferGeometry, Color, CylinderGeometry, DoubleSide, type InstancedMesh, Matrix4, type Mesh, type MeshStandardMaterial, Vector3 } from 'three'
 import { create } from 'zustand'
+import { type ExperimentId, mitosis, stageProgress } from '../../data/mitosis'
+import { useAtlasStore } from '../../state/useAtlasStore'
+import { motionTime } from '../motion'
 import { OrganelleMaterial } from '../organelles/OrganelleMaterial'
 import { detailPalette, palette } from '../palette'
 import { anchorPosition } from '../screenAnchors'
-import { CHROMOSOMES, DAUGHTER_NUCLEUS_RADIUS, mitosisAt, type MitosisState, outlineRadius } from './mitosisModel'
+import { CHROMOSOMES, DAUGHTER_NUCLEUS_RADIUS, mitosisAt, type MitosisState, outlineRadius, timeLimit } from './mitosisModel'
 import { setSegment } from './segments'
 
 /** Seconds for the whole timeline at normal speed. */
@@ -16,17 +18,25 @@ const MAX_MICROTUBULES = 96
 const ALONG = 64
 const AROUND = 40
 const CHROMOSOME_COLOR = '#9d8cff'
+const KIND_COLORS = new Map(mitosis.microtubuleKinds.map((kind) => [kind.id, new Color(kind.color)]))
+// Marks on each kinetochore microtubule that ride its lattice toward the pole.
+const SPECKLES_PER_MICROTUBULE = 2
+const MAX_SPECKLES = CHROMOSOMES * 2 * SPECKLES_PER_MICROTUBULE
+/** Fraction of a microtubule's length a speckle travels each second. */
+const FLUX_SPEED = 0.1
 
 interface MitosisControls {
   playing: boolean
   /** Cytokinesis regresses, leaving one cell with two nuclei. */
   fails: boolean
-  set: (change: Partial<Pick<MitosisControls, 'playing' | 'fails'>>) => void
+  /** A fault in the spindle that the checkpoint answers by holding the cell in metaphase. */
+  experiment: ExperimentId | null
+  set: (change: Partial<Pick<MitosisControls, 'playing' | 'fails' | 'experiment'>>) => void
 }
-export const useMitosisStore = create<MitosisControls>((set) => ({ playing: true, fails: false, set: (change) => set(change) }))
+export const useMitosisStore = create<MitosisControls>((set) => ({ playing: true, fails: false, experiment: null, set: (change) => set(change) }))
 
 /** Where the timeline is (0 to 1) and what the panel needs to know about the cell there. */
-export const mitosisClock = { t: 0, ring: 0 }
+export const mitosisClock = { t: 0, ring: 0, arrested: false, unattached: false }
 
 function createOutline(): BufferGeometry {
   const geometry = new BufferGeometry()
@@ -76,20 +86,45 @@ export function MitosisScene() {
   const chromatids = useRef<InstancedMesh>(null)
   const kinetochores = useRef<InstancedMesh>(null)
   const microtubules = useRef<InstancedMesh>(null)
+  const speckles = useRef<InstancedMesh>(null)
   const drawn = useRef('')
+  const latest = useRef<MitosisState | null>(null)
   const scratch = useMemo(() => ({ matrix: new Matrix4(), scale: new Vector3() }), [])
 
   useFrame((_, delta) => {
-    const { playing, fails, set } = useMitosisStore.getState()
-    if (playing && useAtlasStore.getState().motion) {
-      mitosisClock.t = Math.min(1, mitosisClock.t + Math.min(delta, 0.1) / DURATION)
-      if (mitosisClock.t >= 1) set({ playing: false })
+    const { playing, fails, experiment, set } = useMitosisStore.getState()
+    const limit = timeLimit({ experiment })
+    if (playing && useAtlasStore.getState().motion) mitosisClock.t += Math.min(delta, 0.1) / DURATION
+    if (mitosisClock.t >= limit) {
+      mitosisClock.t = limit
+      if (playing && limit >= 1) set({ playing: false })
     }
-    const key = `${mitosisClock.t}:${fails}`
-    if (key === drawn.current || !chromatids.current || !kinetochores.current || !microtubules.current) return
+    if (!chromatids.current || !kinetochores.current || !microtubules.current || !speckles.current) return
+
+    // Poleward flux: specks on the kinetochore microtubules drift from the kinetochore to
+    // the pole for as long as the spindle stands, whether or not the timeline is moving.
+    const fluxing = stageProgress('metaphase', mitosisClock.t) > 0 && stageProgress('anaphase', mitosisClock.t) < 1
+    let speck = 0
+    if (fluxing && latest.current) {
+      latest.current.microtubules.forEach(({ minus, plus, kind }, i) => {
+        if (kind !== 'kinetochore' || speck >= MAX_SPECKLES) return
+        for (let k = 0; k < SPECKLES_PER_MICROTUBULE; k++) {
+          const along = (motionTime.value * FLUX_SPEED + i * 0.37 + k / SPECKLES_PER_MICROTUBULE) % 1
+          speckles.current!.setMatrixAt(speck++, scratch.matrix.makeTranslation(scratch.scale.copy(plus).lerp(minus, along)))
+        }
+      })
+    }
+    speckles.current.count = speck
+    speckles.current.instanceMatrix.needsUpdate = true
+
+    const key = `${mitosisClock.t}:${fails}:${experiment}`
+    if (key === drawn.current) return
     drawn.current = key
-    const state = mitosisAt(mitosisClock.t, fails)
+    const state = mitosisAt(mitosisClock.t, { fails, experiment })
+    latest.current = state
     mitosisClock.ring = state.ring
+    mitosisClock.arrested = state.arrested
+    mitosisClock.unattached = state.unattached !== undefined
 
     shapeOutline(outline, state)
 
@@ -121,14 +156,20 @@ export function MitosisScene() {
     kinetochores.current.instanceMatrix.needsUpdate = true
 
     const count = Math.min(state.microtubules.length, MAX_MICROTUBULES)
-    for (let i = 0; i < count; i++) setSegment(microtubules.current, i, ...state.microtubules[i])
+    for (let i = 0; i < count; i++) {
+      const { minus, plus, kind } = state.microtubules[i]
+      setSegment(microtubules.current, i, minus, plus)
+      microtubules.current.setColorAt(i, KIND_COLORS.get(kind)!)
+    }
     microtubules.current.count = count
     microtubules.current.instanceMatrix.needsUpdate = true
+    if (microtubules.current.instanceColor) microtubules.current.instanceColor.needsUpdate = true
 
     // Points for the labels drawn over the scene.
     anchorPosition('mitosis:pole').copy(state.poles[1])
     anchorPosition('mitosis:chromosomes').copy(state.chromatids[0].position)
     anchorPosition('mitosis:ring').set(0, state.furrowRadius * state.flatness, 0)
+    if (state.unattached) anchorPosition('mitosis:unattached').copy(state.unattached)
   })
 
   return (
@@ -168,7 +209,12 @@ export function MitosisScene() {
         <OrganelleMaterial color="#ffd84d" />
       </instancedMesh>
       <instancedMesh ref={microtubules} args={[undefined, undefined, MAX_MICROTUBULES]} geometry={rod} frustumCulled={false}>
-        <OrganelleMaterial color="#7dffb0" />
+        {/* White, so that each microtubule's own colour shows unchanged. */}
+        <OrganelleMaterial color="#ffffff" />
+      </instancedMesh>
+      <instancedMesh ref={speckles} args={[undefined, undefined, MAX_SPECKLES]} frustumCulled={false}>
+        <icosahedronGeometry args={[0.06, 1]} />
+        <meshBasicMaterial color="#ffffff" />
       </instancedMesh>
     </>
   )

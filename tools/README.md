@@ -7,7 +7,8 @@ nothing they download is executed.
 ## `build_structures.py`: protein structures
 
 Turns Protein Data Bank entries into `data/structures/<id>.json`. See "Adding a protein
-structure" in the main README. Needs Python 3 with `numpy`.
+structure" in the main README. Needs Python 3 with `numpy`. Chains of DNA or RNA are traced
+through their phosphorus atoms and marked `nucleic`.
 
 ## `fetch_review_evidence.py`: the databases' side of the review screen
 

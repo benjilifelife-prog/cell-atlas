@@ -319,5 +319,35 @@
       "mdm2-ubiquitin-ligase",
       "p53-p21-transcription"
     ]
+  },
+  {
+    "id": "chromatin-organisation",
+    "name": "Chromatin organisation",
+    "description": "How two metres of DNA are packed into a nucleus a few micrometres across, and kept readable: histone marks that open or close chromatin, and the SMC protein rings, cohesin and condensin, that hold sisters together and fold chromosomes into loops.",
+    "cyclic": false,
+    "steps": [
+      "histone-acetyltransferase",
+      "h3k9-methyltransferase",
+      "cohesin",
+      "condensin"
+    ]
+  },
+  {
+    "id": "mitotic-spindle",
+    "name": "Mitotic spindle and cytokinesis",
+    "description": "The machines that build the spindle, attach and separate the chromosomes, and cut the cell in two: centriole duplication and microtubule nucleation, the motors and depolymerases that shape the spindle, the kinase that corrects attachment errors, and the RhoA switch that drives the contractile ring.",
+    "cyclic": false,
+    "steps": [
+      "polo-like-kinase-4",
+      "gamma-tubulin-ring",
+      "ran-gef",
+      "kinesin-13",
+      "katanin",
+      "kinesin-5",
+      "aurora-b",
+      "rhoa-gtpase",
+      "rho-kinase",
+      "myosin-ii"
+    ]
   }
 ]

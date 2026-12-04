@@ -1,0 +1,157 @@
+[
+  {
+    "id": "histone-acetyltransferase",
+    "name": "Histone acetyltransferase (p300)",
+    "pathway": "chromatin-organisation",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Histone lysine + acetyl-CoA → acetyl-lysine + CoA-SH",
+    "enzyme": {
+      "name": "Histone acetyltransferase p300",
+      "gene": "EP300",
+      "uniprotId": "Q09472",
+      "ecNumber": "2.3.1.48",
+      "note": "One of many histone acetyltransferases. The enzymes that take the mark off are histone deacetylases; drugs that inhibit them, such as vorinostat, are used against some lymphomas."
+    },
+    "substrates": [
+      "Histone lysine",
+      "Acetyl-CoA"
+    ],
+    "products": [
+      "Acetylated histone lysine",
+      "CoA-SH"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Histone deacetylases (remove the mark)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "DNA is wound on spools of eight histone proteins, and the tails of those histones stick out where enzymes can reach them. Adding an acetyl group to a lysine removes its positive charge, which loosens the tail's grip on DNA, and the mark also recruits proteins that open chromatin up. Acetylated histones, such as histone H3 acetylated on lysine 27, are a sign of euchromatin: loosely packed, gene-rich and being transcribed. The acetyl group comes from acetyl-CoA, so this mark connects gene activity to the cell's metabolism.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:21992",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "h3k9-methyltransferase",
+    "name": "Histone H3 lysine 9 methyltransferase",
+    "pathway": "chromatin-organisation",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Histone H3 dimethyl-lysine 9 + S-adenosylmethionine → trimethyl-lysine 9 + S-adenosylhomocysteine",
+    "enzyme": {
+      "name": "Histone-lysine N-methyltransferase SUV39H1",
+      "gene": "SUV39H1",
+      "uniprotId": "O43463",
+      "ecNumber": "2.1.1.-"
+    },
+    "substrates": [
+      "Histone H3 (dimethyl-lysine 9)",
+      "S-Adenosylmethionine"
+    ],
+    "products": [
+      "Histone H3 (trimethyl-lysine 9)",
+      "S-Adenosylhomocysteine"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "HP1 (binds the mark and recruits more of the enzyme)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Writes the mark of heterochromatin. Methylated lysine 9 on histone H3 is bound by heterochromatin protein 1 (HP1), which packs neighbouring nucleosomes together and brings in more of this enzyme, so the mark spreads along the chromosome. The result is tightly packed, gene-poor chromatin in which transcription is repressed, as around centromeres. Methylation does not always mean silence, though: methylation of lysine 4 on the same histone marks active genes.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:60288",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "cohesin",
+    "name": "Cohesin",
+    "pathway": "chromatin-organisation",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "ATP + H₂O → ADP + Pᵢ, coupled to holding two stretches of DNA inside a protein ring",
+    "enzyme": {
+      "name": "Structural maintenance of chromosomes protein 1A",
+      "gene": "SMC1A",
+      "uniprotId": "Q14683",
+      "ecNumber": null,
+      "note": "SMC1A (listed) and SMC3 (Q9UQE7), with Scc1 (RAD21, O60216), the subunit separase cuts, and Scc3."
+    },
+    "substrates": [
+      "ATP",
+      "H₂O"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "NIPBL (loads the ring onto DNA)",
+        "effect": "activator"
+      },
+      {
+        "name": "Separase (cuts the ring open at anaphase)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A ring made of four proteins. Two long coiled-coil SMC proteins are joined at a hinge at one end, and their ATPase heads at the other end are bridged by a third protein, closing the ring. From S phase onward cohesin rings hold each newly copied DNA molecule to its sister, which is what lets the spindle later pull the two apart in opposite directions. In interphase the same rings organise each chromosome into local loops, the topologically associating domains, within which genes and their regulatory sequences find one another.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "condensin",
+    "name": "Condensin",
+    "pathway": "chromatin-organisation",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "ATP + H₂O → ADP + Pᵢ, coupled to enlarging a loop of chromatin",
+    "enzyme": {
+      "name": "Structural maintenance of chromosomes protein 2",
+      "gene": "SMC2",
+      "uniprotId": "O95347",
+      "ecNumber": null,
+      "note": "SMC2 (listed) and SMC4, with CAP-H (NCAPH, Q15003), CAP-G and CAP-D2."
+    },
+    "substrates": [
+      "ATP",
+      "H₂O"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "M-Cdk (phosphorylates condensin at the start of mitosis)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "A relative of cohesin with five subunits, built on the same plan: two SMC proteins joined at a hinge, with ATPase heads bridged by other subunits. Where cohesin holds two DNA molecules together, condensin works along one, gathering chromatin into loops and stabilising them. As a cell enters mitosis this compacts each chromatid into a rod some 700 nm across, short enough to be moved without tangling or breaking.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  }
+]

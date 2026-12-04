@@ -10,6 +10,8 @@ const entrySchema = z.strictObject({
   /** PDB identifier. */
   id: z.string().regex(/^[0-9][A-Z0-9]{3}$/),
   name: z.string(),
+  /** Where the atlas shows it: the cytoskeleton lab unless said otherwise. */
+  shownIn: z.enum(['cytoskeleton', 'chromatin']).default('cytoskeleton'),
   summary: z.string(),
   lookFor: z.array(z.string()),
   /** How the chains are grouped, named and coloured. */
@@ -24,6 +26,8 @@ const entrySchema = z.strictObject({
 const indexSchema = z.strictObject({ title: z.string(), intro: z.string(), note: z.string(), structures: z.array(entrySchema) })
 
 export const structureIndex = indexSchema.parse(raw)
+/** The structures offered in the cytoskeleton lab. */
+export const labStructures = structureIndex.structures.filter((entry) => entry.shownIn === 'cytoskeleton')
 export type StructureEntry = z.infer<typeof entrySchema>
 
 /** One file of coordinates. Positions are flat x, y, z lists in units of 0.1 Å. */
@@ -40,6 +44,8 @@ export interface StructureData {
     /** One letter per atom: C, N, O, S, or X for anything else. */
     elements: string
     xyz: number[]
+    /** A strand of DNA or RNA, whose trace runs through its phosphorus atoms. */
+    nucleic?: boolean
     /** The alpha carbons in order, and the indices at which the modelled chain is interrupted. */
     trace: number[]
     breaks: number[]

@@ -14,6 +14,7 @@ import { showStats, StatsOverlay } from './scene/Stats'
 import { Sidebar } from './ui/Sidebar/Sidebar'
 import { StatusChips } from './ui/StatusChips'
 import { Toolbar } from './ui/Toolbar'
+import { ChromatinPanel } from './ui/views/ChromatinPanel'
 import { CyclePanel } from './ui/views/CyclePanel'
 import { EmPanel } from './ui/views/EmPanel'
 import { LobulePanel } from './ui/views/LobulePanel'
@@ -62,6 +63,7 @@ export function App() {
       <MicroscopePanel />
       {view === 'em' && <EmPanel />}
       {view === 'cycle' && <CyclePanel />}
+      {view === 'chromatin' && <ChromatinPanel />}
       {view === 'mitosis' && <MitosisPanel />}
       {view === 'lobule' && <LobulePanel />}
       {view === 'scales' && <ScalesPanel />}

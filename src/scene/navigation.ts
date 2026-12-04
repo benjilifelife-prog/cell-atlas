@@ -1,8 +1,11 @@
 import { atlas } from '../data/loader'
+import { structureIndex } from '../data/structures'
 import type { Stop } from '../data/study'
+import { useLabStore } from '../labs/useLabStore'
 import { type FocusTarget, useAtlasStore } from '../state/useAtlasStore'
 import { useQuizStore } from '../state/useQuizStore'
-import { isSightseeing } from '../state/useViewStore'
+import { zoomToLevel } from '../state/useChromatinStore'
+import { isSightseeing, useViewStore } from '../state/useViewStore'
 import { labelAnchors } from './cellLayout'
 
 // Moving around the atlas by name rather than by clicking in the scene: from a search
@@ -40,4 +43,16 @@ export function pickOrganelle(target: FocusTarget) {
   if (isSightseeing()) return
   if (useQuizStore.getState().takeLocationAnswer(target.organelleId)) return
   useAtlasStore.getState().focusOn(target)
+}
+
+/** Show one of the experimentally determined structures, wherever the atlas keeps it. */
+export function goToStructure(structureId: string) {
+  const entry = structureIndex.structures.find((candidate) => candidate.id === structureId)
+  if (entry?.shownIn === 'chromatin') {
+    zoomToLevel('nucleosome')
+    useViewStore.getState().setView('chromatin')
+    return
+  }
+  useLabStore.getState().set({ scene: 'structures', structureId })
+  goToOrganelle('cytoskeleton')
 }

@@ -362,5 +362,121 @@
       }
     ],
     "verified": false
+  },
+  {
+    "id": "packing-the-genome",
+    "name": "Packing two metres of DNA",
+    "description": "From marks on a single histone to a chromosome ready to be moved.",
+    "stops": [
+      {
+        "organelle": "nucleus",
+        "text": "Each chromosome is one DNA molecule centimetres long, wound on histone spools into a string of nucleosomes. See every level in the chromosome packing view."
+      },
+      {
+        "reactionId": "histone-acetyltransferase",
+        "text": "Where genes are in use, histone tails are acetylated. The nucleosomes sit apart and the DNA can be reached: euchromatin."
+      },
+      {
+        "reactionId": "h3k9-methyltransferase",
+        "text": "Elsewhere, histone H3 is methylated on lysine 9. HP1 binds the mark and packs the nucleosomes together: heterochromatin."
+      },
+      {
+        "reactionId": "cohesin",
+        "text": "Cohesin rings gather each chromosome into loops, so that a gene and its control sequences share a neighbourhood. After S phase the same rings hold the two sister DNA molecules together."
+      },
+      {
+        "reactionId": "cyclin-b-cdk1",
+        "text": "At the start of mitosis, M-Cdk phosphorylates condensin."
+      },
+      {
+        "reactionId": "condensin",
+        "text": "Condensin makes loop upon loop around a central axis, and each chromatid shortens into a rod about 700 nm thick."
+      },
+      {
+        "reactionId": "separase",
+        "text": "In anaphase separase cuts the last cohesin, at the centromeres, and the sister chromatids come apart."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "building-the-spindle",
+    "name": "Building a spindle",
+    "description": "From one centrosome to two poles with every chromosome attached to both.",
+    "stops": [
+      {
+        "reactionId": "polo-like-kinase-4",
+        "text": "In S phase each centriole grows one new centriole at a right angle to itself, so the cell enters mitosis with two centrosomes."
+      },
+      {
+        "reactionId": "gamma-tubulin-ring",
+        "text": "As mitosis begins, each centrosome gathers more pericentriolar material and nucleates a star of short, dynamic microtubules."
+      },
+      {
+        "reactionId": "kinesin-5",
+        "text": "Kinesin-5 cross-links microtubules from the two asters and slides them apart, pushing the centrosomes to opposite sides of the nucleus."
+      },
+      {
+        "reactionId": "ran-gef",
+        "text": "The nuclear envelope breaks down. Ran·GTP, made only beside chromatin, tells microtubules where the chromosomes are."
+      },
+      {
+        "reactionId": "tubulin-gtp-hydrolysis",
+        "text": "Microtubules grow and shrink in all directions until one meets a kinetochore and is captured."
+      },
+      {
+        "reactionId": "aurora-b",
+        "text": "Attachments without tension are loosened and tried again, until every pair of sisters is pulled toward opposite poles."
+      },
+      {
+        "reactionId": "kinesin-13",
+        "text": "The finished spindle is never still: tubulin is added at the kinetochores and removed at the poles, so the lattice flows poleward."
+      },
+      {
+        "reactionId": "apc-c",
+        "text": "Only now is the checkpoint satisfied and the APC/C released."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "one-cell-into-two",
+    "name": "Anaphase and cytokinesis",
+    "description": "Separating the chromosomes, then cutting the cell between them.",
+    "stops": [
+      {
+        "reactionId": "separase",
+        "text": "Cohesin is cut and each pair of sisters comes apart."
+      },
+      {
+        "reactionId": "kinesin-13",
+        "text": "Anaphase A: kinetochore microtubules shorten at both ends, and each chromatid is drawn to its pole."
+      },
+      {
+        "reactionId": "kinesin-5",
+        "text": "Anaphase B: kinesin-5 slides the overlapping interpolar microtubules apart, pushing the poles away from each other."
+      },
+      {
+        "reactionId": "dynein",
+        "text": "Dynein anchored at the cell cortex pulls on the astral microtubules, drawing the poles further apart."
+      },
+      {
+        "reactionId": "rhoa-gtpase",
+        "text": "The overlap zone at the middle of the spindle delivers Ect2 to the cortex at the equator, where it switches RhoA on in a narrow band."
+      },
+      {
+        "reactionId": "actin-atp-hydrolysis",
+        "text": "RhoA activates formins, which grow the actin filaments of the contractile ring."
+      },
+      {
+        "reactionId": "rho-kinase",
+        "text": "RhoA also activates Rho kinase, which phosphorylates the light chain of myosin II."
+      },
+      {
+        "reactionId": "myosin-ii",
+        "text": "Myosin II pulls the actin filaments past one another, and the ring closes like a purse string until two cells remain."
+      }
+    ],
+    "verified": false
   }
 ]

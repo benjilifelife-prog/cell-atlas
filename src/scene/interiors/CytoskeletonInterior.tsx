@@ -8,12 +8,12 @@ import { StructureLab } from '../labs/StructureLab'
 import { InteriorStage } from './InteriorStage'
 import type { Slots } from './placeReactions'
 
-// Reaction markers sit in a row above the experiment: microtubule reactions on the left,
-// actin reactions on the right.
-const row = (xs: number[]) => xs.map((x) => new Vector3(x, 1.55, 0.1))
+// Reaction markers sit in two rows above the experiment: microtubule reactions on the
+// left, actin reactions on the right.
+const rows = (xs: number[]) => [1.6, 1.34].flatMap((y) => xs.map((x) => new Vector3(x, y, 0.1)))
 const slots: Slots = {
-  microtubule: row([-1.35, -0.95, -0.55]),
-  'actin-filament': row([0.55, 0.95, 1.35]),
+  microtubule: rows([-1.35, -0.95, -0.55]),
+  'actin-filament': rows([0.55, 0.95, 1.35]),
 }
 
 /**

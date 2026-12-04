@@ -16,6 +16,11 @@
       "description": "The cell cycle as a ring with three gates. Change the conditions and see where the cell stops, and why."
     },
     {
+      "id": "chromatin",
+      "name": "Chromosome packing",
+      "description": "Two metres of DNA in one nucleus: from the double helix, through a real nucleosome, to a mitotic chromosome."
+    },
+    {
       "id": "mitosis",
       "name": "Dividing cell",
       "description": "Mitosis and cytokinesis: how microtubules and actin pull one cell into two."

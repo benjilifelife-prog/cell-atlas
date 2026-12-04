@@ -1,0 +1,406 @@
+[
+  {
+    "id": "polo-like-kinase-4",
+    "name": "Polo-like kinase 4",
+    "pathway": "mitotic-spindle",
+    "organelle": "centrosome",
+    "subCompartment": "centriole",
+    "equation": "Centriole proteins + ATP → phosphoproteins + ADP",
+    "enzyme": {
+      "name": "Serine/threonine-protein kinase PLK4",
+      "gene": "PLK4",
+      "uniprotId": "O00444",
+      "ecNumber": "2.7.11.21"
+    },
+    "substrates": [
+      "STIL and other centriole proteins",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated centriole proteins",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "PLK4 itself (phosphorylates itself, which marks it for destruction)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The kinase that starts a new centriole. At the beginning of S phase it gathers at one spot on the side of each existing centriole and sets off assembly of a procentriole there, at a right angle to its parent. Each old centriole therefore gains exactly one new partner per cycle, and each of the two resulting pairs becomes one pole of the spindle. Too little of this kinase and centrioles are not copied; too much and several form at once, giving spindles with extra poles.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "gamma-tubulin-ring",
+    "name": "γ-Tubulin ring complex",
+    "pathway": "mitotic-spindle",
+    "organelle": "centrosome",
+    "subCompartment": "pericentriolar-material",
+    "equation": "γ-Tubulin ring + αβ-tubulin·GTP → the start of a new microtubule",
+    "enzyme": {
+      "name": "Tubulin gamma-1 chain",
+      "gene": "TUBG1",
+      "uniprotId": "P23258",
+      "ecNumber": null,
+      "note": "γ-Tubulin with the GCP proteins (TUBGCP2 to 6)."
+    },
+    "substrates": [
+      "αβ-Tubulin·GTP"
+    ],
+    "products": [
+      "New microtubule (minus end capped)"
+    ],
+    "cofactors": [
+      "GTP"
+    ],
+    "regulators": [
+      {
+        "name": "M-Cdk and Polo-like kinase 1 (enlarge the pericentriolar material at mitosis)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Starting a microtubule from free tubulin is slow, so the cell supplies a template. Rings of γ-tubulin in the material around the centrioles hold thirteen positions for tubulin dimers to add to, and a microtubule grows from each ring with its minus end anchored and its plus end outward. As mitosis begins each centrosome gathers several times more of this material and nucleates a star of short, dynamic microtubules, an aster.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "ran-gef",
+    "name": "Ran exchange factor (RCC1)",
+    "pathway": "mitotic-spindle",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Ran·GDP + GTP → Ran·GTP + GDP",
+    "enzyme": {
+      "name": "Regulator of chromosome condensation",
+      "gene": "RCC1",
+      "uniprotId": "P18754",
+      "ecNumber": null
+    },
+    "substrates": [
+      "Ran·GDP",
+      "GTP"
+    ],
+    "products": [
+      "Ran·GTP",
+      "GDP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "RCC1 stays bound to chromatin, so Ran is loaded with GTP only beside chromosomes, while an enzyme in the cytosol turns it back to Ran·GDP everywhere else. In interphase this gradient tells nuclear transport which side of the envelope it is on. In mitosis, with the envelope gone, the same gradient marks where the chromosomes are: Ran·GTP frees spindle assembly factors such as TPX2 from the importins that hold them inactive, so microtubules are nucleated and stabilised near chromosomes.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "kinesin-13",
+    "name": "Kinesin-13 (MCAK)",
+    "pathway": "mitotic-spindle",
+    "organelle": "cytoskeleton",
+    "subCompartment": "microtubule",
+    "equation": "ATP + H₂O → ADP + Pᵢ, coupled to removing tubulin dimers from a microtubule end",
+    "enzyme": {
+      "name": "Kinesin-like protein KIF2C",
+      "gene": "KIF2C",
+      "uniprotId": "Q99661",
+      "ecNumber": null,
+      "note": "The kinesin-13 family: KIF2C (MCAK, listed) at kinetochores and KIF2A (O00139) at spindle poles. Klp10A is the fruit fly's spindle-pole kinesin-13."
+    },
+    "substrates": [
+      "ATP",
+      "Microtubule end"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ",
+      "Free tubulin dimers"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Aurora B (phosphorylation)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A kinesin that does not walk. It binds the end of a microtubule and bends the protofilaments outward, which tips the microtubule into shrinking; proteins of this kind are called catastrophe factors. At spindle poles a relative removes tubulin from the minus ends while tubulin is added at the plus ends, so the whole lattice moves steadily poleward without changing length. This is poleward flux. At kinetochores, depolymerisation at the plus end is what draws a chromatid toward its pole in anaphase.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "katanin",
+    "name": "Katanin",
+    "pathway": "mitotic-spindle",
+    "organelle": "cytoskeleton",
+    "subCompartment": "microtubule",
+    "equation": "ATP + H₂O + microtubule → ADP + Pᵢ + severed microtubule",
+    "enzyme": {
+      "name": "Katanin p60 ATPase-containing subunit A1",
+      "gene": "KATNA1",
+      "uniprotId": "O75449",
+      "ecNumber": "5.6.1.1"
+    },
+    "substrates": [
+      "ATP",
+      "H₂O",
+      "Microtubule"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ",
+      "Severed microtubule"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [],
+    "summary": "Named after the Japanese sword. A ring of six katanin subunits pulls a tubulin dimer out of the wall of a microtubule, which cuts it in two. At the spindle poles this releases microtubules from the centrosome where they were nucleated, exposing minus ends that kinesin-13 can then shorten. Most interpolar microtubules, and a share of kinetochore microtubules, are not anchored at the centrosome for this reason.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "kinesin-5",
+    "name": "Kinesin-5 (Eg5)",
+    "pathway": "mitotic-spindle",
+    "organelle": "cytoskeleton",
+    "subCompartment": "microtubule",
+    "equation": "ATP + H₂O → ADP + Pᵢ, coupled to sliding two antiparallel microtubules apart",
+    "enzyme": {
+      "name": "Kinesin-like protein KIF11",
+      "gene": "KIF11",
+      "uniprotId": "P52732",
+      "ecNumber": null
+    },
+    "substrates": [
+      "ATP",
+      "H₂O"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "M-Cdk (phosphorylation lets it bind the spindle)",
+        "effect": "activator"
+      },
+      {
+        "name": "Monastrol",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Kinesin-14 (pulls the poles together)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A kinesin with a pair of motor heads at each end. Each pair walks toward the plus end of a different microtubule. Where microtubules from the two poles overlap, pointing in opposite directions, this slides them apart and pushes the poles away from each other. It separates the centrosomes in prophase, holds the spindle open against the inward pull of kinesin-14 in metaphase, and lengthens the spindle in anaphase B. Without it the two asters collapse into one.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "aurora-b",
+    "name": "Aurora B kinase",
+    "pathway": "mitotic-spindle",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Ndc80 + ATP → Ndc80-phosphate + ADP",
+    "enzyme": {
+      "name": "Aurora kinase B",
+      "gene": "AURKB",
+      "uniprotId": "Q96GD4",
+      "ecNumber": "2.7.11.1",
+      "note": "The enzyme of the chromosomal passenger complex. It moves to the spindle midzone in anaphase."
+    },
+    "substrates": [
+      "Ndc80 complex",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated Ndc80",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "INCENP, survivin and borealin (its partners)",
+        "effect": "activator"
+      },
+      {
+        "name": "Tension across the kinetochore (pulls its targets out of reach)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The error-correcting kinase of the kinetochore. It sits at the inner centromere, between the two sister kinetochores, and phosphorylates the Ndc80 complex, which is the kinetochore's grip on microtubule ends. Phosphorylated Ndc80 holds microtubules weakly, so attachments keep letting go. Only when the sisters are attached to opposite poles does the pull stretch each kinetochore away from the kinase. Ndc80 then loses its phosphates and the attachment becomes firm. Wrong attachments produce no tension and are released to try again.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "rhoa-gtpase",
+    "name": "RhoA",
+    "pathway": "mitotic-spindle",
+    "organelle": "plasma-membrane",
+    "subCompartment": "cytosolic-face",
+    "equation": "RhoA·GTP + H₂O → RhoA·GDP + Pᵢ",
+    "enzyme": {
+      "name": "Transforming protein RhoA",
+      "gene": "RHOA",
+      "uniprotId": "P61586",
+      "ecNumber": "3.6.5.2",
+      "note": "As with Ras, the equation is the switch-off step. Ect2 (Q9H8V3) is the exchange factor that switches it on."
+    },
+    "substrates": [
+      "RhoA·GTP",
+      "H₂O"
+    ],
+    "products": [
+      "RhoA·GDP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "GTPase-activating proteins (speed the switch-off)",
+        "effect": "activator"
+      },
+      {
+        "name": "C3 toxin of Clostridium botulinum",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The switch that tells the cell where to divide. In anaphase the overlapping microtubules at the middle of the spindle carry an exchange factor, Ect2, out to the cortex at the equator, where it loads RhoA with GTP. Active RhoA does two things: it turns on formins, which grow the actin filaments of the contractile ring, and it turns on Rho kinase, which activates myosin II. Because RhoA is active only in a narrow band, the ring forms only there. If the exchange factor is not delivered to the equator, no furrow forms and the cell ends up with two nuclei.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:19669",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "rho-kinase",
+    "name": "Rho kinase (ROCK)",
+    "pathway": "mitotic-spindle",
+    "organelle": "plasma-membrane",
+    "subCompartment": "cytosolic-face",
+    "equation": "Myosin light chain + ATP → myosin light chain-phosphate + ADP",
+    "enzyme": {
+      "name": "Rho-associated protein kinase 1",
+      "gene": "ROCK1",
+      "uniprotId": "Q13464",
+      "ecNumber": "2.7.11.39"
+    },
+    "substrates": [
+      "Myosin regulatory light chain",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated myosin light chain",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "RhoA·GTP",
+        "effect": "activator"
+      },
+      {
+        "name": "Y-27632",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Fasudil",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Activated by RhoA·GTP. It phosphorylates the regulatory light chain of myosin II, and also inactivates the phosphatase that would remove the phosphate. Phosphorylated myosin II unfolds, assembles into short two-ended filaments and pulls on actin. This is the step that turns a band of active RhoA into a ring that can contract.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "myosin-ii",
+    "name": "Myosin II",
+    "pathway": "mitotic-spindle",
+    "organelle": "cytoskeleton",
+    "subCompartment": "actin-filament",
+    "equation": "ATP + H₂O → ADP + Pᵢ, coupled to sliding actin filaments past one another",
+    "enzyme": {
+      "name": "Myosin-9 (non-muscle myosin IIA heavy chain)",
+      "gene": "MYH9",
+      "uniprotId": "P35579",
+      "ecNumber": null,
+      "note": "Two heavy chains (MYH9 is listed) with two pairs of light chains. Unlike myosin V it does not carry cargo."
+    },
+    "substrates": [
+      "ATP",
+      "H₂O"
+    ],
+    "products": [
+      "ADP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Phosphorylation of its light chain by Rho kinase",
+        "effect": "activator"
+      },
+      {
+        "name": "Blebbistatin",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The motor of the contractile ring. Myosin II molecules assemble tail to tail into short filaments with heads at both ends, and each end pulls on an actin filament of opposite polarity, drawing them together as in muscle. In the ring this tightens the equator of the cell like a purse string. The ring is taken apart as it closes, so it gets smaller without getting thicker.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  }
+]

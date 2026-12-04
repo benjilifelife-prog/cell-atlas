@@ -1,0 +1,171 @@
+{
+  "note": "The DNA helix, the string of nucleosomes, the fibre, the loops and the chromosome are drawn as simple shapes of the right size. The nucleosome itself is an experimentally determined structure (PDB 1KX5, X-ray crystallography). The rings of cohesin on the mitotic chromosome are drawn larger than life so that they can be seen. The higher levels are the textbook scheme: how chromatin is really folded inside a living nucleus is less regular than this, and is still being worked out.",
+  "problem": [
+    "A human cell holds about 6 billion base pairs of DNA: two copies of a 3-billion-base-pair genome, in 23 pairs of linear chromosomes.",
+    "Laid end to end, that DNA would be about 2 metres long. It has to fit in a nucleus 5 to 8 micrometres across, and still be read, copied and pulled apart without tangling or breaking.",
+    "A bacterium such as E. coli has far less to manage: one circular chromosome of under 5 million base pairs."
+  ],
+  "bases": [
+    {
+      "id": "A",
+      "name": "Adenine",
+      "color": "#6ff2a8"
+    },
+    {
+      "id": "C",
+      "name": "Cytosine",
+      "color": "#5ec8ff"
+    },
+    {
+      "id": "G",
+      "name": "Guanine",
+      "color": "#ffd84d"
+    },
+    {
+      "id": "T",
+      "name": "Thymine",
+      "color": "#ff7a90"
+    }
+  ],
+  "levels": [
+    {
+      "id": "dna",
+      "name": "DNA double helix",
+      "size": "2 nm wide",
+      "widthNm": 13,
+      "packing": "Not packed at all: 3 billion base pairs would stretch a metre.",
+      "description": "Two strands wound around each other, with the bases paired between them: A with T, G with C. One turn of the helix is about 10.5 base pairs and 3.4 nm long. The negative charges of the phosphates along both backbones are what the histones will hold on to.",
+      "heldBy": "Hydrogen bonds between the paired bases, and the stacking of each base pair on the next.",
+      "reactions": [
+        "dna-polymerase-epsilon"
+      ],
+      "labels": {
+        "backbone": "Sugar–phosphate backbone",
+        "pair": "Base pair",
+        "major": "Major groove",
+        "minor": "Minor groove"
+      }
+    },
+    {
+      "id": "nucleosome",
+      "name": "Nucleosome",
+      "size": "11 nm across",
+      "widthNm": 24,
+      "packing": "147 base pairs, 50 nm of DNA, wound into a disc 11 nm across.",
+      "description": "The basic unit of chromatin. Eight histone proteins, two each of H2A, H2B, H3 and H4, make a spool, and 147 base pairs of DNA wind around the outside about one and two-thirds times. Histones are small, positively charged and almost unchanged from yeast to humans. What is drawn here is a real nucleosome, from its atomic coordinates.",
+      "heldBy": "The positive charges of lysines and arginines on the histones, which grip the DNA backbone wherever it faces the spool.",
+      "reactions": [
+        "histone-acetyltransferase",
+        "h3k9-methyltransferase"
+      ],
+      "labels": {
+        "dna": "DNA: 147 base pairs",
+        "tail": "Histone tail",
+        "octamer": "Histone octamer"
+      }
+    },
+    {
+      "id": "beads",
+      "name": "Beads on a string",
+      "size": "11 nm fibre",
+      "widthNm": 105,
+      "packing": "DNA shortened about sevenfold.",
+      "description": "Nucleosome after nucleosome along the DNA, joined by about 50 base pairs of linker DNA. This is what chromatin looks like when it has been gently unpacked. How closely the beads are then pushed together decides whether the genes there can be read. Switch between the two states below.",
+      "heldBy": "The histone tails, and the marks written on them. A fifth histone, H1, sits where the DNA enters and leaves each nucleosome and draws neighbours together.",
+      "reactions": [
+        "histone-acetyltransferase",
+        "h3k9-methyltransferase"
+      ],
+      "labels": {
+        "nucleosome": "Nucleosome",
+        "linker": "Linker DNA",
+        "mark": "Marks on histone tails",
+        "hp1": "HP1"
+      }
+    },
+    {
+      "id": "fibre",
+      "name": "30 nm fibre",
+      "size": "30 nm wide",
+      "widthNm": 200,
+      "packing": "DNA shortened about fortyfold.",
+      "description": "The string of nucleosomes coiled on itself, about six nucleosomes to a turn. Chromatin taken from an interphase nucleus looks like a thread of this thickness. Inside a living nucleus the packing is probably less regular than this tidy coil, but it is the standard picture of the next level.",
+      "heldBy": "Histone H1, and contacts between the tails of one nucleosome and the faces of its neighbours.",
+      "reactions": [
+        "h3k9-methyltransferase"
+      ],
+      "labels": {
+        "fibre": "30 nm",
+        "nucleosome": "One nucleosome"
+      }
+    },
+    {
+      "id": "loops",
+      "name": "Loops on a scaffold",
+      "size": "Loops about 300 nm long",
+      "widthNm": 1300,
+      "packing": "Loops of fibre gathered along a protein axis.",
+      "description": "The fibre is drawn out into loops, and rings of SMC proteins hold the base of each loop shut. In interphase the rings are cohesin, and each loop is a neighbourhood whose DNA touches itself far more often than it touches DNA outside: a topologically associating domain, or TAD. A gene and the switches that control it usually sit in the same TAD. In mitosis the rings are condensin, which gathers the whole chromosome into loops around a central axis.",
+      "heldBy": "Cohesin (interphase) and condensin (mitosis): rings of two long SMC proteins with ATPase heads, closed by connecting subunits.",
+      "reactions": [
+        "cohesin",
+        "condensin"
+      ],
+      "labels": {
+        "loop": "Loop of chromatin",
+        "ring": "SMC ring at the base of a loop"
+      }
+    },
+    {
+      "id": "chromosome",
+      "name": "Mitotic chromosome",
+      "size": "Each chromatid 700 nm thick; the pair 1,400 nm",
+      "widthNm": 7000,
+      "packing": "DNA shortened about ten-thousandfold.",
+      "description": "The most compact DNA ever gets, and only for about an hour. Each chromatid is one DNA molecule, its loops packed around the condensin axis into a rod about 700 nm thick. The two sister chromatids were copied from one another in S phase and are still held together, most tightly at the centromere, where each also carries a kinetochore for the spindle to attach to.",
+      "heldBy": "Condensin within each chromatid. Cohesin between the two sisters, until separase cuts it at anaphase.",
+      "reactions": [
+        "condensin",
+        "cohesin",
+        "separase",
+        "aurora-b"
+      ],
+      "labels": {
+        "chromatid": "Sister chromatid",
+        "centromere": "Centromere",
+        "kinetochore": "Kinetochore",
+        "cohesin": "Cohesin"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "euchromatin",
+      "name": "Euchromatin",
+      "summary": "Open chromatin. Nucleosomes are spread out, and the machinery that reads genes can reach the DNA.",
+      "traits": [
+        "Rich in genes",
+        "Actively transcribed",
+        "Loosely packed",
+        "Histones acetylated (for example H3 lysine 27); active genes also carry methylated H3 lysine 4"
+      ],
+      "markColor": "#6ff2a8",
+      "reactionId": "histone-acetyltransferase"
+    },
+    {
+      "id": "heterochromatin",
+      "name": "Heterochromatin",
+      "summary": "Closed chromatin. Nucleosomes are packed against one another, and the DNA between them is out of reach.",
+      "traits": [
+        "Poor in genes",
+        "Transcription repressed",
+        "Tightly packed",
+        "Histone H3 methylated on lysine 9",
+        "Bound by repressive proteins such as HP1 (heterochromatin protein 1)"
+      ],
+      "markColor": "#ff5d73",
+      "reactionId": "h3k9-methyltransferase"
+    }
+  ],
+  "structureId": "1KX5"
+}

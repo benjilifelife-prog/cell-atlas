@@ -67,6 +67,8 @@ const pathwayPalette: Record<string, string> = {
   'cytoskeleton-dynamics': '#d0b3ff',
   'cell-cycle-control': '#ffb3c7',
   'dna-damage-response': '#ff8fa3',
+  'chromatin-organisation': '#9db4ff',
+  'mitotic-spindle': '#7dffb0',
 }
 
 /** Colour used for a pathway's reaction markers and links. */

@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { structureIndex } from '../data/structures'
+import { labStructures, structureIndex } from '../data/structures'
 import { type Control, type Drug, lab, type LabScene } from '../labs/labData'
 import { labReadout, useLabStore } from '../labs/useLabStore'
 import { MOTOR_SLOWDOWN } from '../scene/labs/MotorLab'
@@ -218,14 +218,14 @@ function MotorControls() {
 /** Chooses a real structure, says where it comes from and what to look for, and how to draw it. */
 function StructureControls() {
   const { structureId, representation, set } = useLabStore()
-  const entry = structureIndex.structures.find((candidate) => candidate.id === structureId) ?? structureIndex.structures[0]
+  const entry = labStructures.find((candidate) => candidate.id === structureId) ?? labStructures[0]
   const source = useStructure(entry.id)?.source
 
   return (
     <>
       <div className="lab-group">
         <div className="lab-choices">
-          {structureIndex.structures.map(({ id, name }) => (
+          {labStructures.map(({ id, name }) => (
             <button key={id} type="button" className={id === entry.id ? 'is-on' : ''} onClick={() => set({ structureId: id })}>
               {name}
             </button>
@@ -305,7 +305,7 @@ export function LabPanel() {
   useBottomInset(panel, open)
   if (!open) return null
 
-  const structure = structureIndex.structures.find((entry) => entry.id === structureId)
+  const structure = labStructures.find((entry) => entry.id === structureId)
 
   return (
     <>

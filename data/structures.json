@@ -295,6 +295,67 @@
         0,
         0
       ]
+    },
+    {
+      "id": "1KX5",
+      "name": "A nucleosome",
+      "shownIn": "chromatin",
+      "summary": "The nucleosome core particle: 147 base pairs of DNA wound around eight histone proteins, seen down the axis the DNA winds around. The histones are the frog's, made in bacteria, and the DNA is a human sequence; histones are among the most conserved of all proteins, so a human nucleosome looks the same. At 1.9 Å this is one of the most detailed views of a nucleosome there is.",
+      "lookFor": [
+        "The DNA goes around the outside, about one and two-thirds left-handed turns. It never passes through the middle.",
+        "There are two copies each of H2A, H2B, H3 and H4. H3 and H4 sit at the top, beside the middle of the DNA; the two H2A–H2B pairs sit below.",
+        "The histones touch the DNA where its backbone faces inward, about every ten base pairs, and they grip the backbone, not the bases. That is why any DNA sequence can be wrapped.",
+        "The thin strands reaching out past the DNA are the histone tails. Their lysines are where acetyl and methyl groups are added to mark chromatin as open or closed."
+      ],
+      "chains": [
+        {
+          "ids": [
+            "A",
+            "E"
+          ],
+          "label": "Histone H3",
+          "color": "#6fa8ff"
+        },
+        {
+          "ids": [
+            "B",
+            "F"
+          ],
+          "label": "Histone H4",
+          "color": "#7be0a4"
+        },
+        {
+          "ids": [
+            "C",
+            "G"
+          ],
+          "label": "Histone H2A",
+          "color": "#ffd166"
+        },
+        {
+          "ids": [
+            "D",
+            "H"
+          ],
+          "label": "Histone H2B",
+          "color": "#ff8f6b"
+        },
+        {
+          "ids": [
+            "I",
+            "J"
+          ],
+          "label": "DNA",
+          "color": "#c7cbe0"
+        }
+      ],
+      "ligands": [],
+      "verified": false,
+      "view": [
+        0,
+        0,
+        0
+      ]
     }
   ]
 }

@@ -21,11 +21,13 @@ const REVIEW_WIDTH = 572
 const VIEW_CAMERA: Record<Exclude<ViewId, 'cell'>, Vec3> = {
   em: [17, 15, 25],
   cycle: [0, 24, 19],
+  chromatin: [0, 5, 32.6],
   mitosis: [0, 7, 30],
   lobule: [0, 41, 24],
   scales: [15, 11, 27.3],
 }
-const SCALES_DISTANCE = new Vector3(...VIEW_CAMERA.scales).length()
+// Views in which the wheel zooms the world itself, so the camera keeps its distance.
+const WORLD_ZOOM: ViewId[] = ['scales', 'chromatin']
 // A bottom panel never squeezes the subject into less than this fraction of the view's height.
 const MIN_FREE_HEIGHT = 0.35
 
@@ -87,13 +89,13 @@ export function CameraRig() {
     void rig.setFocalOffset(-shift * unitsPerPixel, lift * unitsPerPixel, 0, true)
   }, [focus, view, sidebarOpen, reviewing, panelOpen, height, bottomInset, fitDistance, free])
 
+  const pinned = view !== 'cell' && WORLD_ZOOM.includes(view) ? new Vector3(...VIEW_CAMERA[view]).length() : undefined
   return (
     <CameraControls
       ref={controls}
       makeDefault
-      // In the powers-of-ten view the wheel zooms the world itself, so the camera keeps its distance.
-      minDistance={view === 'scales' ? SCALES_DISTANCE : 1}
-      maxDistance={view === 'scales' ? SCALES_DISTANCE : view === 'cell' ? 70 : 110}
+      minDistance={pinned ?? 1}
+      maxDistance={pinned ?? (view === 'cell' ? 70 : 110)}
       smoothTime={0.45}
     />
   )

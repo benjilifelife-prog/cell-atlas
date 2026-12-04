@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { formatLength, NARROWEST, nearestStop, roundLength, scales, WIDEST } from '../../data/scales'
-import { CAMERA_FOV } from '../../scene/cellLayout'
-import { fieldOfView, scalesClock, VIEW_UNITS } from '../../scene/views/ScalesScene'
+import { formatLength, NARROWEST, nearestStop, scales, WIDEST } from '../../data/scales'
+import { fieldOfView, scalesClock } from '../../scene/views/ScalesScene'
+import { ScaleBar } from './ScaleBar'
 import { SceneLabel } from './SceneLabel'
 
 // Each label is shown while the field of view (in nanometres) is within its range.
@@ -21,8 +21,6 @@ const LABEL_RANGES: Record<string, [number, number]> = {
   phosphates: [0, 8],
   magnesium: [0, 8],
 }
-// Distance from the camera to the centre of the scene, in scene units.
-const CAMERA_DISTANCE = 33
 
 /** Controls and commentary for the zoom from a whole cell to one molecule, with a scale bar. */
 export function ScalesPanel() {
@@ -35,10 +33,6 @@ export function ScalesPanel() {
 
   const width = fieldOfView()
   const stop = nearestStop(Math.exp(scalesClock.target))
-  // How many nanometres one pixel covers at the centre of the view.
-  const unitsPerPixel = (2 * CAMERA_DISTANCE * Math.tan((CAMERA_FOV * Math.PI) / 360)) / window.innerHeight
-  const nmPerPixel = (unitsPerPixel * width) / VIEW_UNITS
-  const bar = roundLength(nmPerPixel * 160)
 
   return (
     <>
@@ -53,10 +47,7 @@ export function ScalesPanel() {
             ),
         )}
       </div>
-      <div className="scale-bar" aria-label={`Scale bar: ${formatLength(bar)}`}>
-        <span style={{ width: bar / nmPerPixel }} />
-        {formatLength(bar)}
-      </div>
+      <ScaleBar fieldNm={width} />
       <section className="view-panel" aria-label="Powers of ten">
         <h2>{stop.name}</h2>
         <p className="study-kind">{stop.size}</p>
