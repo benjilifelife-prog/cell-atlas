@@ -2,3 +2,6 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# Course lecture files: the professor's material, kept on this computer only.
+lectures/
