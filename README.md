@@ -1,6 +1,6 @@
 # Cell Atlas
 
-An interactive 3D atlas of a human liver cell (hepatocyte) and 105 of the reactions that
+An interactive 3D atlas of a human liver cell (hepatocyte) and 121 of the reactions that
 keep it alive. Click an organelle to fly inside it, see which reactions happen in which
 compartment, and open any reaction for its equation, enzyme, regulators and a short
 explanation. Then experiment: grow and poison microtubules, break a step and watch what
@@ -43,6 +43,9 @@ npm run build          # typecheck and build to /dist
 
 ### Study tools (the sidebar's tabs)
 
+- **Course.** A cell biology course, lecture by lecture. Each learning objective has a
+  short answer and buttons that go to the reaction, view, journey or disease in the atlas
+  that shows it, and each lecture has its own practice questions for the Quiz tab.
 - **Journeys.** Follow one molecule from stop to stop, with a line of narration at each:
   a glucose into glycogen, a fatty acid during a fast, a secreted protein from gene to
   bloodstream, and others.
@@ -91,6 +94,9 @@ drugs inside.
     published FIB-SEM volume: its true outline, its two nuclei and its 1,611
     mitochondria, with the electron micrographs themselves as a section you can move
     through the cell. It shows what the drawn model simplifies.
+  - *Cell cycle control:* the cycle as a ring that a cell travels round, with a gate at
+    each of the three transitions. Remove mitogens, damage the DNA, leave a chromosome
+    unattached, or take away Rb or p53, and see where the cell stops and why.
   - *Dividing cell:* mitosis and cytokinesis on a timeline you can play or drag, with
     what microtubules and actin are doing at each stage, and a switch that makes
     cytokinesis fail and leaves a binucleate cell.
@@ -144,6 +150,8 @@ data/                      All the biology. Nothing biological is written in com
   states.json              How the fed and fasted states change pathways and steps
   journeys.json            Guided journeys
   labs/cytoskeleton.json   The cytoskeleton lab: drugs, regulators, motors, model constants
+  course.json              Lectures: objectives, answers, links into the atlas, questions
+  cellcycle.json           The cell cycle view: phases, gates, conditions, outcomes
   mitosis.json             Stages of cell division
   lobule.json              The liver lobule and its zoned functions
   scales.json              Stops of the powers-of-ten zoom
@@ -169,7 +177,7 @@ src/
     labs/                  The cytoskeleton experiments, drawn
     reactions/             Reaction markers and the links between compartments
     structures/            Drawing a protein structure from its atoms
-    views/                 Kinesin ride, optical section, real cell, mitosis, lobule, powers of ten
+    views/                 Kinesin ride, optical section, real cell, cell cycle, mitosis, lobule, powers of ten
   ui/                      Sidebar, reaction panel, review screen, labels, toolbar, view panels
 ```
 
@@ -315,6 +323,17 @@ each reaction it targets, and in the quiz.
 
 All of these are checked by `npm run validate:data` and when the app starts.
 
+### Adding a lecture
+
+Append an entry to `lectures` in `data/course.json`: `id` (`lecture-14`), `name`,
+`number`, `summary`, `objectives`, `questions` and `verified: false`. Each objective has
+an `id`, the objective as `text`, a short `answer`, and `see`, a list of places in the
+atlas such as `{ "kind": "reaction", "id": "apc-c" }`; `kind` is `reaction`,
+`perturbation`, `journey`, `organelle`, `view` or `structure`. Each question has a
+`prompt`, four `options`, the index of the right one as `answer`, an `explanation`, and
+the `objective` it practises. Write these in your own words: lecture slides belong to
+whoever made them, and the `lectures/` folder that holds them is kept out of git.
+
 ### Adding a protein structure
 
 1. Download the entry's mmCIF file from the Protein Data Bank into its own folder:
@@ -401,6 +420,8 @@ the toolbar then shows "Performance mode", which can be clicked to switch them b
   eye; they show the right behaviour, not the right numbers. Motors are slowed fifty-fold.
 - **Microscope mode** lights up surfaces, since the model has no volumes: a confocal
   section through a mitochondrion shows a ring rather than a filled shape.
+- **Cell cycle control** follows the textbook rules for three gates and four inputs. M
+  phase is drawn wider than its true share of the cycle, and real cells have more inputs.
 - **The dividing cell** has 12 chromosomes rather than 46 and its timing is compressed.
 - **The lobule** is a tidy hexagon three cells deep with qualitative gradients.
 - **Powers of ten** shows four tubulins from a real structure (in which β-tubulin holds

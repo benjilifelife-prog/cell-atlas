@@ -5,7 +5,7 @@ import { atlas } from './loader'
 // The other ways of looking at the cell: whole views that replace it, the kinesin ride,
 // and the fluorescent stains of microscope mode.
 
-const viewId = z.enum(['cell', 'em', 'mitosis', 'lobule', 'scales'])
+const viewId = z.enum(['cell', 'em', 'cycle', 'mitosis', 'lobule', 'scales'])
 const schema = z.strictObject({
   views: z.array(z.strictObject({ id: viewId, name: z.string(), description: z.string() })),
   ride: z.strictObject({

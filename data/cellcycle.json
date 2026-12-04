@@ -1,0 +1,164 @@
+{
+  "note": "The durations are typical of a human cell dividing once a day in culture, and M phase is drawn about three times wider than its one hour so that its gate can be seen. Most hepatocytes in a healthy adult liver are resting in G0 and divide rarely. The rules behind the gates are the textbook scheme; real cells have more inputs and more back-up routes.",
+  "phases": [
+    {
+      "id": "g1",
+      "name": "G1",
+      "hours": 11,
+      "color": "#5ec8ff",
+      "description": "The cell grows and reads its surroundings. Near the end of G1 it decides whether to commit to another cycle.",
+      "drawn": 10
+    },
+    {
+      "id": "s",
+      "name": "S",
+      "hours": 8,
+      "color": "#ff9a6b",
+      "description": "The DNA is copied, once and only once, and the centrosome is duplicated.",
+      "drawn": 7
+    },
+    {
+      "id": "g2",
+      "name": "G2",
+      "hours": 4,
+      "color": "#b58cff",
+      "description": "The cell goes on growing and checks that its DNA is fully copied and undamaged before dividing.",
+      "drawn": 4
+    },
+    {
+      "id": "m",
+      "name": "M",
+      "hours": 1,
+      "color": "#b8e986",
+      "description": "Mitosis and cytokinesis: the chromosomes are separated and the cell is cut in two.",
+      "drawn": 3
+    }
+  ],
+  "g0": {
+    "name": "G0",
+    "description": "A resting state outside the cycle. The cell is neither dividing nor preparing to. It can last days, years or a lifetime, and for many cells, hepatocytes among them, it can be reversed by mitogens."
+  },
+  "transitions": [
+    {
+      "id": "start",
+      "name": "Restriction point",
+      "short": "G1/S",
+      "phase": "g1",
+      "at": 0.88,
+      "asks": "Are mitogens present? Is the DNA undamaged?",
+      "driver": "G1/S-Cdk",
+      "reactionId": "cyclin-e-cdk2",
+      "description": "Commitment to the cycle. Once past it the cell will finish the cycle even if mitogens are removed."
+    },
+    {
+      "id": "g2m",
+      "name": "G2/M transition",
+      "short": "G2/M",
+      "phase": "g2",
+      "at": 1,
+      "asks": "Is all the DNA copied? Is it undamaged?",
+      "driver": "M-Cdk",
+      "reactionId": "cyclin-b-cdk1",
+      "description": "Commitment to mitosis. The stockpile of M-Cdk is switched on all at once."
+    },
+    {
+      "id": "spindle",
+      "name": "Metaphase-to-anaphase transition",
+      "short": "Meta/Ana",
+      "phase": "m",
+      "at": 0.5,
+      "asks": "Is every chromosome attached to the spindle?",
+      "driver": "APC/C",
+      "reactionId": "apc-c",
+      "description": "Commitment to separating the chromosomes. It is triggered by destroying proteins, so it cannot be reversed."
+    }
+  ],
+  "cyclins": [
+    {
+      "id": "g1",
+      "name": "G1-cyclin (cyclin D)",
+      "partner": "Cdk4/6",
+      "color": "#ffd84d",
+      "note": "Follows mitogens, not the cycle."
+    },
+    {
+      "id": "g1s",
+      "name": "G1/S-cyclin (cyclin E)",
+      "partner": "Cdk2",
+      "color": "#5ec8ff",
+      "note": "Rises late in G1 and falls in S phase."
+    },
+    {
+      "id": "s",
+      "name": "S-cyclin (cyclin A)",
+      "partner": "Cdk2, then Cdk1",
+      "color": "#ff9a6b",
+      "note": "Stays high from S phase until early mitosis."
+    },
+    {
+      "id": "m",
+      "name": "M-cyclin (cyclin B)",
+      "partner": "Cdk1",
+      "color": "#b8e986",
+      "note": "Builds up through G2 and is destroyed at anaphase."
+    }
+  ],
+  "conditions": [
+    {
+      "id": "mitogens",
+      "name": "Mitogens present",
+      "default": true,
+      "description": "Signals from other cells that tell this one to divide. They act by raising G1-cyclin."
+    },
+    {
+      "id": "damage",
+      "name": "DNA damage",
+      "default": false,
+      "description": "For example, breaks caused by X-rays."
+    },
+    {
+      "id": "unreplicated",
+      "name": "Replication stalled",
+      "default": false,
+      "description": "DNA synthesis is blocked, so some DNA stays uncopied."
+    },
+    {
+      "id": "unattached",
+      "name": "A chromosome not attached to the spindle",
+      "default": false,
+      "description": "What drugs such as nocodazole and paclitaxel cause, by disturbing the spindle's microtubules."
+    }
+  ],
+  "lesions": [
+    {
+      "id": "rb",
+      "name": "Rb lost",
+      "description": "No Rb protein to hold E2F back.",
+      "perturbationId": "retinoblastoma"
+    },
+    {
+      "id": "p53",
+      "name": "p53 lost",
+      "description": "DNA damage can no longer raise p21.",
+      "perturbationId": "li-fraumeni"
+    },
+    {
+      "id": "cdk46",
+      "name": "Palbociclib added",
+      "description": "A drug that inhibits Cdk4 and Cdk6.",
+      "perturbationId": "palbociclib"
+    }
+  ],
+  "outcomes": {
+    "cycling": "The cell is moving through the cycle. Every gate ahead will open if its conditions are met when the cell reaches it.",
+    "g0": "With no mitogens there is no G1-cyclin, Rb stays unphosphorylated and holds E2F, and G1/S-Cdk is never switched on. The cell leaves the cycle for G0. Restore mitogens to bring it back.",
+    "committed": "The cell passed the restriction point before the mitogens were removed, so it finishes this cycle. It will stop in the next G1.",
+    "inhibitor": "Palbociclib keeps G1-Cdk off, so Rb is not phosphorylated and E2F is not released. The cell stops in G1 even though mitogens are present.",
+    "rb-bypass": "Without Rb, E2F is free whatever G1-Cdk does. The cell passes the restriction point without mitogens, and a Cdk4/6 inhibitor cannot stop it.",
+    "damage-g1": "ATM and Chk2 stabilise p53, p53 switches on p21, and p21 inactivates G1/S-Cdk and S-Cdk. The cell waits in G1 and does not copy its damaged DNA.",
+    "damage-ignored": "With no p53 there is no p21, so nothing stops G1/S-Cdk. The cell enters S phase and copies damaged DNA, turning damage into permanent mutations. This is how losing p53 lets cancers evolve.",
+    "damage-g2": "Chk1 and Chk2 inactivate Cdc25, so M-Cdk keeps the inhibitory phosphate that Wee1 put on it. The cell waits in G2. This route does not need p53.",
+    "unreplicated": "Stalled replication forks activate ATR and Chk1, which inactivate Cdc25. M-Cdk stays off and the cell does not enter mitosis with half-copied chromosomes.",
+    "unattached": "An unattached kinetochore produces an inhibitor (the mitotic checkpoint complex) that keeps Cdc20 from activating the APC/C. Securin and M-cyclin survive, cohesin stays intact and the cell waits in metaphase."
+  }
+}

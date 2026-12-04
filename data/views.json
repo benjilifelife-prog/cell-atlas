@@ -11,6 +11,11 @@
       "description": "One hepatocyte from a mouse liver, reconstructed from electron micrographs, with the micrographs themselves."
     },
     {
+      "id": "cycle",
+      "name": "Cell cycle control",
+      "description": "The cell cycle as a ring with three gates. Change the conditions and see where the cell stops, and why."
+    },
+    {
       "id": "mitosis",
       "name": "Dividing cell",
       "description": "Mitosis and cytokinesis: how microtubules and actin pull one cell into two."

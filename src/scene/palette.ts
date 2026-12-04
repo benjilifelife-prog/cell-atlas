@@ -65,6 +65,8 @@ const pathwayPalette: Record<string, string> = {
   'insulin-signalling': '#ffa8a8',
   'rrna-synthesis': '#9ad1ff',
   'cytoskeleton-dynamics': '#d0b3ff',
+  'cell-cycle-control': '#ffb3c7',
+  'dna-damage-response': '#ff8fa3',
 }
 
 /** Colour used for a pathway's reaction markers and links. */

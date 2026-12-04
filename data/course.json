@@ -1,0 +1,437 @@
+{
+  "course": "Biology 110: Cell Biology",
+  "note": "Written from the topics and learning objectives of each lecture, in the atlas's own words. The lecture slides themselves are not part of this project.",
+  "lectures": [
+    {
+      "id": "lecture-13",
+      "name": "Cell division",
+      "number": 13,
+      "summary": "The cell cycle and how it is controlled: its four phases, the cyclin-dependent kinases that drive it, the three transitions where the cell decides whether to go on, and the signals from outside and from damaged DNA that feed into those decisions.",
+      "objectives": [
+        {
+          "id": "13-phases",
+          "text": "Say what each phase of the cell cycle is for.",
+          "answer": "G1: the cell grows and decides whether to divide. S: the DNA is copied and the centrosome duplicated. G2: more growth, and a check that the DNA is fully copied and undamaged. M: mitosis and cytokinesis. G1, S and G2 together are interphase. A cell that is not going to divide leaves G1 for G0, a resting state that may last days, years or for good. Late in G1 is the restriction point: once past it, the cell finishes the cycle even if the signals to divide are removed.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "cycle"
+            }
+          ]
+        },
+        {
+          "id": "13-mitosis",
+          "text": "Draw the stages of mitosis and say what happens in each.",
+          "answer": "Prophase: chromosomes condense into pairs of sister chromatids and the centrosomes move apart. Prometaphase: the nuclear envelope breaks down and spindle microtubules attach to kinetochores. Metaphase: every chromosome is lined up on the equator. Anaphase: the sisters separate and move to opposite poles. Telophase: the spindle is dismantled and nuclear envelopes re-form. Cytokinesis: the cell is cut in two.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "journey",
+              "id": "into-and-out-of-mitosis"
+            }
+          ]
+        },
+        {
+          "id": "13-control",
+          "text": "Explain how the cell cycle is controlled, and at which points the controls act.",
+          "answer": "The control system is a series of biochemical switches built around cyclin-dependent kinases (Cdks). Cdk levels are constant; each is active only while its cyclin is present, and cyclins are made and destroyed in turn. The switches are all-or-nothing and irreversible, with back-up mechanisms. There are three major transitions: G1/S (commit to the cycle and to copying DNA), G2/M (commit to mitosis) and metaphase-to-anaphase (commit to separating the chromosomes). There are four classes of cyclin: G1, G1/S, S and M.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "cycle"
+            },
+            {
+              "kind": "reaction",
+              "id": "cyclin-e-cdk2"
+            },
+            {
+              "kind": "reaction",
+              "id": "cyclin-b-cdk1"
+            },
+            {
+              "kind": "reaction",
+              "id": "apc-c"
+            }
+          ]
+        },
+        {
+          "id": "13-cak-cki",
+          "text": "Explain how CAK and CKIs change Cdk activity.",
+          "answer": "Binding a cyclin only partly activates a Cdk. Cdk-activating kinase (CAK) adds a phosphate to a threonine in the T-loop, which gives full activity. Two things can then switch the complex off. Cdk inhibitor proteins (CKIs) such as p27, p21 and p16 bind cyclin–Cdk complexes and inactivate them; they act mainly on the Cdks of G1 and S phase. Inhibitory phosphorylation by Wee1, removed by Cdc25, is the main control on M-Cdk.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "cdk-activating-kinase"
+            },
+            {
+              "kind": "reaction",
+              "id": "cyclin-e-cdk2"
+            },
+            {
+              "kind": "reaction",
+              "id": "wee1-kinase"
+            },
+            {
+              "kind": "reaction",
+              "id": "cdc25-phosphatase"
+            }
+          ]
+        },
+        {
+          "id": "13-proteolysis",
+          "text": "Describe how protein destruction triggers the metaphase-to-anaphase transition.",
+          "answer": "The anaphase-promoting complex (APC/C) is a ubiquitin ligase. Once every kinetochore is attached, its activator Cdc20 switches it on. It attaches ubiquitin chains to securin and to the S- and M-cyclins, and the proteasome destroys them. Without securin, separase is free to cut the cohesin holding sister chromatids together, so they separate. Without cyclins, the Cdks switch off and the cell can leave mitosis. A second ubiquitin ligase, SCF, works earlier in the cycle: it destroys CKIs such as p27 once they have been phosphorylated.",
+          "see": [
+            {
+              "kind": "journey",
+              "id": "into-and-out-of-mitosis"
+            },
+            {
+              "kind": "reaction",
+              "id": "apc-c"
+            },
+            {
+              "kind": "reaction",
+              "id": "separase"
+            },
+            {
+              "kind": "reaction",
+              "id": "proteasome"
+            },
+            {
+              "kind": "perturbation",
+              "id": "paclitaxel"
+            }
+          ]
+        },
+        {
+          "id": "13-signals",
+          "text": "Define the three kinds of signal that control cell growth, division and survival.",
+          "answer": "Mitogens stimulate cell division, mainly by setting off a wave of G1/S-Cdk activity. Growth factors stimulate cell growth, by raising protein synthesis and slowing protein breakdown. Survival factors keep the cell alive by suppressing apoptosis. One signal protein can do more than one of these jobs.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "mitogen-receptor"
+            },
+            {
+              "kind": "reaction",
+              "id": "mtorc1"
+            },
+            {
+              "kind": "reaction",
+              "id": "akt"
+            }
+          ]
+        },
+        {
+          "id": "13-mitogens",
+          "text": "Explain how mitogens switch on G1-Cdk and G1/S-Cdk.",
+          "answer": "A mitogen binds its receptor, which activates Ras and then a MAP kinase cascade. MAP kinase switches on early genes, including Myc, and Myc raises cyclin D. Cyclin D–Cdk4 (G1-Cdk) phosphorylates Rb, which releases the transcription regulator E2F. E2F switches on the genes for cyclin E and cyclin A, and for E2F itself. Cyclin E–Cdk2 (G1/S-Cdk) phosphorylates Rb further, releasing still more E2F. These positive feedback loops make the decision sharp and irreversible.",
+          "see": [
+            {
+              "kind": "journey",
+              "id": "mitogen-to-s-phase"
+            },
+            {
+              "kind": "perturbation",
+              "id": "retinoblastoma"
+            },
+            {
+              "kind": "perturbation",
+              "id": "palbociclib"
+            }
+          ]
+        },
+        {
+          "id": "13-damage",
+          "text": "Describe the steps of the DNA damage response.",
+          "answer": "Damage activates the kinases ATM and ATR, which activate the checkpoint kinases Chk2 and Chk1. In undamaged cells Mdm2 keeps p53 scarce by marking it for destruction. ATM and the Chk kinases phosphorylate p53, Mdm2 lets go, and p53 becomes stable and active. p53 switches on the gene for p21, a CKI, which binds and inactivates G1/S-Cdk and S-Cdk, so the cell stops in G1. The Chk kinases also inactivate Cdc25, which stops a cell in G2 from entering mitosis.",
+          "see": [
+            {
+              "kind": "journey",
+              "id": "dna-damage-arrest"
+            },
+            {
+              "kind": "perturbation",
+              "id": "li-fraumeni"
+            },
+            {
+              "kind": "perturbation",
+              "id": "ataxia-telangiectasia"
+            },
+            {
+              "kind": "view",
+              "id": "cycle"
+            }
+          ]
+        },
+        {
+          "id": "13-tor",
+          "text": "Describe how TOR is activated and how that leads to more ribosomes.",
+          "answer": "A growth factor activates its receptor, which activates PI 3-kinase; PI 3-kinase makes PIP₃ in the membrane, and the signal passes through Akt to TOR. TOR also needs amino acids to be plentiful. Active TOR phosphorylates S6 kinase, which phosphorylates ribosomal protein S6, and 4E-BP, which then releases the initiation factor eIF4E. It also activates transcription regulators for ribosomal components. Together these raise protein synthesis and the production of ribosomes, so the cell grows.",
+          "see": [
+            {
+              "kind": "reaction",
+              "id": "mtorc1"
+            },
+            {
+              "kind": "reaction",
+              "id": "pi3-kinase"
+            },
+            {
+              "kind": "reaction",
+              "id": "akt"
+            },
+            {
+              "kind": "reaction",
+              "id": "rna-polymerase-i"
+            },
+            {
+              "kind": "perturbation",
+              "id": "rapamycin"
+            }
+          ]
+        },
+        {
+          "id": "13-organelles",
+          "text": "Say what happens to organelles when a cell divides.",
+          "answer": "Organelles cannot be made from nothing, so each daughter must inherit some of each. The endoplasmic reticulum stays a continuous network through mitosis and gathers around the spindle poles and the edge of the cell, which shares it between the two daughters. The Golgi breaks into small vesicles and re-forms afterwards, and mitochondria fragment so that each daughter receives many.",
+          "see": [
+            {
+              "kind": "view",
+              "id": "mitosis"
+            },
+            {
+              "kind": "organelle",
+              "id": "rough-er"
+            },
+            {
+              "kind": "organelle",
+              "id": "golgi"
+            }
+          ]
+        },
+        {
+          "id": "13-broken-chromosome",
+          "text": "Think through what goes wrong for a cell that enters division with a broken chromosome.",
+          "answer": "A piece that has broken off without a centromere has no kinetochore, so the spindle cannot attach to it and it may be left behind when the sisters separate, ending up outside both daughter nuclei. The broken ends also count as DNA damage, so the cell should have stopped at G1/S or G2/M to repair them; entering mitosis means a checkpoint failed or was overridden. Lost or misjoined pieces change gene dosage in the daughters.",
+          "see": [
+            {
+              "kind": "journey",
+              "id": "dna-damage-arrest"
+            },
+            {
+              "kind": "view",
+              "id": "cycle"
+            },
+            {
+              "kind": "view",
+              "id": "mitosis"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "13-q1",
+          "objective": "13-phases",
+          "prompt": "In which phase is the centrosome duplicated?",
+          "options": [
+            "G1",
+            "S",
+            "G2",
+            "M"
+          ],
+          "answer": 1,
+          "explanation": "DNA and the centrosome are both copied in S phase, so that the cell enters mitosis with two of each."
+        },
+        {
+          "id": "13-q2",
+          "objective": "13-phases",
+          "prompt": "A cell passes the restriction point and the mitogens are then removed. What does it do?",
+          "options": [
+            "Returns to G0 at once",
+            "Stops wherever it is in the cycle",
+            "Finishes the cycle and then stops in G1",
+            "Enters apoptosis"
+          ],
+          "answer": 2,
+          "explanation": "The restriction point is a commitment. After it the cell no longer needs mitogens to complete that cycle."
+        },
+        {
+          "id": "13-q3",
+          "objective": "13-control",
+          "prompt": "Through the cell cycle, which stays roughly constant and which rises and falls?",
+          "options": [
+            "Cdks and cyclins both rise and fall",
+            "Cdks stay constant; cyclins rise and fall",
+            "Cyclins stay constant; Cdks rise and fall",
+            "Both stay constant; only phosphorylation changes"
+          ],
+          "answer": 1,
+          "explanation": "Cdk concentrations do not change. Each Cdk is active only while its cyclin partner is present, and cyclins are made and destroyed in each cycle."
+        },
+        {
+          "id": "13-q4",
+          "objective": "13-control",
+          "prompt": "Which is not one of the three major regulatory transitions of the cell cycle?",
+          "options": [
+            "G1/S",
+            "S/G2",
+            "G2/M",
+            "Metaphase to anaphase"
+          ],
+          "answer": 1,
+          "explanation": "The three are G1/S, G2/M and metaphase-to-anaphase."
+        },
+        {
+          "id": "13-q5",
+          "objective": "13-cak-cki",
+          "prompt": "What does Cdk-activating kinase (CAK) do?",
+          "options": [
+            "Adds an inhibitory phosphate to Cdk1",
+            "Adds the activating phosphate a cyclin–Cdk needs for full activity",
+            "Marks cyclins for destruction",
+            "Binds and blocks G1/S-Cdk"
+          ],
+          "answer": 1,
+          "explanation": "Cyclin binding only partly activates a Cdk. CAK phosphorylates a threonine in the T-loop, which completes activation."
+        },
+        {
+          "id": "13-q6",
+          "objective": "13-cak-cki",
+          "prompt": "Which pair controls M-Cdk by adding and removing an inhibitory phosphate?",
+          "options": [
+            "CAK and p27",
+            "Wee1 and Cdc25",
+            "APC/C and SCF",
+            "ATM and Chk2"
+          ],
+          "answer": 1,
+          "explanation": "Wee1 adds the inhibitory phosphate and Cdc25 removes it. CKIs such as p27 act mainly on the G1 and S phase Cdks."
+        },
+        {
+          "id": "13-q7",
+          "objective": "13-proteolysis",
+          "prompt": "What does the APC/C have destroyed in order to let sister chromatids separate?",
+          "options": [
+            "Cohesin",
+            "Separase",
+            "Securin",
+            "Wee1"
+          ],
+          "answer": 2,
+          "explanation": "Securin holds separase inactive. Once securin is destroyed, separase cuts cohesin. The APC/C never touches cohesin itself."
+        },
+        {
+          "id": "13-q8",
+          "objective": "13-proteolysis",
+          "prompt": "What kind of enzyme is the APC/C?",
+          "options": [
+            "A protein kinase",
+            "A protease",
+            "A ubiquitin ligase",
+            "A phosphatase"
+          ],
+          "answer": 2,
+          "explanation": "It attaches chains of ubiquitin to its targets; the proteasome does the actual destroying."
+        },
+        {
+          "id": "13-q9",
+          "objective": "13-signals",
+          "prompt": "Which kind of signal acts mainly by suppressing apoptosis?",
+          "options": [
+            "Mitogens",
+            "Growth factors",
+            "Survival factors",
+            "Cdk inhibitors"
+          ],
+          "answer": 2,
+          "explanation": "Mitogens drive division, growth factors drive growth in size, and survival factors keep the cell from killing itself."
+        },
+        {
+          "id": "13-q10",
+          "objective": "13-mitogens",
+          "prompt": "In a resting cell, what holds E2F inactive?",
+          "options": [
+            "Cyclin D",
+            "Rb",
+            "p53",
+            "Myc"
+          ],
+          "answer": 1,
+          "explanation": "Unphosphorylated Rb binds E2F. G1-Cdk and then G1/S-Cdk phosphorylate Rb, which releases it."
+        },
+        {
+          "id": "13-q11",
+          "objective": "13-mitogens",
+          "prompt": "Put these in order after a mitogen binds: (1) Rb is phosphorylated, (2) Ras is activated, (3) cyclin D rises, (4) E2F is released.",
+          "options": [
+            "2, 3, 1, 4",
+            "3, 2, 1, 4",
+            "2, 1, 3, 4",
+            "1, 2, 3, 4"
+          ],
+          "answer": 0,
+          "explanation": "Ras, then MAP kinase and Myc, then cyclin D; G1-Cdk then phosphorylates Rb, which lets go of E2F."
+        },
+        {
+          "id": "13-q12",
+          "objective": "13-damage",
+          "prompt": "In an undamaged cell, why is there so little p53?",
+          "options": [
+            "Its gene is switched off",
+            "Mdm2 marks it for destruction as fast as it is made",
+            "p21 inhibits it",
+            "It is exported from the cell"
+          ],
+          "answer": 1,
+          "explanation": "p53 is made continuously and destroyed almost at once. Damage stabilises it by stopping Mdm2 from binding."
+        },
+        {
+          "id": "13-q13",
+          "objective": "13-damage",
+          "prompt": "How does p21 stop the cell cycle?",
+          "options": [
+            "It destroys cyclins",
+            "It binds and inactivates G1/S-Cdk and S-Cdk",
+            "It dephosphorylates Rb",
+            "It blocks the mitogen receptor"
+          ],
+          "answer": 1,
+          "explanation": "p21 is a Cdk inhibitor protein. By inactivating the Cdks that start S phase it holds a damaged cell in G1."
+        },
+        {
+          "id": "13-q14",
+          "objective": "13-tor",
+          "prompt": "TOR raises protein synthesis partly by phosphorylating 4E-BP. What does that achieve?",
+          "options": [
+            "It activates the ribosomal protein S6",
+            "It releases eIF4E so that translation can start",
+            "It destroys 4E-BP in the proteasome",
+            "It activates PI 3-kinase"
+          ],
+          "answer": 1,
+          "explanation": "4E-BP holds the cap-binding initiation factor eIF4E. Phosphorylated 4E-BP lets go, and initiation speeds up. S6 is reached by the other branch, through S6 kinase."
+        },
+        {
+          "id": "13-q15",
+          "objective": "13-organelles",
+          "prompt": "Where does the endoplasmic reticulum gather during mitosis?",
+          "options": [
+            "It dissolves completely",
+            "Around the spindle poles and the cell edge",
+            "Inside the daughter nuclei",
+            "At the cleavage furrow only"
+          ],
+          "answer": 1,
+          "explanation": "Gathering around both poles and the periphery means each daughter cell inherits part of the network."
+        }
+      ],
+      "verified": false
+    }
+  ]
+}

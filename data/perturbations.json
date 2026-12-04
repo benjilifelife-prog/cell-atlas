@@ -1524,5 +1524,235 @@
     ],
     "depleted": [],
     "verified": false
+  },
+  {
+    "id": "paclitaxel",
+    "name": "Paclitaxel (Taxol)",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "tubulin-gtp-hydrolysis",
+        "effect": "disrupts"
+      }
+    ],
+    "mechanism": "Paclitaxel binds β-tubulin inside the microtubule and holds the lattice together, so microtubules can grow but can no longer shrink.",
+    "cascade": [
+      {
+        "reactionId": "tubulin-gtp-hydrolysis",
+        "text": "Microtubules lose their dynamic instability. Try it in the microtubule experiment here."
+      },
+      {
+        "organelle": "centrosome",
+        "text": "A spindle forms, but its microtubules cannot shorten and lengthen, so chromosomes are not brought under proper tension between the two poles."
+      },
+      {
+        "reactionId": "apc-c",
+        "text": "The spindle assembly checkpoint is never satisfied. It keeps the APC/C switched off, and the cell stays in metaphase."
+      },
+      {
+        "organelle": "cytosol",
+        "text": "After hours held in mitosis the cell dies, or slips out without dividing. Cells that divide often are hit hardest, which is why the drug is used against cancers."
+      }
+    ],
+    "accumulates": [
+      "Cells arrested in mitosis"
+    ],
+    "depleted": [],
+    "note": "Used in chemotherapy for breast, ovarian and lung cancers. Its side effects fall on other dividing cells, and on nerves, whose long axons depend on microtubules.",
+    "verified": false
+  },
+  {
+    "id": "palbociclib",
+    "name": "Palbociclib",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "cyclin-d-cdk4",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Palbociclib occupies the ATP site of Cdk4 and Cdk6, so the G1-Cdk cannot phosphorylate Rb.",
+    "cascade": [
+      {
+        "reactionId": "cyclin-d-cdk4",
+        "text": "Rb stays unphosphorylated and keeps hold of E2F, even when mitogens are present."
+      },
+      {
+        "reactionId": "cyclin-e-cdk2",
+        "text": "Without free E2F, cyclin E is not made and G1/S-Cdk is never switched on."
+      },
+      {
+        "organelle": "nucleus",
+        "text": "The cell cannot pass the restriction point. It stops in G1 with its DNA uncopied."
+      }
+    ],
+    "accumulates": [
+      "Cells arrested in G1"
+    ],
+    "depleted": [
+      "Free E2F",
+      "Cyclin E"
+    ],
+    "note": "Used with hormone therapy for some breast cancers. It works only in tumours that still have Rb: a tumour that has lost Rb no longer needs G1-Cdk.",
+    "verified": false
+  },
+  {
+    "id": "rapamycin",
+    "name": "Rapamycin (sirolimus)",
+    "kind": "drug",
+    "targets": [
+      {
+        "reactionId": "mtorc1",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "Rapamycin binds a small protein, FKBP12, and the pair then binds mTOR and blocks mTOR complex 1.",
+    "cascade": [
+      {
+        "reactionId": "mtorc1",
+        "text": "S6 kinase and 4E-BP are no longer phosphorylated, whatever growth factors and amino acids are present."
+      },
+      {
+        "reactionId": "translation-initiation",
+        "text": "4E-BP keeps hold of the cap-binding factor eIF4E, and initiation of protein synthesis slows."
+      },
+      {
+        "reactionId": "rna-polymerase-i",
+        "text": "Fewer new ribosomes are made."
+      },
+      {
+        "organelle": "lysosome",
+        "text": "With mTOR complex 1 off, the cell behaves as if starved and turns up autophagy."
+      }
+    ],
+    "accumulates": [],
+    "depleted": [
+      "Protein synthesis",
+      "New ribosomes"
+    ],
+    "note": "Given to transplant patients to prevent rejection: lymphocytes must grow before they can multiply. Its relatives are used against some cancers.",
+    "verified": false
+  },
+  {
+    "id": "li-fraumeni",
+    "name": "Li–Fraumeni syndrome",
+    "kind": "disease",
+    "gene": "TP53",
+    "inheritance": "Autosomal dominant",
+    "omimId": 151623,
+    "targets": [
+      {
+        "reactionId": "p53-p21-transcription",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "One copy of the p53 gene is defective from birth. A cell that loses the remaining copy has no working p53.",
+    "cascade": [
+      {
+        "reactionId": "p53-p21-transcription",
+        "text": "DNA damage no longer leads to p21 being made."
+      },
+      {
+        "reactionId": "cyclin-e-cdk2",
+        "text": "G1/S-Cdk is not inhibited, so a damaged cell goes on into S phase."
+      },
+      {
+        "reactionId": "dna-polymerase-epsilon",
+        "text": "Damaged DNA is copied, and the damage becomes permanent mutations in both daughter cells."
+      },
+      {
+        "organelle": "nucleus",
+        "text": "The cell also fails to destroy itself when damage is severe. Mutations accumulate, and cancers arise early in life and in many tissues."
+      }
+    ],
+    "accumulates": [
+      "Mutations",
+      "Cells dividing with damaged DNA"
+    ],
+    "depleted": [
+      "p21 after DNA damage"
+    ],
+    "note": "p53 is also the gene most often mutated in cancers that are not inherited.",
+    "verified": false
+  },
+  {
+    "id": "retinoblastoma",
+    "name": "Hereditary retinoblastoma",
+    "kind": "disease",
+    "gene": "RB1",
+    "inheritance": "Autosomal dominant",
+    "omimId": 180200,
+    "targets": [
+      {
+        "reactionId": "cyclin-d-cdk4",
+        "effect": "disrupts"
+      }
+    ],
+    "mechanism": "One copy of the RB1 gene is defective from birth. A cell of the developing retina that loses the other copy has no Rb protein.",
+    "cascade": [
+      {
+        "reactionId": "cyclin-d-cdk4",
+        "text": "There is no Rb for G1-Cdk to phosphorylate, and nothing holding E2F back. This step, and the mitogens that drive it, are no longer needed."
+      },
+      {
+        "reactionId": "cyclin-e-cdk2",
+        "text": "E2F is free all the time, cyclin E is made, and the cell passes the restriction point without being told to."
+      },
+      {
+        "organelle": "nucleus",
+        "text": "The cell divides without mitogens. In the retina of a young child this produces tumours, usually in both eyes."
+      }
+    ],
+    "accumulates": [
+      "Free E2F",
+      "Cyclin E"
+    ],
+    "depleted": [
+      "Rb protein"
+    ],
+    "note": "The first tumour suppressor gene to be identified. Both copies must be lost in the same cell, which is why inheriting one faulty copy makes tumours far more likely.",
+    "verified": false
+  },
+  {
+    "id": "ataxia-telangiectasia",
+    "name": "Ataxia telangiectasia",
+    "kind": "disease",
+    "gene": "ATM",
+    "inheritance": "Autosomal recessive",
+    "omimId": 208900,
+    "targets": [
+      {
+        "reactionId": "atm-kinase",
+        "effect": "blocks"
+      }
+    ],
+    "mechanism": "ATM, the kinase that responds to breaks across both strands of DNA, is missing.",
+    "cascade": [
+      {
+        "reactionId": "atm-kinase",
+        "text": "Double-strand breaks are not signalled."
+      },
+      {
+        "reactionId": "chk2-kinase",
+        "text": "Chk2 is not activated, so Cdc25 stays active and p53 is not stabilised."
+      },
+      {
+        "reactionId": "cdc25-phosphatase",
+        "text": "A cell in G2 with broken chromosomes enters mitosis anyway."
+      },
+      {
+        "organelle": "nucleus",
+        "text": "Cells are extremely sensitive to X-rays and accumulate chromosome breaks. The results are loss of neurons in the cerebellum, weak immunity, and a high risk of leukaemia and lymphoma."
+      }
+    ],
+    "accumulates": [
+      "Unrepaired double-strand breaks"
+    ],
+    "depleted": [
+      "Active Chk2",
+      "p53 after DNA damage"
+    ],
+    "note": "Standard doses of radiotherapy can be fatal to people with this condition.",
+    "verified": false
   }
 ]

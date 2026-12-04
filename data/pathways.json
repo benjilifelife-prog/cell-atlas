@@ -272,7 +272,8 @@
       "insulin-receptor",
       "pi3-kinase",
       "pdk1",
-      "akt"
+      "akt",
+      "mtorc1"
     ]
   },
   {
@@ -286,6 +287,37 @@
       "actin-atp-hydrolysis",
       "arp23-branch-nucleation",
       "myosin-v"
+    ]
+  },
+  {
+    "id": "cell-cycle-control",
+    "name": "Cell cycle control",
+    "description": "How a signal to divide reaches the cell's control system, and how that system steps through the cycle. Cyclin-dependent kinases are switched on and off in turn by cyclins, by phosphorylation and by destruction of proteins, at three transitions: into S phase, into mitosis, and from metaphase to anaphase.",
+    "cyclic": false,
+    "steps": [
+      "mitogen-receptor",
+      "ras-gtpase",
+      "map-kinase",
+      "cyclin-d-cdk4",
+      "cdk-activating-kinase",
+      "cyclin-e-cdk2",
+      "wee1-kinase",
+      "cdc25-phosphatase",
+      "cyclin-b-cdk1",
+      "apc-c",
+      "separase"
+    ]
+  },
+  {
+    "id": "dna-damage-response",
+    "name": "DNA damage response",
+    "description": "How damaged DNA halts the cell cycle: sensor kinases at the damage pass the signal to checkpoint kinases, which block entry into mitosis directly and block entry into S phase by stabilising p53.",
+    "cyclic": false,
+    "steps": [
+      "atm-kinase",
+      "chk2-kinase",
+      "mdm2-ubiquitin-ligase",
+      "p53-p21-transcription"
     ]
   }
 ]

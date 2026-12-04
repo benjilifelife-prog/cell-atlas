@@ -300,3 +300,39 @@ Things to check:
   rough ER, sinusoid) are by eye.
 - The statement that binucleate hepatocytes arise from failed cytokinesis is general
   knowledge, not something this dataset shows.
+
+## Lecture 13: cell division (added 2026-12-03)
+
+Sixteen reactions, six perturbations, three journeys, the cell cycle view and the course
+entry were added from the topics of the lecture. As before, UniProt accessions, EC numbers
+and Rhea IDs were looked up, and everything else was written from general knowledge. All
+sixteen reactions pass the automatic comparisons on the review screen. None has a KEGG or
+Reactome ID.
+
+| Reaction | What to check |
+| --- | --- |
+| `mitogen-receptor` | The EGF receptor stands for mitogen receptors in general. The claim about liver regrowth after partial removal is general knowledge. |
+| `ras-gtpase` | KRAS stands for the three RAS genes. The equation is the switch-off step (GTP hydrolysis), so GTPase-activating proteins are listed as activators and the glycine 12 mutations as inhibitors. |
+| `map-kinase` | Raf and MEK are not separate entries. |
+| `cyclin-d-cdk4`, `cyclin-e-cdk2`, `cyclin-b-cdk1` | Each is a cyclin–Cdk pair; the Cdk is listed and the cyclin is in the note. The Rhea ID is the generic protein serine phosphorylation. S-Cdk (cyclin A–Cdk2) has no entry of its own. |
+| `cdk-activating-kinase` | The Rhea ID is the generic threonine phosphorylation, because CAK phosphorylates a threonine. |
+| `cdc25-phosphatase` | CDC25C is listed for the family, and placed in the nucleus although it shuttles to the cytoplasm. |
+| `apc-c` | ANAPC11 represents the complex and has no EC number in UniProt. Placed in the nucleus although it acts mainly in mitosis, when there is no nucleus. |
+| `separase` | UniProt lists no Rhea reaction. Placed on chromatin. |
+| `atm-kinase` | ATR and Chk1 are described in the text but have no entries. |
+| `mdm2-ubiquitin-ligase` | UniProt lists no Rhea reaction. |
+| `p53-p21-transcription` | A transcription step, not an enzyme reaction; no EC number. |
+| `mtorc1` | Added to the insulin signalling pathway as its fifth step and placed on the lysosome membrane. The TSC complex, Rheb and the Rag GTPases are in the text only. |
+
+- **Perturbations:** OMIM numbers for `li-fraumeni` (151623), `retinoblastoma` (180200)
+  and `ataxia-telangiectasia` (208900) are ones UniProt lists for the gene. Inheritance is
+  from memory for all three. `retinoblastoma` is attached to the G1-Cdk step with the
+  effect "disrupts", because Rb is that step's substrate, not an enzyme. The clinical uses
+  given for paclitaxel, palbociclib and rapamycin should be checked.
+- **`cellcycle.json`:** phase lengths (11, 8, 4 and 1 hours) are typical textbook figures.
+  The rules are deliberately simple: for example, loss of p53 leaves the G2/M arrest fully
+  intact here, which is truer of the fast route than of holding the arrest for long.
+- **`course.json`:** objectives and answers are written in the atlas's own words from the
+  lecture's topics. The answer on organelle inheritance (ER around the spindle poles and
+  cell edge, Golgi fragmenting, mitochondria fragmenting) and the answer about a broken
+  chromosome go a little beyond the slides and should be checked against what was taught.

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "atm-kinase",
+    "name": "ATM kinase",
+    "pathway": "dna-damage-response",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Chk2, p53 and other proteins + ATP → phosphoproteins + ADP",
+    "enzyme": {
+      "name": "Serine-protein kinase ATM",
+      "gene": "ATM",
+      "uniprotId": "Q13315",
+      "ecNumber": "2.7.11.1"
+    },
+    "substrates": [
+      "Chk2",
+      "p53",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated Chk2",
+      "Phosphorylated p53",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mn²⁺ or Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "DNA double-strand breaks (through the MRN complex)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "The first responder to a break across both strands of the DNA, such as X-rays cause. ATM is recruited to the break and phosphorylates hundreds of proteins there, including the checkpoint kinase Chk2 and p53. A related kinase, ATR, does the same job at stretches of single-stranded DNA, which appear when replication stalls, and passes its signal to Chk1.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "chk2-kinase",
+    "name": "Checkpoint kinase 2",
+    "pathway": "dna-damage-response",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "p53 and Cdc25 + ATP → phosphorylated p53 and Cdc25 + ADP",
+    "enzyme": {
+      "name": "Serine/threonine-protein kinase Chk2",
+      "gene": "CHEK2",
+      "uniprotId": "O96017",
+      "ecNumber": "2.7.11.1"
+    },
+    "substrates": [
+      "p53",
+      "Cdc25",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated p53",
+      "Phosphorylated Cdc25",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "ATM",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Carries the alarm from the site of damage to the cell cycle control system, along two routes. Phosphorylating Cdc25 inactivates it, so M-Cdk cannot be switched on and a cell in G2 does not enter mitosis. Phosphorylating p53 stops Mdm2 binding it, which sets off the slower route that blocks entry into S phase.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "mdm2-ubiquitin-ligase",
+    "name": "Mdm2 ubiquitin ligase",
+    "pathway": "dna-damage-response",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "p53 + ubiquitin–E2 → ubiquitinated p53 + E2",
+    "enzyme": {
+      "name": "E3 ubiquitin-protein ligase Mdm2",
+      "gene": "MDM2",
+      "uniprotId": "Q00987",
+      "ecNumber": "2.3.2.27"
+    },
+    "substrates": [
+      "p53",
+      "Ubiquitin–E2"
+    ],
+    "products": [
+      "Ubiquitinated p53",
+      "E2"
+    ],
+    "cofactors": [
+      "Zn²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Phosphorylation of p53 by ATM and Chk2",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "ARF",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Nutlins",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "In a healthy cell p53 is made all the time and destroyed almost at once: Mdm2 binds it and marks it with ubiquitin for the proteasome. Damage does not make more p53; it stops this destruction. Once p53 has been phosphorylated Mdm2 can no longer hold it, and p53 accumulates within minutes. Because p53 switches on the gene for Mdm2, the system resets itself when the damage has been repaired.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "p53-p21-transcription",
+    "name": "p53 switches on p21",
+    "pathway": "dna-damage-response",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "p53 binds the p21 gene → p21 mRNA → p21 protein, which inactivates G1/S-Cdk and S-Cdk",
+    "enzyme": {
+      "name": "Cellular tumour antigen p53",
+      "gene": "TP53",
+      "uniprotId": "P04637",
+      "ecNumber": null,
+      "note": "The p21 protein is CDKN1A (P38936)."
+    },
+    "substrates": [
+      "Stable, phosphorylated p53",
+      "p21 gene"
+    ],
+    "products": [
+      "p21 (Cdk inhibitor)"
+    ],
+    "cofactors": [
+      "Zn²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Mdm2",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "p53 is a transcription regulator, not an enzyme. Once stabilised it binds the regulatory region of the p21 gene, among many others. The p21 protein is a Cdk inhibitor: it clamps onto G1/S-Cdk and S-Cdk and inactivates them, so the cell stops in G1 and does not copy damaged DNA. If the damage is too great, p53 instead switches on genes that make the cell destroy itself. About half of human cancers carry a mutation in p53, which lets cells with damaged DNA go on dividing.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  }
+]

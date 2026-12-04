@@ -23,6 +23,10 @@ function show(item: ReviewItem) {
     useLabStore.getState().set({ scene: 'structures', structureId: item.id })
     return goToOrganelle('cytoskeleton')
   }
+  if (item.kind === 'lecture') {
+    useReviewStore.getState().setOpen(false)
+    return useStudyStore.getState().setMode('course')
+  }
   useViewStore.getState().setView('em')
 }
 

@@ -262,5 +262,105 @@
       }
     ],
     "verified": false
+  },
+  {
+    "id": "mitogen-to-s-phase",
+    "name": "A signal to divide, from the cell surface to S phase",
+    "description": "How a mitogen outside the cell commits it to copying its DNA.",
+    "stops": [
+      {
+        "reactionId": "mitogen-receptor",
+        "text": "A mitogen binds its receptor. Two receptors pair up and phosphorylate each other."
+      },
+      {
+        "reactionId": "ras-gtpase",
+        "text": "Adaptor proteins on the phosphorylated receptor bring in an exchange factor that loads Ras with GTP. Ras is now on."
+      },
+      {
+        "reactionId": "map-kinase",
+        "text": "Ras sets off a cascade of three kinases. The last, MAP kinase, enters the nucleus and switches on early genes, including Myc."
+      },
+      {
+        "reactionId": "cyclin-d-cdk4",
+        "text": "Myc raises cyclin D. Cyclin D binds Cdk4, and this G1-Cdk begins to phosphorylate Rb, which loosens its hold on E2F."
+      },
+      {
+        "reactionId": "cdk-activating-kinase",
+        "text": "Every cyclin–Cdk pair also needs this activating phosphate, which CAK supplies throughout the cycle."
+      },
+      {
+        "reactionId": "cyclin-e-cdk2",
+        "text": "Freed E2F makes cyclin E. G1/S-Cdk finishes off Rb, which frees more E2F: a loop that feeds itself. This is the restriction point. From here the cell no longer needs the mitogen."
+      },
+      {
+        "reactionId": "replicative-helicase",
+        "text": "S-Cdk, the same Cdk2 with cyclin A, activates the helicases waiting at the origins. DNA replication begins."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "dna-damage-arrest",
+    "name": "DNA damage stops the cycle",
+    "description": "From a broken chromosome to a halted cell, by a fast route and a slow one.",
+    "stops": [
+      {
+        "reactionId": "atm-kinase",
+        "text": "X-rays break both strands of the DNA. ATM is recruited to the break and becomes active."
+      },
+      {
+        "reactionId": "chk2-kinase",
+        "text": "ATM activates the checkpoint kinase Chk2, which carries the signal away from the break."
+      },
+      {
+        "reactionId": "cdc25-phosphatase",
+        "text": "The fast route: Chk2 inactivates Cdc25. M-Cdk keeps its inhibitory phosphate, and a cell in G2 does not enter mitosis."
+      },
+      {
+        "reactionId": "mdm2-ubiquitin-ligase",
+        "text": "The slow route: ATM and Chk2 phosphorylate p53, and Mdm2 can no longer mark it for destruction. p53 builds up."
+      },
+      {
+        "reactionId": "p53-p21-transcription",
+        "text": "p53 switches on the gene for p21, a Cdk inhibitor."
+      },
+      {
+        "reactionId": "cyclin-e-cdk2",
+        "text": "p21 binds G1/S-Cdk and S-Cdk and inactivates them. A cell in G1 does not start copying its damaged DNA."
+      }
+    ],
+    "verified": false
+  },
+  {
+    "id": "into-and-out-of-mitosis",
+    "name": "Into mitosis and out again",
+    "description": "How M-Cdk is held back, released all at once, and then destroyed.",
+    "stops": [
+      {
+        "reactionId": "wee1-kinase",
+        "text": "Through G2, cyclin B accumulates and binds Cdk1, but Wee1 keeps each new complex switched off with an inhibitory phosphate."
+      },
+      {
+        "reactionId": "cdc25-phosphatase",
+        "text": "Cdc25 removes the phosphate. Active M-Cdk activates more Cdc25 and shuts down Wee1, so the whole stockpile fires at once."
+      },
+      {
+        "reactionId": "cyclin-b-cdk1",
+        "text": "M-Cdk phosphorylates hundreds of proteins. Chromosomes condense, the nuclear envelope breaks down and the spindle forms."
+      },
+      {
+        "reactionId": "apc-c",
+        "text": "When every kinetochore is attached to the spindle, the checkpoint releases the APC/C. It marks securin and M-cyclin with ubiquitin."
+      },
+      {
+        "reactionId": "proteasome",
+        "text": "The proteasome destroys them."
+      },
+      {
+        "reactionId": "separase",
+        "text": "Freed from securin, separase cuts the cohesin holding sister chromatids together, and they are pulled apart. With M-cyclin gone, M-Cdk is off and the cell leaves mitosis."
+      }
+    ],
+    "verified": false
   }
 ]

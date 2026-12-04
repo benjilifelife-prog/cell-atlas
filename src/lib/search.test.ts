@@ -25,6 +25,8 @@ describe('searchReactions', () => {
     expect(search('citrate synthase')).toContain('citrate-synthase')
     // Acetyl-CoA carboxylase matches through its regulator, citrate.
     expect(search('citrate', 'fatty-acid-synthesis')).toEqual(['citrate-carrier', 'atp-citrate-lyase', 'acetyl-coa-carboxylase'])
-    expect(search('', null, 'lysosome')).toHaveLength(4)
+    // An organelle filter alone lists everything located there, whatever its pathway.
+    expect(search('', null, 'lysosome')).toEqual(expect.arrayContaining(['v-atpase', 'cathepsin-d', 'mtorc1']))
+    expect(search('', null, 'lysosome').every((id) => atlas.reactionById.get(id)!.organelle === 'lysosome')).toBe(true)
   })
 })

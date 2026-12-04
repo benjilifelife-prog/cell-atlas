@@ -1,0 +1,504 @@
+[
+  {
+    "id": "mitogen-receptor",
+    "name": "Mitogen receptor (EGF receptor)",
+    "pathway": "cell-cycle-control",
+    "organelle": "plasma-membrane",
+    "subCompartment": "sinusoidal-membrane",
+    "equation": "Receptor tyrosines + ATP → receptor phosphotyrosines + ADP",
+    "enzyme": {
+      "name": "Epidermal growth factor receptor",
+      "gene": "EGFR",
+      "uniprotId": "P00533",
+      "ecNumber": "2.7.10.1",
+      "note": "The receptor for hepatocyte growth factor, MET (P08581), does the same job for the liver's main mitogen."
+    },
+    "substrates": [
+      "Receptor tyrosines",
+      "ATP"
+    ],
+    "products": [
+      "Receptor phosphotyrosines",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "EGF and TGF-α (binding pairs the receptors)",
+        "effect": "activator"
+      },
+      {
+        "name": "Erlotinib and gefitinib",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A mitogen is a signal from outside that tells a cell to divide. When one binds, two receptor molecules pair up and phosphorylate each other on tyrosines. The phosphotyrosines are docking sites for adaptor proteins that switch on Ras. Adult hepatocytes are normally resting in G0, but if part of the liver is lost they re-enter the cell cycle within hours, driven by mitogens of this kind, and the liver grows back to its original size.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:10596",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "ras-gtpase",
+    "name": "Ras",
+    "pathway": "cell-cycle-control",
+    "organelle": "plasma-membrane",
+    "subCompartment": "cytosolic-face",
+    "equation": "Ras·GTP + H₂O → Ras·GDP + Pᵢ",
+    "enzyme": {
+      "name": "GTPase KRas",
+      "gene": "KRAS",
+      "uniprotId": "P01116",
+      "ecNumber": "3.6.5.2"
+    },
+    "substrates": [
+      "Ras·GTP",
+      "H₂O"
+    ],
+    "products": [
+      "Ras·GDP",
+      "Pᵢ"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "GTPase-activating proteins (speed the switch-off)",
+        "effect": "activator"
+      },
+      {
+        "name": "Mutations at glycine 12 (Ras can no longer hydrolyse GTP)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A molecular switch anchored to the inside of the plasma membrane. It is on while it holds GTP and off once it has hydrolysed it to GDP. An activated mitogen receptor recruits an exchange factor (SOS) that loads Ras with GTP, and Ras·GTP then starts a cascade of three kinases, Raf, MEK and ERK. Mutations that stop Ras hydrolysing GTP leave the switch stuck on, signalling for division with no mitogen present; RAS genes are among the most often mutated in human cancer.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:19669",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "map-kinase",
+    "name": "MAP kinase (ERK)",
+    "pathway": "cell-cycle-control",
+    "organelle": "cytosol",
+    "subCompartment": "cytosol",
+    "equation": "Protein + ATP → phosphoprotein + ADP",
+    "enzyme": {
+      "name": "Mitogen-activated protein kinase 1 (ERK2)",
+      "gene": "MAPK1",
+      "uniprotId": "P28482",
+      "ecNumber": "2.7.11.24"
+    },
+    "substrates": [
+      "Transcription regulators",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated transcription regulators",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "MEK (phosphorylates a threonine and a tyrosine of ERK)",
+        "effect": "activator"
+      },
+      {
+        "name": "Dual-specificity phosphatases",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Trametinib (inhibits MEK)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The last kinase of the cascade set off by Ras. Once MEK has phosphorylated it, ERK moves into the nucleus and phosphorylates transcription regulators there. Within minutes these switch on the immediate early genes, among them Myc. Myc in turn raises the production of the G1 cyclin, cyclin D, which is how a signal at the cell surface reaches the cell cycle control system.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "cyclin-d-cdk4",
+    "name": "G1-Cdk (cyclin D–Cdk4)",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Rb + ATP → Rb-phosphate + ADP",
+    "enzyme": {
+      "name": "Cyclin-dependent kinase 4",
+      "gene": "CDK4",
+      "uniprotId": "P11802",
+      "ecNumber": "2.7.11.22",
+      "note": "Cyclin D (for example CCND1, P24385) with Cdk4 or its close relative Cdk6 (Q00534). Cdk4 is listed."
+    },
+    "substrates": [
+      "Rb protein",
+      "ATP"
+    ],
+    "products": [
+      "Rb-phosphate",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Cyclin D (made in response to mitogens)",
+        "effect": "activator"
+      },
+      {
+        "name": "Cdk-activating kinase",
+        "effect": "activator"
+      },
+      {
+        "name": "p16 (INK4a)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "Palbociclib",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A Cdk has no activity until a cyclin binds it. Cdk levels stay constant through the cycle; it is the cyclins that come and go. Cyclin D is unusual in depending on mitogens rather than on the cycle itself. With cyclin D bound, Cdk4 begins to phosphorylate the Rb protein, which in resting cells holds the transcription regulator E2F inactive. As Rb is phosphorylated it lets go, and E2F switches on the genes for the next cyclins and for E2F itself.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "cdk-activating-kinase",
+    "name": "Cdk-activating kinase (CAK)",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Cyclin–Cdk (T-loop threonine) + ATP → cyclin–Cdk-phosphothreonine + ADP",
+    "enzyme": {
+      "name": "Cyclin-dependent kinase 7",
+      "gene": "CDK7",
+      "uniprotId": "P50613",
+      "ecNumber": "2.7.11.22",
+      "note": "Cdk7 with cyclin H (CCNH) and MAT1 (MNAT1)."
+    },
+    "substrates": [
+      "Cyclin–Cdk",
+      "ATP"
+    ],
+    "products": [
+      "Fully active cyclin–Cdk",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Cyclin H and MAT1 (its partners)",
+        "effect": "activator"
+      }
+    ],
+    "summary": "Binding a cyclin only partly activates a Cdk: a loop of the protein, the T-loop, still obstructs the active site. CAK phosphorylates a threonine in that loop, which moves it aside and gives full activity. CAK is active throughout the cycle, so this step is needed but is not what times the cycle; the timing comes from cyclin levels, inhibitory phosphorylation and inhibitor proteins. The same kinase is part of the transcription factor TFIIH, where it phosphorylates the tail of RNA polymerase II.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:46608",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "cyclin-e-cdk2",
+    "name": "G1/S-Cdk (cyclin E–Cdk2)",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Rb-phosphate + ATP → fully phosphorylated Rb + ADP",
+    "enzyme": {
+      "name": "Cyclin-dependent kinase 2",
+      "gene": "CDK2",
+      "uniprotId": "P24941",
+      "ecNumber": "2.7.11.22",
+      "note": "Cdk2 with cyclin E (CCNE1, P24864); with cyclin A the same Cdk is S-Cdk."
+    },
+    "substrates": [
+      "Rb-phosphate",
+      "ATP"
+    ],
+    "products": [
+      "Fully phosphorylated Rb",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Cyclin E (made when E2F is released)",
+        "effect": "activator"
+      },
+      {
+        "name": "Cdk-activating kinase",
+        "effect": "activator"
+      },
+      {
+        "name": "p27 (Kip1)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "p21 (Cip1, made after DNA damage)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Finishes what G1-Cdk began. It phosphorylates Rb completely, freeing more E2F, which makes more cyclin E: a positive feedback loop that turns a gradual rise into a sudden, irreversible switch. It also marks the inhibitor p27 for destruction. This is the restriction point at the end of G1, after which the cell will complete the cycle even if mitogens are taken away. Cdk2 then pairs with cyclin A as S-Cdk, which fires the origins of DNA replication.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "wee1-kinase",
+    "name": "Wee1 kinase",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Cdk1 (tyrosine 15) + ATP → Cdk1-phosphotyrosine + ADP",
+    "enzyme": {
+      "name": "Wee1-like protein kinase",
+      "gene": "WEE1",
+      "uniprotId": "P30291",
+      "ecNumber": "2.7.10.2"
+    },
+    "substrates": [
+      "Cyclin B–Cdk1",
+      "ATP"
+    ],
+    "products": [
+      "Inhibited cyclin B–Cdk1",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Chk1 (after DNA damage or while DNA is unreplicated)",
+        "effect": "activator"
+      },
+      {
+        "name": "M-Cdk (phosphorylates Wee1)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Holds M-Cdk in check. As cyclin B accumulates through G2 and binds Cdk1, Wee1 adds an inhibitory phosphate in the roof of the active site, so the cell builds a stockpile of M-Cdk that is assembled but switched off. The name comes from fission yeast mutants that lack it: they enter mitosis too soon and are abnormally small.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:10596",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "cdc25-phosphatase",
+    "name": "Cdc25 phosphatase",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Cdk1-phosphotyrosine + H₂O → Cdk1 + Pᵢ",
+    "enzyme": {
+      "name": "M-phase inducer phosphatase 3 (Cdc25C)",
+      "gene": "CDC25C",
+      "uniprotId": "P30307",
+      "ecNumber": "3.1.3.48",
+      "note": "One of three family members (CDC25A, B and C)."
+    },
+    "substrates": [
+      "Inhibited cyclin B–Cdk1",
+      "H₂O"
+    ],
+    "products": [
+      "Active cyclin B–Cdk1",
+      "Pᵢ"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "M-Cdk (phosphorylates and activates Cdc25)",
+        "effect": "activator"
+      },
+      {
+        "name": "Chk1 and Chk2 (after DNA damage)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Removes the inhibitory phosphate that Wee1 put on and so triggers entry into mitosis. Active M-Cdk activates more Cdc25 and shuts down Wee1, so once a little M-Cdk is active the whole stockpile is activated at once: the G2/M transition is all or nothing. If DNA is damaged or not yet fully copied, checkpoint kinases inactivate Cdc25, M-Cdk stays off, and the cell waits in G2.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:10684",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "cyclin-b-cdk1",
+    "name": "M-Cdk (cyclin B–Cdk1)",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Lamins, condensin and other proteins + ATP → phosphoproteins + ADP",
+    "enzyme": {
+      "name": "Cyclin-dependent kinase 1",
+      "gene": "CDK1",
+      "uniprotId": "P06493",
+      "ecNumber": "2.7.11.22",
+      "note": "Cdk1 with cyclin B (CCNB1, P14635)."
+    },
+    "substrates": [
+      "Lamins, condensin and other proteins",
+      "ATP"
+    ],
+    "products": [
+      "Phosphoproteins",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Cyclin B",
+        "effect": "activator"
+      },
+      {
+        "name": "Cdk-activating kinase",
+        "effect": "activator"
+      },
+      {
+        "name": "Cdc25",
+        "effect": "activator"
+      },
+      {
+        "name": "Wee1",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "APC/C (destroys cyclin B)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "The kinase that drives the cell into mitosis. By phosphorylating many proteins at once it makes the chromosomes condense, the nuclear lamina and envelope come apart, and the microtubules reorganise into a spindle. It also switches on the APC/C, the machine that will later destroy cyclin B. M-Cdk therefore sets up its own inactivation, with a delay long enough for the chromosomes to be lined up first.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "apc-c",
+    "name": "Anaphase-promoting complex (APC/C)",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "nucleoplasm",
+    "equation": "Securin (or M-cyclin) + ubiquitin–E2 → polyubiquitinated securin (or M-cyclin) + E2",
+    "enzyme": {
+      "name": "Anaphase-promoting complex subunit 11",
+      "gene": "ANAPC11",
+      "uniprotId": "Q9NYG5",
+      "ecNumber": null,
+      "note": "A complex of more than a dozen subunits. ANAPC11, the RING subunit that binds the E2 enzyme, is listed. It acts in mitosis, when the nuclear envelope has broken down; it is placed in the nucleus here because the atlas shows a cell in interphase."
+    },
+    "substrates": [
+      "Securin",
+      "M-cyclin",
+      "Ubiquitin–E2"
+    ],
+    "products": [
+      "Polyubiquitinated securin",
+      "Polyubiquitinated M-cyclin",
+      "E2"
+    ],
+    "cofactors": [
+      "Zn²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Cdc20 (from metaphase)",
+        "effect": "activator"
+      },
+      {
+        "name": "Cdh1 (late mitosis and G1)",
+        "effect": "activator"
+      },
+      {
+        "name": "M-Cdk (phosphorylates the complex)",
+        "effect": "activator"
+      },
+      {
+        "name": "Mitotic checkpoint complex (while any kinetochore is unattached)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A ubiquitin ligase, and the trigger for the metaphase-to-anaphase transition. With its activator Cdc20 it attaches ubiquitin chains to two kinds of protein, which the proteasome then destroys. Destroying securin releases separase, which lets the sister chromatids part. Destroying the S- and M-cyclins switches off the Cdks, so the cell can leave mitosis. A single kinetochore that is not yet attached to the spindle is enough to keep the APC/C off: this is the spindle assembly checkpoint.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  },
+  {
+    "id": "separase",
+    "name": "Separase",
+    "pathway": "cell-cycle-control",
+    "organelle": "nucleus",
+    "subCompartment": "chromatin",
+    "equation": "Cohesin (Scc1 subunit) + H₂O → cleaved cohesin",
+    "enzyme": {
+      "name": "Separin",
+      "gene": "ESPL1",
+      "uniprotId": "Q14674",
+      "ecNumber": "3.4.22.49"
+    },
+    "substrates": [
+      "Cohesin",
+      "H₂O"
+    ],
+    "products": [
+      "Cleaved cohesin"
+    ],
+    "cofactors": [],
+    "regulators": [
+      {
+        "name": "Securin",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "M-Cdk (inhibitory phosphorylation)",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "A protease that cuts the cohesin rings holding the two sister chromatids together. Until anaphase it is held inactive by securin. When the APC/C has securin destroyed, separase cuts cohesin along the chromosome arms and at the centromere, and the spindle, which has been pulling the sisters toward opposite poles all along, draws them apart. Cutting a protein cannot be undone, which is why anaphase is a point of no return.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": null,
+      "keggId": null
+    },
+    "verified": false
+  }
+]

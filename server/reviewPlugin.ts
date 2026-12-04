@@ -10,7 +10,7 @@ import { REVIEW_FILES, type ReviewKind, setVerified } from './reviewEdit.ts'
 // change nothing else, and exists only on the local dev server.
 
 const ROUTE = '/api/review'
-const KINDS: ReviewKind[] = ['reaction', 'perturbation', 'journey', 'structure', 'em']
+const KINDS: ReviewKind[] = ['reaction', 'perturbation', 'journey', 'structure', 'em', 'lecture']
 
 export function reviewPlugin(): Plugin {
   let dataDir = ''

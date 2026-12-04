@@ -2,6 +2,677 @@
  "fetchedOn": "2026-12-03",
  "note": "What UniProt, Rhea, KEGG and Reactome returned on the date above, with automatic comparisons against the atlas. An aid to checking by hand, not a verification.",
  "reactions": {
+  "mitogen-receptor": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: EGFR. Atlas: EGFR."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.10.1. Atlas: 2.7.10.1."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:10596. UniProt lists 1 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cell membrane; Endoplasmic reticulum membrane; Endosome; Endosome membrane; Golgi apparatus membrane; Nucleus; Nucleus membrane; Secreted. Atlas: Plasma membrane."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:10596"
+    }
+   ],
+   "uniprot": {
+    "accession": "P00533",
+    "proteinName": "Epidermal growth factor receptor",
+    "gene": "EGFR",
+    "ec": [
+     "2.7.10.1"
+    ],
+    "locations": [
+     "Cell membrane",
+     "Endoplasmic reticulum membrane",
+     "Endosome",
+     "Endosome membrane",
+     "Golgi apparatus membrane",
+     "Nucleus",
+     "Nucleus membrane",
+     "Secreted"
+    ],
+    "activities": [
+     {
+      "reaction": "L-tyrosyl-[protein] + ATP = O-phospho-L-tyrosyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:10596"
+      ],
+      "ec": "2.7.10.1"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:10596",
+    "equation": "L-tyrosyl-[protein] + ATP = O-phospho-L-tyrosyl-[protein] + ADP + H(+)"
+   }
+  },
+  "ras-gtpase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: KRAS. Atlas: KRAS."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 3.6.5.2. Atlas: 3.6.5.2."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:19669. UniProt lists 1 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cell membrane; Cytoplasm; Endomembrane system. Atlas: Plasma membrane."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:19669"
+    }
+   ],
+   "uniprot": {
+    "accession": "P01116",
+    "proteinName": "GTPase KRas",
+    "gene": "KRAS",
+    "ec": [
+     "3.6.5.2"
+    ],
+    "locations": [
+     "Cell membrane",
+     "Cytoplasm",
+     "Endomembrane system"
+    ],
+    "activities": [
+     {
+      "reaction": "GTP + H2O = GDP + phosphate + H(+)",
+      "rhea": [
+       "RHEA:19669"
+      ],
+      "ec": "3.6.5.2"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:19669",
+    "equation": "GTP + H2O = GDP + phosphate + H(+)"
+   }
+  },
+  "map-kinase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: MAPK1. Atlas: MAPK1."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.11.24. Atlas: 2.7.11.24."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:17989. UniProt lists 2 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cell junction, focal adhesion; Cytoplasm; Cytoplasm, cytoskeleton, microtubule organizing center, centrosome; Cytoplasm, cytoskeleton, spindle; Membrane, caveola; Nucleus. Atlas: Cytosol."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:17989"
+    }
+   ],
+   "uniprot": {
+    "accession": "P28482",
+    "proteinName": "Mitogen-activated protein kinase 1",
+    "gene": "MAPK1",
+    "ec": [
+     "2.7.11.24"
+    ],
+    "locations": [
+     "Cell junction, focal adhesion",
+     "Cytoplasm",
+     "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+     "Cytoplasm, cytoskeleton, spindle",
+     "Membrane, caveola",
+     "Nucleus"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.24"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.24"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:17989",
+    "equation": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)"
+   }
+  },
+  "cyclin-d-cdk4": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: CDK4. Atlas: CDK4."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.11.22. Atlas: 2.7.11.22."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:17989. UniProt lists 2 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Nucleus; Nucleus membrane. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:17989"
+    }
+   ],
+   "uniprot": {
+    "accession": "P11802",
+    "proteinName": "Cyclin-dependent kinase 4",
+    "gene": "CDK4",
+    "ec": [
+     "2.7.11.22"
+    ],
+    "locations": [
+     "Cytoplasm",
+     "Nucleus",
+     "Nucleus membrane"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.22"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.22"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:17989",
+    "equation": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)"
+   }
+  },
+  "cdk-activating-kinase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: CDK7. Atlas: CDK7."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.11.22, 2.7.11.23. Atlas: 2.7.11.22."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:46608. UniProt lists 3 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Cytoplasm, perinuclear region; Nucleus. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:46608"
+    }
+   ],
+   "uniprot": {
+    "accession": "P50613",
+    "proteinName": "Cyclin-dependent kinase 7",
+    "gene": "CDK7",
+    "ec": [
+     "2.7.11.22",
+     "2.7.11.23"
+    ],
+    "locations": [
+     "Cytoplasm",
+     "Cytoplasm, perinuclear region",
+     "Nucleus"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.22"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.22"
+     },
+     {
+      "reaction": "[DNA-directed RNA polymerase] + ATP = phospho-[DNA-directed RNA polymerase] + ADP + H(+)",
+      "rhea": [
+       "RHEA:10216"
+      ],
+      "ec": "2.7.11.23"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:46608",
+    "equation": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)"
+   }
+  },
+  "cyclin-e-cdk2": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: CDK2. Atlas: CDK2."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.11.22. Atlas: 2.7.11.22."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:17989. UniProt lists 2 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Cytoplasm, cytoskeleton, microtubule organizing center, centrosome; Endosome; Nucleus, Cajal body. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:17989"
+    }
+   ],
+   "uniprot": {
+    "accession": "P24941",
+    "proteinName": "Cyclin-dependent kinase 2",
+    "gene": "CDK2",
+    "ec": [
+     "2.7.11.22"
+    ],
+    "locations": [
+     "Cytoplasm",
+     "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+     "Endosome",
+     "Nucleus, Cajal body"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.22"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.22"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:17989",
+    "equation": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)"
+   }
+  },
+  "wee1-kinase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: WEE1. Atlas: WEE1."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.10.2. Atlas: 2.7.10.2."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:10596. UniProt lists 1 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Nucleus. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:10596"
+    }
+   ],
+   "uniprot": {
+    "accession": "P30291",
+    "proteinName": "Wee1-like protein kinase",
+    "gene": "WEE1",
+    "ec": [
+     "2.7.10.2"
+    ],
+    "locations": [
+     "Nucleus"
+    ],
+    "activities": [
+     {
+      "reaction": "L-tyrosyl-[protein] + ATP = O-phospho-L-tyrosyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:10596"
+      ],
+      "ec": "2.7.10.2"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:10596",
+    "equation": "L-tyrosyl-[protein] + ATP = O-phospho-L-tyrosyl-[protein] + ADP + H(+)"
+   }
+  },
+  "cdc25-phosphatase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: CDC25C. Atlas: CDC25C."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 3.1.3.48. Atlas: 3.1.3.48."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:10684. UniProt lists 1 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Nucleus. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:10684"
+    }
+   ],
+   "uniprot": {
+    "accession": "P30307",
+    "proteinName": "M-phase inducer phosphatase 3",
+    "gene": "CDC25C",
+    "ec": [
+     "3.1.3.48"
+    ],
+    "locations": [
+     "Nucleus"
+    ],
+    "activities": [
+     {
+      "reaction": "O-phospho-L-tyrosyl-[protein] + H2O = L-tyrosyl-[protein] + phosphate",
+      "rhea": [
+       "RHEA:10684"
+      ],
+      "ec": "3.1.3.48"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:10684",
+    "equation": "O-phospho-L-tyrosyl-[protein] + H2O = L-tyrosyl-[protein] + phosphate"
+   }
+  },
+  "cyclin-b-cdk1": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: CDK1. Atlas: CDK1."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.11.22, 2.7.11.23. Atlas: 2.7.11.22."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:17989. UniProt lists 3 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Cytoplasm, cytoskeleton, microtubule organizing center, centrosome; Cytoplasm, cytoskeleton, spindle; Mitochondrion; Nucleus. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:17989"
+    }
+   ],
+   "uniprot": {
+    "accession": "P06493",
+    "proteinName": "Cyclin-dependent kinase 1",
+    "gene": "CDK1",
+    "ec": [
+     "2.7.11.22",
+     "2.7.11.23"
+    ],
+    "locations": [
+     "Cytoplasm",
+     "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+     "Cytoplasm, cytoskeleton, spindle",
+     "Mitochondrion",
+     "Nucleus"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.22"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.22"
+     },
+     {
+      "reaction": "[DNA-directed RNA polymerase] + ATP = phospho-[DNA-directed RNA polymerase] + ADP + H(+)",
+      "rhea": [
+       "RHEA:10216"
+      ],
+      "ec": "2.7.11.23"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:17989",
+    "equation": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)"
+   }
+  },
+  "apc-c": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: ANAPC11. Atlas: ANAPC11."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Nucleus. Atlas: Nucleus."
+    }
+   ],
+   "uniprot": {
+    "accession": "Q9NYG5",
+    "proteinName": "Anaphase-promoting complex subunit 11",
+    "gene": "ANAPC11",
+    "ec": [],
+    "locations": [
+     "Cytoplasm",
+     "Nucleus"
+    ],
+    "activities": []
+   }
+  },
+  "separase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: ESPL1. Atlas: ESPL1."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 3.4.22.49. Atlas: 3.4.22.49."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Nucleus. Atlas: Nucleus."
+    }
+   ],
+   "uniprot": {
+    "accession": "Q14674",
+    "proteinName": "Separin",
+    "gene": "ESPL1",
+    "ec": [
+     "3.4.22.49"
+    ],
+    "locations": [
+     "Cytoplasm",
+     "Nucleus"
+    ],
+    "activities": [
+     {
+      "reaction": "All bonds known to be hydrolyzed by this endopeptidase have arginine in P1 and an acidic residue in P4. P6 is often occupied by an acidic residue or by a hydroxy-amino-acid residue, the phosphorylation of which enhances cleavage.",
+      "rhea": [],
+      "ec": "3.4.22.49"
+     }
+    ]
+   }
+  },
   "hmg-coa-synthase": {
    "checks": [
     {
@@ -581,6 +1252,220 @@
     "ec": [],
     "locations": [
      "Cytoplasm"
+    ],
+    "activities": []
+   }
+  },
+  "atm-kinase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: ATM. Atlas: ATM."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.11.1. Atlas: 2.7.11.1."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:17989. UniProt lists 2 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm, cytoskeleton, microtubule organizing center, centrosome; Cytoplasmic vesicle; Nucleus; Peroxisome matrix. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:17989"
+    }
+   ],
+   "uniprot": {
+    "accession": "Q13315",
+    "proteinName": "Serine-protein kinase ATM",
+    "gene": "ATM",
+    "ec": [
+     "2.7.11.1"
+    ],
+    "locations": [
+     "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+     "Cytoplasmic vesicle",
+     "Nucleus",
+     "Peroxisome matrix"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.1"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.1"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:17989",
+    "equation": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)"
+   }
+  },
+  "chk2-kinase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: CHEK2. Atlas: CHEK2."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.11.1. Atlas: 2.7.11.1."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:17989. UniProt lists 2 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Nucleus; Nucleus, PML body; Nucleus, nucleoplasm. Atlas: Nucleus."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:17989"
+    }
+   ],
+   "uniprot": {
+    "accession": "O96017",
+    "proteinName": "Serine/threonine-protein kinase Chk2",
+    "gene": "CHEK2",
+    "ec": [
+     "2.7.11.1"
+    ],
+    "locations": [
+     "Nucleus",
+     "Nucleus, PML body",
+     "Nucleus, nucleoplasm"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.1"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.1"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:17989",
+    "equation": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)"
+   }
+  },
+  "mdm2-ubiquitin-ligase": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: MDM2. Atlas: MDM2."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.3.2.27. Atlas: 2.3.2.27."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Nucleus; Nucleus, nucleolus; Nucleus, nucleoplasm. Atlas: Nucleus."
+    }
+   ],
+   "uniprot": {
+    "accession": "Q00987",
+    "proteinName": "E3 ubiquitin-protein ligase Mdm2",
+    "gene": "MDM2",
+    "ec": [
+     "2.3.2.27"
+    ],
+    "locations": [
+     "Cytoplasm",
+     "Nucleus",
+     "Nucleus, nucleolus",
+     "Nucleus, nucleoplasm"
+    ],
+    "activities": [
+     {
+      "reaction": "S-ubiquitinyl-[E2 ubiquitin-conjugating enzyme]-L-cysteine + [acceptor protein]-L-lysine = [E2 ubiquitin-conjugating enzyme]-L-cysteine + N(6)-ubiquitinyl-[acceptor protein]-L-lysine.",
+      "rhea": [],
+      "ec": "2.3.2.27"
+     }
+    ]
+   }
+  },
+  "p53-p21-transcription": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: TP53. Atlas: TP53."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cytoplasm; Cytoplasm, cytoskeleton, microtubule organizing center, centrosome; Endoplasmic reticulum; Mitochondrion matrix; Nucleus; Nucleus, PML body. Atlas: Nucleus."
+    }
+   ],
+   "uniprot": {
+    "accession": "P04637",
+    "proteinName": "Cellular tumor antigen p53",
+    "gene": "TP53",
+    "ec": [],
+    "locations": [
+     "Cytoplasm",
+     "Cytoplasm, cytoskeleton, microtubule organizing center, centrosome",
+     "Endoplasmic reticulum",
+     "Mitochondrion matrix",
+     "Nucleus",
+     "Nucleus, PML body"
     ],
     "activities": []
    }
@@ -5012,6 +5897,88 @@
      "cytosol"
     ],
     "kind": "Reaction"
+   }
+  },
+  "mtorc1": {
+   "checks": [
+    {
+     "label": "UniProt entry is a reviewed human protein",
+     "ok": true,
+     "detail": "Homo sapiens, reviewed."
+    },
+    {
+     "label": "Gene symbol matches UniProt",
+     "ok": true,
+     "detail": "UniProt: MTOR. Atlas: MTOR."
+    },
+    {
+     "label": "EC number is the one UniProt gives",
+     "ok": true,
+     "detail": "UniProt: 2.7.10.2, 2.7.11.1. Atlas: 2.7.11.1."
+    },
+    {
+     "label": "Rhea reaction is listed for this protein in UniProt",
+     "ok": true,
+     "detail": "Atlas: RHEA:17989. UniProt lists 3 Rhea reaction(s) for it."
+    },
+    {
+     "label": "Location agrees with UniProt",
+     "ok": true,
+     "detail": "UniProt: Cell membrane; Cytoplasm; Cytoplasmic vesicle, phagosome; Endoplasmic reticulum membrane; Golgi apparatus membrane; Lysosome membrane; Microsome membrane; Mitochondrion outer membrane; Nucleus; Nucleus, PML body. Atlas: Lysosome."
+    },
+    {
+     "label": "Rhea reaction exists",
+     "ok": true,
+     "detail": "RHEA:17989"
+    }
+   ],
+   "uniprot": {
+    "accession": "P42345",
+    "proteinName": "Serine/threonine-protein kinase mTOR",
+    "gene": "MTOR",
+    "ec": [
+     "2.7.10.2",
+     "2.7.11.1"
+    ],
+    "locations": [
+     "Cell membrane",
+     "Cytoplasm",
+     "Cytoplasmic vesicle, phagosome",
+     "Endoplasmic reticulum membrane",
+     "Golgi apparatus membrane",
+     "Lysosome membrane",
+     "Microsome membrane",
+     "Mitochondrion outer membrane",
+     "Nucleus",
+     "Nucleus, PML body"
+    ],
+    "activities": [
+     {
+      "reaction": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:17989"
+      ],
+      "ec": "2.7.11.1"
+     },
+     {
+      "reaction": "L-threonyl-[protein] + ATP = O-phospho-L-threonyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:46608"
+      ],
+      "ec": "2.7.11.1"
+     },
+     {
+      "reaction": "L-tyrosyl-[protein] + ATP = O-phospho-L-tyrosyl-[protein] + ADP + H(+)",
+      "rhea": [
+       "RHEA:10596"
+      ],
+      "ec": "2.7.10.2"
+     }
+    ]
+   },
+   "rhea": {
+    "id": "RHEA:17989",
+    "equation": "L-seryl-[protein] + ATP = O-phospho-L-seryl-[protein] + ADP + H(+)"
    }
   },
   "v-atpase": {
@@ -11213,6 +12180,111 @@
       "name": "Diabetes mellitus, permanent neonatal, 1",
       "acronym": "PNDM1",
       "mim": 606176
+     }
+    ]
+   }
+  },
+  "li-fraumeni": {
+   "checks": [
+    {
+     "label": "OMIM number is one UniProt lists for this gene",
+     "ok": true,
+     "detail": "Atlas: 151623. UniProt lists: 133239, 151623, 275355, 211980, 260500, 202300, 614740, 618165."
+    }
+   ],
+   "uniprot": {
+    "accession": "P04637",
+    "gene": "TP53",
+    "diseases": [
+     {
+      "name": "Esophageal cancer",
+      "acronym": "ESCR",
+      "mim": 133239
+     },
+     {
+      "name": "Li-Fraumeni syndrome",
+      "acronym": "LFS",
+      "mim": 151623
+     },
+     {
+      "name": "Squamous cell carcinoma of the head and neck",
+      "acronym": "HNSCC",
+      "mim": 275355
+     },
+     {
+      "name": "Lung cancer",
+      "acronym": "LNCR",
+      "mim": 211980
+     },
+     {
+      "name": "Papilloma of choroid plexus",
+      "acronym": "CPP",
+      "mim": 260500
+     },
+     {
+      "name": "Adrenocortical carcinoma",
+      "acronym": "ADCC",
+      "mim": 202300
+     },
+     {
+      "name": "Basal cell carcinoma 7",
+      "acronym": "BCC7",
+      "mim": 614740
+     },
+     {
+      "name": "Bone marrow failure syndrome 5",
+      "acronym": "BMFS5",
+      "mim": 618165
+     }
+    ]
+   }
+  },
+  "retinoblastoma": {
+   "checks": [
+    {
+     "label": "OMIM number is one UniProt lists for this gene",
+     "ok": true,
+     "detail": "Atlas: 180200. UniProt lists: 180200, 109800, 259500."
+    }
+   ],
+   "uniprot": {
+    "accession": "P06400",
+    "gene": "RB1",
+    "diseases": [
+     {
+      "name": "Childhood cancer retinoblastoma",
+      "acronym": "RB",
+      "mim": 180200
+     },
+     {
+      "name": "Bladder cancer",
+      "acronym": "BLC",
+      "mim": 109800
+     },
+     {
+      "name": "Osteogenic sarcoma",
+      "acronym": "OSRC",
+      "mim": 259500
+     }
+    ]
+   }
+  },
+  "ataxia-telangiectasia": {
+   "checks": [
+    {
+     "label": "OMIM number is one UniProt lists for this gene",
+     "ok": true,
+     "detail": "Atlas: 208900. UniProt lists: 208900."
+    }
+   ],
+   "uniprot": {
+    "accession": "Q13315",
+    "gene": "ATM",
+    "diseases": [
+     {
+      "name": "Ataxia telangiectasia",
+      "acronym": "AT",
+      "mim": 208900
      }
     ]
    }

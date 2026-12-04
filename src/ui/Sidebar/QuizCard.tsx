@@ -1,12 +1,17 @@
 import { useEffect } from 'react'
+import { lectureById } from '../../data/course'
 import { atlas } from '../../data/loader'
 import { goToReaction } from '../../scene/navigation'
 import { useAtlasStore } from '../../state/useAtlasStore'
 import { quizPool, useQuizStore } from '../../state/useQuizStore'
 
-/** One generated question at a time, drawn from the reactions matching the filters above. */
+/**
+ * One question at a time. They are generated from the reactions matching the filters above,
+ * or, when a lecture has been chosen in the Course tab, drawn from that lecture.
+ */
 export function QuizCard() {
-  const { question, chosenId, right, asked, streak, next, answer } = useQuizStore()
+  const { question, chosenId, right, asked, streak, next, answer, lectureId, setLecture } = useQuizStore()
+  const lecture = lectureById.get(lectureId ?? '')
   // Re-read the pool when the filters change, so the count shown is current.
   useAtlasStore((state) => state.filter)
   const pool = quizPool()
@@ -28,8 +33,13 @@ export function QuizCard() {
           <strong>{right}</strong> of {asked} right
           {streak > 1 && ` · ${streak} in a row`}
         </span>
-        <span>{pool.length === atlas.reactions.length ? `All ${pool.length} reactions` : `${pool.length} filtered reactions`}</span>
+        <span>{lecture ? `Lecture ${lecture.number}` : pool.length === atlas.reactions.length ? `All ${pool.length} reactions` : `${pool.length} filtered reactions`}</span>
       </div>
+      {lecture && (
+        <button type="button" className="status-chip" title="Go back to questions from the whole atlas" onClick={() => setLecture(null)}>
+          <strong>{lecture.name}</strong> only <span aria-hidden="true">×</span>
+        </button>
+      )}
 
       <h3>{question.prompt}</h3>
       <p className="quiz-subject">{question.subject}</p>
@@ -53,7 +63,7 @@ export function QuizCard() {
           </strong>
           <p>{question.explanation}</p>
           <nav className="study-steps">
-            <button type="button" className="step-button" onClick={() => goToReaction(question.reactionId)}>
+            <button type="button" className="step-button" disabled={!question.reactionId} onClick={() => question.reactionId && goToReaction(question.reactionId)}>
               Show me
             </button>
             <button type="button" className="step-button is-primary" onClick={next}>

@@ -5,7 +5,9 @@ import type { Perturbation } from '../data/study'
 // Quiz questions are generated from the atlas data, so new reactions and diseases are
 // quizzed without anything being written for them.
 
-export type QuestionKind = 'location' | 'enzyme' | 'pathway' | 'regulator' | 'target' | 'disease'
+type GeneratedKind = 'location' | 'enzyme' | 'pathway' | 'regulator' | 'target' | 'disease'
+/** 'course' questions are written by hand for a lecture; the rest are generated from the data. */
+export type QuestionKind = GeneratedKind | 'course'
 
 export interface Question {
   kind: QuestionKind
@@ -16,8 +18,10 @@ export interface Question {
   answerId: string
   /** Shown after answering. */
   explanation: string
-  /** The reaction the question is about, to fly to afterwards. */
-  reactionId: string
+  /** The reaction the question is about, to fly to afterwards, where there is one. */
+  reactionId?: string
+  /** For a lecture's question: its id, so that it is not asked again too soon. */
+  courseQuestionId?: string
 }
 
 type Rng = () => number
@@ -74,7 +78,7 @@ const reactionOptions = (answer: Reaction, all: Reaction[], rng: Rng, exclude: (
   )
 }
 
-const makers: Record<QuestionKind, (atlas: Atlas, pool: Reaction[], perturbations: Perturbation[], rng: Rng) => Question | undefined> = {
+const makers: Record<GeneratedKind, (atlas: Atlas, pool: Reaction[], perturbations: Perturbation[], rng: Rng) => Question | undefined> = {
   location(atlas, pool, _, rng) {
     const reaction = pick(pool, rng)
     const home = atlas.organelleById.get(reaction.organelle)!
@@ -154,7 +158,7 @@ function perturbationQuestion(kind: 'target' | 'disease', atlas: Atlas, pool: Re
   }
 }
 
-const KINDS = Object.keys(makers) as QuestionKind[]
+const KINDS = Object.keys(makers) as GeneratedKind[]
 
 /**
  * A random question about one of the reactions in `pool`. `avoid` is the previous
@@ -169,4 +173,25 @@ export function makeQuestion(atlas: Atlas, pool: Reaction[], perturbations: Pert
   }
   // A pool of one reaction can always be asked about its location.
   return makers.location(atlas, pool, perturbations, rng)!
+}
+
+/** One of a lecture's own questions, with its options shuffled. */
+export function courseQuestion(
+  lecture: { name: string; number: number; questions: { id: string; prompt: string; options: string[]; answer: number; explanation: string }[] },
+  rng: Rng,
+  asked: ReadonlySet<string>,
+): Question | undefined {
+  const fresh = lecture.questions.filter((question) => !asked.has(question.id))
+  if (fresh.length === 0) return undefined
+  const chosen = pick(fresh, rng)
+  const options = shuffle(chosen.options.map((label, i) => ({ id: String(i), label })), rng)
+  return {
+    kind: 'course',
+    prompt: `Lecture ${lecture.number}: ${lecture.name}`,
+    subject: chosen.prompt,
+    options,
+    answerId: String(chosen.answer),
+    explanation: chosen.explanation,
+    courseQuestionId: chosen.id,
+  }
 }

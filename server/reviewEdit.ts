@@ -1,7 +1,7 @@
 // Changing one entry's "verified" flag in a data file, as a person would with a text
 // editor: one word changes and nothing else in the file moves.
 
-export type ReviewKind = 'reaction' | 'perturbation' | 'journey' | 'structure' | 'em'
+export type ReviewKind = 'reaction' | 'perturbation' | 'journey' | 'structure' | 'em' | 'lecture'
 
 /** Where each kind of entry is kept, relative to the data folder. Reactions are spread over one file per pathway. */
 export const REVIEW_FILES: Record<Exclude<ReviewKind, 'reaction'>, string> = {
@@ -9,6 +9,7 @@ export const REVIEW_FILES: Record<Exclude<ReviewKind, 'reaction'>, string> = {
   journey: 'journeys.json',
   structure: 'structures.json',
   em: 'em.json',
+  lecture: 'course.json',
 }
 
 const FLAG = /"verified":\s*(true|false)/g

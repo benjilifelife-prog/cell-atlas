@@ -28,6 +28,14 @@ const slots: Slots = {
     [-0.4, -0.6],
     [0.14, -0.76],
     [-0.14, -0.76],
+    [0.44, 0.2],
+    [-0.44, 0.2],
+    [0.46, -0.12],
+    [-0.46, -0.12],
+    [0.24, -0.46],
+    [-0.24, -0.46],
+    [0.64, -0.58],
+    [-0.64, -0.58],
   ].map(onFace),
   // On the envelope at the rim of the cut, where the pores are.
   'nuclear-envelope': [

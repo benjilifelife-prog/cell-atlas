@@ -20,6 +20,7 @@ const REVIEW_WIDTH = 572
 // Where the camera starts in each of the views that replace the cell.
 const VIEW_CAMERA: Record<Exclude<ViewId, 'cell'>, Vec3> = {
   em: [17, 15, 25],
+  cycle: [0, 24, 19],
   mitosis: [0, 7, 30],
   lobule: [0, 41, 24],
   scales: [15, 11, 27.3],

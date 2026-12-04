@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { atlas } from '../data/loader'
 import { study } from '../data/study'
 import { mulberry32 } from '../scene/geometry/seededRandom'
-import { makeQuestion, type Question } from './quiz'
+import { course } from '../data/course'
+import { courseQuestion, makeQuestion, type Question } from './quiz'
 
 describe('quiz questions', () => {
   const rng = mulberry32(7)
@@ -38,7 +39,24 @@ describe('quiz questions', () => {
     const local = mulberry32(3)
     for (let i = 0; i < 60; i++) {
       const question = makeQuestion(atlas, pool, study.perturbations, local)
-      expect(atlas.reactionById.get(question.reactionId)!.pathway).toBe('urea-cycle')
+      expect(atlas.reactionById.get(question.reactionId!)!.pathway).toBe('urea-cycle')
     }
+  })
+})
+
+describe('lecture questions', () => {
+  const lecture = course.lectures[0]
+
+  it('asks each of a lecture\'s questions once before running out, keeping the right answer right', () => {
+    const rng = mulberry32(5)
+    const asked = new Set<string>()
+    for (let i = 0; i < lecture.questions.length; i++) {
+      const question = courseQuestion(lecture, rng, asked)!
+      const source = lecture.questions.find((candidate) => candidate.id === question.courseQuestionId)!
+      expect(question.options.find((option) => option.id === question.answerId)!.label).toBe(source.options[source.answer])
+      asked.add(question.courseQuestionId!)
+    }
+    expect(asked.size).toBe(lecture.questions.length)
+    expect(courseQuestion(lecture, rng, asked)).toBeUndefined()
   })
 })

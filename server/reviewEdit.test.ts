@@ -47,4 +47,10 @@ describe('setting a verified flag', () => {
       }
     }
   })
+  it('sets the flag of a lecture, which has objectives and questions with ids of their own', () => {
+    const courseText = data('course.json')
+    const edited = JSON.parse(setVerified(courseText, 'lecture-13', true)!) as { lectures: { id: string; verified: boolean }[] }
+    expect(edited.lectures.filter((lecture) => lecture.verified).map((lecture) => lecture.id)).toEqual(['lecture-13'])
+    expect(setVerified(setVerified(courseText, 'lecture-13', true)!, 'lecture-13', false)).toBe(courseText)
+  })
 })

@@ -57,6 +57,8 @@ export function atlasForTutor(dataDir: string): Json {
     liverLobule: read(dataDir, 'lobule.json'),
     powersOfTen: read(dataDir, 'scales.json'),
     views: read(dataDir, 'views.json'),
+    cellCycleControl: read(dataDir, 'cellcycle.json'),
+    course: read(dataDir, 'course.json'),
   }
 }
 

@@ -2,6 +2,7 @@ import { type StudyMode, useStudyStore } from '../../state/useStudyStore'
 
 const MODES: { id: StudyMode; label: string; title: string }[] = [
   { id: 'explore', label: 'Explore', title: 'Search and browse reactions' },
+  { id: 'course', label: 'Course', title: 'Your lectures, with each objective tied to the place that shows it' },
   { id: 'journeys', label: 'Journeys', title: 'Follow one molecule through the cell' },
   { id: 'break', label: 'Break it', title: 'Apply a toxin, a drug or an inherited disease and see what fails' },
   { id: 'quiz', label: 'Quiz', title: 'Test yourself on what is in the atlas' },

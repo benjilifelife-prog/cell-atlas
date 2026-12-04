@@ -1,4 +1,5 @@
 import notesMarkdown from '@data/NEEDS_REVIEW.md?raw'
+import { course } from './course'
 import { emCell } from './em'
 import { atlas } from './loader'
 import type { Reaction } from './schema'
@@ -9,7 +10,7 @@ import { type Perturbation, type Stop, study } from './study'
 // what the atlas claims, where to check it, what is missing, and the notes that were
 // written about it in NEEDS_REVIEW.md.
 
-export type ReviewKind = 'reaction' | 'perturbation' | 'journey' | 'structure' | 'em'
+export type ReviewKind = 'reaction' | 'perturbation' | 'journey' | 'structure' | 'em' | 'lecture'
 
 export interface Link {
   label: string
@@ -185,6 +186,26 @@ function buildItems(): ReviewItem[] {
           { label: 'Summary', value: entry.summary, links: [{ label: `RCSB ${entry.id}`, url: `https://www.rcsb.org/structure/${entry.id}` }] },
           ...entry.lookFor.map((point, i) => ({ label: `Point ${i + 1}`, value: point })),
           { label: 'Chains', value: entry.chains.map((group) => `${group.label}: ${group.ids.join(', ')}`).join(' · ') },
+        ],
+        missing: [],
+        notes: [],
+      }),
+    ),
+    ...course.lectures.map(
+      (lecture): ReviewItem => ({
+        kind: 'lecture',
+        id: lecture.id,
+        title: `Lecture ${lecture.number}: ${lecture.name}`,
+        group: { id: 'course', name: 'Course lectures' },
+        file: 'data/course.json',
+        entry: lecture,
+        facts: [
+          { label: 'Summary', value: lecture.summary },
+          ...lecture.objectives.map((objective) => ({ label: `Objective: ${objective.text}`, value: objective.answer })),
+          ...lecture.questions.map((question) => ({
+            label: `Question: ${question.prompt}`,
+            value: `${question.options[question.answer]}. ${question.explanation}`,
+          })),
         ],
         missing: [],
         notes: [],

@@ -3,6 +3,7 @@ import { useAtlasStore } from '../../state/useAtlasStore'
 import { useStudyStore } from '../../state/useStudyStore'
 import { OrganelleCard } from '../OrganelleCard'
 import { BreakBrowser } from './BreakBrowser'
+import { CourseBrowser } from './CourseBrowser'
 import { Filters } from './Filters'
 import { JourneyBrowser } from './JourneyBrowser'
 import { ModeTabs } from './ModeTabs'
@@ -12,7 +13,7 @@ import { ResultList } from './ResultList'
 import { SearchBox } from './SearchBox'
 import { TutorPanel } from './TutorPanel'
 
-const HEADINGS = { journeys: 'Guided journeys', break: 'Break the cell', ask: 'Ask the cell' }
+const HEADINGS = { course: 'Your course', journeys: 'Guided journeys', break: 'Break the cell', ask: 'Ask the cell' }
 
 /**
  * The left-hand panel, with a tab for each way of using the atlas. Exploring shows the
@@ -47,6 +48,7 @@ export function Sidebar() {
           <ModeTabs />
           {searchable && <Filters />}
           <div className={mode === 'ask' ? 'sidebar-body is-chat' : 'sidebar-body'}>
+            {mode === 'course' && <CourseBrowser />}
             {mode === 'journeys' && <JourneyBrowser />}
             {mode === 'break' && <BreakBrowser />}
             {mode === 'quiz' && <QuizCard />}

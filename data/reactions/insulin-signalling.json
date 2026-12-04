@@ -167,5 +167,58 @@
       "keggId": null
     },
     "verified": false
+  },
+  {
+    "id": "mtorc1",
+    "name": "mTOR complex 1",
+    "pathway": "insulin-signalling",
+    "organelle": "lysosome",
+    "subCompartment": "membrane",
+    "equation": "S6 kinase and 4E-BP + ATP → phosphorylated S6 kinase and 4E-BP + ADP",
+    "enzyme": {
+      "name": "Serine/threonine-protein kinase mTOR",
+      "gene": "MTOR",
+      "uniprotId": "P42345",
+      "ecNumber": "2.7.11.1",
+      "note": "mTOR with Raptor and mLST8. Rapamycin, which inhibits it, is used to prevent rejection of transplanted organs."
+    },
+    "substrates": [
+      "S6 kinase",
+      "4E-BP",
+      "ATP"
+    ],
+    "products": [
+      "Phosphorylated S6 kinase",
+      "Phosphorylated 4E-BP",
+      "ADP"
+    ],
+    "cofactors": [
+      "Mg²⁺"
+    ],
+    "regulators": [
+      {
+        "name": "Rheb·GTP (once Akt has inactivated the TSC complex)",
+        "effect": "activator"
+      },
+      {
+        "name": "Amino acids (the Rag GTPases bring the complex to the lysosome)",
+        "effect": "activator"
+      },
+      {
+        "name": "Rapamycin (sirolimus)",
+        "effect": "inhibitor"
+      },
+      {
+        "name": "AMP-activated protein kinase",
+        "effect": "inhibitor"
+      }
+    ],
+    "summary": "Dividing is not enough: a cell must also grow, or each division would leave smaller cells. mTOR complex 1 is the kinase that sets the rate of growth. It is switched on at the surface of the lysosome only when two things are true at once: growth factors are present (signalling through PI 3-kinase and Akt) and amino acids are plentiful. It then phosphorylates S6 kinase, which acts on the ribosomal protein S6, and 4E-BP, which lets go of the initiation factor eIF4E. Protein synthesis and the production of new ribosomes both rise.",
+    "sources": {
+      "reactomeId": null,
+      "rheaId": "RHEA:17989",
+      "keggId": null
+    },
+    "verified": false
   }
 ]
