@@ -1,5 +1,7 @@
 import { study } from '../data/study'
 import { useAtlasStore } from '../state/useAtlasStore'
+import { reviewItems } from '../data/review'
+import { useReviewStore } from '../state/useReviewStore'
 import { useStudyStore } from '../state/useStudyStore'
 import { useViewStore } from '../state/useViewStore'
 import { viewData } from '../data/views'
@@ -16,10 +18,14 @@ export function Toolbar() {
   const setMetabolicState = useStudyStore((state) => state.setMetabolicState)
   const { view, riding, microscope, setRiding, setMicroscope } = useViewStore()
   const inCell = view === 'cell'
+  const reviewing = useReviewStore((state) => state.open)
+  const setReviewing = useReviewStore((state) => state.setOpen)
+  useReviewStore((state) => state.version)
+  const unverified = reviewItems.filter((item) => !item.entry.verified).length
 
   return (
     <div className="toolbar">
-      <span className="toolbar-hint">{riding ? 'Esc ends the ride' : focused || microscope || !inCell ? 'Drag to orbit · scroll to zoom' : 'Click an organelle to fly in'}</span>
+      <span className="toolbar-hint" hidden={reviewing}>{riding ? 'Esc ends the ride' : focused || microscope || !inCell ? 'Drag to orbit · scroll to zoom' : 'Click an organelle to fly in'}</span>
       {inCell && (
         <>
           <button type="button" className={riding ? 'tool-button is-on' : 'tool-button'} title={viewData.ride.description} onClick={() => setRiding(!riding)}>
@@ -32,6 +38,14 @@ export function Toolbar() {
             onClick={() => setMicroscope(!microscope)}
           >
             Microscope
+          </button>
+          <button
+            type="button"
+            className={reviewing ? 'tool-button is-on' : 'tool-button'}
+            title="Check the atlas's data against its sources and mark entries as verified"
+            onClick={() => setReviewing(!reviewing)}
+          >
+            Review{unverified > 0 ? ` (${unverified} to check)` : ''}
           </button>
         </>
       )}

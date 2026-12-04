@@ -12,8 +12,9 @@ with procedural geometry. The exceptions are five protein structures from the Pr
 Data Bank and one real hepatocyte reconstructed from a published electron microscopy
 volume; both are saved in the repository. Nothing is downloaded at run time.
 
-There is no backend, with one optional exception: the "Ask" tab sends questions to
-Claude through the local dev server, and only if you give it an API key.
+There is no backend. The dev server does two small jobs that a web page cannot: it
+passes the "Ask" tab's questions to Claude (only if you give it an API key), and it saves
+a `verified` flag to the data files when you press the button on the review screen.
 
 ## Run it
 
@@ -151,9 +152,10 @@ data/                      All the biology. Nothing biological is written in com
   em.json                  The real hepatocyte: what it is, credits, caveats
   em/                      Its surfaces (meshes.bin), measurements (cell.json) and micrographs
   views.json               View names, kinesin ride facts, fluorescent stains
+  review/evidence.json     What the databases returned for each entry, for the review screen
   NEEDS_REVIEW.md          Every missing ID and judgement call, for checking by hand
 tools/                     Scripts that turn published data into /data (see tools/README.md)
-server/                    The tutor's route on the dev server, and the prompt it is given
+server/                    Routes on the dev server: the tutor, and saving "verified" flags
 src/
   data/                    Schemas (zod), loaders, validation, derived links
   lib/                     Search, the quiz question generator, the tutor's client
@@ -168,7 +170,7 @@ src/
     reactions/             Reaction markers and the links between compartments
     structures/            Drawing a protein structure from its atoms
     views/                 Kinesin ride, optical section, real cell, mitosis, lobule, powers of ten
-  ui/                      Sidebar, reaction panel, labels, toolbar, view panels
+  ui/                      Sidebar, reaction panel, review screen, labels, toolbar, view panels
 ```
 
 ## Data rules
@@ -330,9 +332,27 @@ app shows beside each structure.
 
 ### Verifying an entry
 
-Check the equation, enzyme, IDs, cofactors, regulators and summary against a source you
-trust, correct anything that is wrong, set `"verified": true`, and remove the reaction's
-lines from `data/NEEDS_REVIEW.md`. The reaction panel then shows "Verified".
+Press **Review** in the toolbar (it shows how many entries are still to check). The
+review screen takes the sidebar's place and lists every entry that carries a `verified`
+flag: reactions, toxins and diseases, journeys, protein structures and the real cell.
+Opening an entry shows:
+
+- **What the atlas says**, claim by claim, with a link to the source for each.
+- **What the databases say**: the UniProt, Rhea, KEGG and Reactome records the entry
+  cites, in the databases' own words, and automatic comparisons (does the gene symbol
+  match, is the EC number the one UniProt gives, is the Rhea reaction listed for that
+  protein, and so on). An entry with a comparison that disagrees is flagged.
+- **What was left empty**, with a search link for each missing identifier.
+- **The notes** written about it in `data/NEEDS_REVIEW.md`.
+
+If something is wrong, edit the file the card names; the page reloads when you save.
+When you are satisfied, press "I have checked this: mark verified". That changes the one
+word `false` to `true` in the data file, through a route on the dev server, so it works
+only under `npm run dev`. Nothing is ever marked automatically: the comparisons show
+whether identifiers agree with the databases, not whether the explanations are right.
+
+The databases' side is a snapshot in `data/review/evidence.json`. Refresh it after
+changing identifiers with `python3 tools/fetch_review_evidence.py data`.
 
 ## How links between compartments work
 

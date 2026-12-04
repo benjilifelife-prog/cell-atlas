@@ -9,6 +9,18 @@ nothing they download is executed.
 Turns Protein Data Bank entries into `data/structures/<id>.json`. See "Adding a protein
 structure" in the main README. Needs Python 3 with `numpy`.
 
+## `fetch_review_evidence.py`: the databases' side of the review screen
+
+Fetches the UniProt, Rhea, KEGG and Reactome records that the reactions cite, and the
+diseases UniProt lists for each disease gene, and writes `data/review/evidence.json` with
+automatic comparisons against the atlas. Needs Python 3 and `curl`, no packages:
+
+```sh
+python3 tools/fetch_review_evidence.py data
+```
+
+It prints every comparison that disagrees. It never changes a `verified` flag.
+
 ## `em/`: the real hepatocyte
 
 Builds `data/em/` from the OpenOrganelle dataset `jrc_mus-liver` (mouse liver, FIB-SEM,

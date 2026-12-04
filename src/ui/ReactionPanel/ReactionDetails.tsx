@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Reaction } from '../../data/schema'
+import { useReviewStore } from '../../state/useReviewStore'
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -81,6 +82,8 @@ export function Participants({ reaction }: { reaction: Reaction }) {
 }
 
 export function SourceLinks({ reaction }: { reaction: Reaction }) {
+  // Redraw when the review screen changes a flag.
+  useReviewStore((state) => state.version)
   const { reactomeId, rheaId, keggId } = reaction.sources
   const links = [
     reactomeId && { label: `Reactome ${reactomeId}`, href: `https://reactome.org/content/detail/${reactomeId}` },

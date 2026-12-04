@@ -8,6 +8,8 @@ import { LinkLabels } from './ui/LinkLabels'
 import { OrganelleLabels } from './ui/OrganelleLabels'
 import { ReactionBadges } from './ui/ReactionBadges'
 import { ReactionPanel } from './ui/ReactionPanel/ReactionPanel'
+import { ReviewPanel } from './ui/Review/ReviewPanel'
+import { useReviewStore } from './state/useReviewStore'
 import { showStats, StatsOverlay } from './scene/Stats'
 import { Sidebar } from './ui/Sidebar/Sidebar'
 import { StatusChips } from './ui/StatusChips'
@@ -26,6 +28,7 @@ export function App() {
   const microscope = useViewStore((state) => state.microscope)
   // The cell's own panels and labels step aside for the other views and for sightseeing.
   const exploring = view === 'cell' && !riding && !microscope
+  const reviewing = useReviewStore((state) => state.open)
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -47,7 +50,7 @@ export function App() {
           <OrganelleLabels />
           <ReactionBadges />
           <LinkLabels />
-          <Sidebar />
+          {reviewing ? <ReviewPanel /> : <Sidebar />}
           <ReactionPanel />
           <LabPanel />
           <StatusChips />

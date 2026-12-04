@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import path from 'node:path'
 import Anthropic from '@anthropic-ai/sdk'
 import { loadEnv, type Plugin } from 'vite'
+import { fromAtlasItself, readBody } from './guard.ts'
 import { buildTutorPrompt, questionWithContext, type ViewContext } from './tutorPrompt.ts'
 
 // The tutor's only server-side piece: one route on the local dev (and preview) server.
@@ -12,7 +13,6 @@ const ROUTE = '/api/ask'
 const DEFAULT_MODEL = 'claude-opus-5-5'
 const MAX_QUESTION = 4000
 const MAX_TURNS = 40
-const MAX_BODY = 200_000
 
 interface Turn {
   role: 'user' | 'assistant'
@@ -25,19 +25,6 @@ type TutorEvent =
   | { type: 'done'; model: string; cached: number; input: number; output: number }
   | { type: 'declined' }
   | { type: 'error'; message: string }
-
-function readBody(request: IncomingMessage): Promise<string> {
-  return new Promise((resolve, reject) => {
-    let body = ''
-    request.setEncoding('utf8')
-    request.on('data', (chunk: string) => {
-      body += chunk
-      if (body.length > MAX_BODY) reject(new Error('Request too large'))
-    })
-    request.on('end', () => resolve(body))
-    request.on('error', reject)
-  })
-}
 
 /** Checks what the browser sent and returns it in the shape the model expects. */
 function parseRequest(body: string): { turns: Turn[]; context: ViewContext } | string {
@@ -97,13 +84,8 @@ export function askPlugin(): Plugin {
 
     if (request.method === 'GET') return json(200, { keyFound: Boolean(apiKey), model })
     if (request.method !== 'POST') return json(405, { error: 'Use POST.' })
-    // Only this app's own pages may ask: another site open in the browser must not be
-    // able to spend the key. A JSON content type cannot be sent cross-site without
-    // permission this server never gives, and the origin check covers the rest.
-    const origin = request.headers.origin
-    if (!request.headers['content-type']?.startsWith('application/json') || (origin && new URL(origin).host !== request.headers.host)) {
-      return json(403, { error: 'Requests must come from the atlas itself.' })
-    }
+    // Only this app's own pages may ask: another site open in the browser must not be able to spend the key.
+    if (!fromAtlasItself(request)) return json(403, { error: 'Requests must come from the atlas itself.' })
 
     let parsed: ReturnType<typeof parseRequest>
     try {
