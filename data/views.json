@@ -6,6 +6,11 @@
       "description": "One liver cell, cut open. Click an organelle to go inside."
     },
     {
+      "id": "em",
+      "name": "Real cell (electron microscopy)",
+      "description": "One hepatocyte from a mouse liver, reconstructed from electron micrographs, with the micrographs themselves."
+    },
+    {
       "id": "mitosis",
       "name": "Dividing cell",
       "description": "Mitosis and cytokinesis: how microtubules and actin pull one cell into two."

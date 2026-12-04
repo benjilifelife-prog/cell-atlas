@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { Side, WebGLProgramParametersWithUniforms } from 'three'
+import type { Plane, Side, WebGLProgramParametersWithUniforms } from 'three'
 import { motionTime } from '../motion'
 
 interface OrganelleMaterialProps {
@@ -14,6 +14,10 @@ interface OrganelleMaterialProps {
    * units. Every copy moves on its own slow path, like a particle jostled in the cytosol.
    */
   drift?: number
+  /** Take each vertex's colour from the geometry and multiply it into `color`. */
+  vertexColors?: boolean
+  /** Draw only what lies on the positive side of every plane. Needs local clipping enabled on the renderer. */
+  clippingPlanes?: Plane[]
 }
 
 const FACING = 'clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0)'
@@ -42,7 +46,16 @@ const DRIFT = `#include <begin_vertex>
  * Shared look for organelle surfaces. The faint emissive tint keeps colours readable in
  * shadow and is what Selectable brightens on hover.
  */
-export function OrganelleMaterial({ color, opacity = 1, roughness = 0.5, side, film = false, drift = 0 }: OrganelleMaterialProps) {
+export function OrganelleMaterial({
+  color,
+  opacity = 1,
+  roughness = 0.5,
+  side,
+  film = false,
+  drift = 0,
+  vertexColors = false,
+  clippingPlanes,
+}: OrganelleMaterialProps) {
   const drifts = drift > 0
 
   const customise = useMemo(
@@ -72,6 +85,8 @@ export function OrganelleMaterial({ color, opacity = 1, roughness = 0.5, side, f
       transparent={opacity < 1}
       depthWrite={opacity >= 1}
       side={side}
+      vertexColors={vertexColors}
+      clippingPlanes={clippingPlanes ?? null}
       onBeforeCompile={customise}
       // Compiled shaders are shared between materials with the same key, so the key must
       // name every variation made above.

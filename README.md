@@ -8,8 +8,9 @@ fails, switch between fed and fasted, ride a kinesin, stain the cell, watch it d
 zoom out to the liver lobule or in to a single GTP molecule.
 
 It is an educational visualisation, not a physical simulation. Almost everything is drawn
-with procedural geometry. The exception is five protein structures from the Protein Data
-Bank, whose coordinates are saved in the repository. Nothing is downloaded at run time.
+with procedural geometry. The exceptions are five protein structures from the Protein
+Data Bank and one real hepatocyte reconstructed from a published electron microscopy
+volume; both are saved in the repository. Nothing is downloaded at run time.
 
 There is no backend, with one optional exception: the "Ask" tab sends questions to
 Claude through the local dev server, and only if you give it an API key.
@@ -85,6 +86,10 @@ drugs inside.
   (DAPI, anti-tubulin, phalloidin, MitoTracker and others), and turn on the confocal
   section to see one thin slice at a time.
 - **Views** (the name in the title bar is a menu):
+  - *Real cell (electron microscopy):* one hepatocyte from a mouse liver, built from a
+    published FIB-SEM volume: its true outline, its two nuclei and its 1,611
+    mitochondria, with the electron micrographs themselves as a section you can move
+    through the cell. It shows what the drawn model simplifies.
   - *Dividing cell:* mitosis and cytokinesis on a timeline you can play or drag, with
     what microtubules and actin are doing at each stage, and a switch that makes
     cytokinesis fail and leaves a binucleate cell.
@@ -143,9 +148,11 @@ data/                      All the biology. Nothing biological is written in com
   scales.json              Stops of the powers-of-ten zoom
   structures.json          The real protein structures: what each is and what to look for
   structures/<pdb>.json    Their atomic coordinates, generated from Protein Data Bank files
+  em.json                  The real hepatocyte: what it is, credits, caveats
+  em/                      Its surfaces (meshes.bin), measurements (cell.json) and micrographs
   views.json               View names, kinesin ride facts, fluorescent stains
   NEEDS_REVIEW.md          Every missing ID and judgement call, for checking by hand
-tools/                     Script that turns PDB files into data/structures/*.json
+tools/                     Scripts that turn published data into /data (see tools/README.md)
 server/                    The tutor's route on the dev server, and the prompt it is given
 src/
   data/                    Schemas (zod), loaders, validation, derived links
@@ -160,7 +167,7 @@ src/
     labs/                  The cytoskeleton experiments, drawn
     reactions/             Reaction markers and the links between compartments
     structures/            Drawing a protein structure from its atoms
-    views/                 Kinesin ride, optical section, mitosis, lobule, powers of ten
+    views/                 Kinesin ride, optical section, real cell, mitosis, lobule, powers of ten
   ui/                      Sidebar, reaction panel, labels, toolbar, view panels
 ```
 
@@ -340,6 +347,17 @@ So to make a pathway cross a membrane, put its steps in the right order and give
 its true location. If a step should not lead on to the next, it belongs in a pathway of
 its own.
 
+## Data from other people
+
+- **Protein structures:** Protein Data Bank entries 6DPU, 3J8Y, 6T1Y, 7TPT and 1JFF
+  (public domain). Each is shown with its title and paper.
+- **The real hepatocyte:** OpenOrganelle dataset
+  [jrc_mus-liver](https://openorganelle.janelia.org/datasets/jrc_mus-liver), HHMI Janelia,
+  licensed CC BY 4.0. Micrographs: doi:10.25378/janelia.16913047. Segmentations:
+  doi:10.25378/janelia.20133356. OpenOrganelle itself: Heinrich et al., Nature 2021.
+  The surfaces and micrograph slices in `data/em` are derived from it and carry the same
+  licence; if you share this project, keep that credit with it.
+
 ## Performance
 
 The repeated organelles and all particles are instanced, and their drifting motion is
@@ -368,6 +386,10 @@ the toolbar then shows "Performance mode", which can be clicked to switch them b
 - **Powers of ten** shows four tubulins from a real structure (in which β-tubulin holds
   the GTP analogue GMPCPP); the rest of the microtubule is spheres, and everything else
   simple shapes.
+- **The real cell** is from a mouse, its organelle outlines were drawn by a neural
+  network, and its own boundary was computed for this atlas. Only the cell surface,
+  nuclei, mitochondria, coarse ER and the neighbouring sinusoid have surfaces. The view
+  lists these limits itself.
 - **Real structures** are single snapshots at 3 to 5 Å, without hydrogens or water, and
   mostly from cow, pig and rabbit proteins.
 

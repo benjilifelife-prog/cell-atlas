@@ -16,6 +16,7 @@ const SIDEBAR_WIDTH = 372
 const REACTION_PANEL_WIDTH = 432
 // Where the camera starts in each of the views that replace the cell.
 const VIEW_CAMERA: Record<Exclude<ViewId, 'cell'>, Vec3> = {
+  em: [17, 15, 25],
   mitosis: [0, 7, 30],
   lobule: [0, 41, 24],
   scales: [15, 11, 27.3],

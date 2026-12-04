@@ -272,3 +272,31 @@ sits where three actin subunits meet; and the description of the kinesin state i
 
 None of the species is human except kinesin; tubulin and actin are so conserved that this
 is the norm for these structures.
+
+## The real hepatocyte (`em.json`, `em/`)
+
+Built from OpenOrganelle dataset jrc_mus-liver. The licence (CC BY 4.0), sample
+description, credits and DOIs were read from the dataset's own page and the site's FAQ.
+
+What is published data and what is this atlas's own work:
+
+- **Published:** the micrographs, and the segmentations of nuclei, mitochondria, ER,
+  plasma membrane and extracellular space. The segmentations are machine-learning output.
+- **Computed here, and not checked by anyone else:** which voxels belong to this one cell
+  (a seeded watershed; see `tools/README.md`); the conclusion that it has two nuclei; all
+  the measurements in `em/cell.json`; and the "sinusoid" surface, which is the published
+  extracellular space with its thin clefts removed.
+
+Things to check:
+
+- **Two nuclei.** The wall between the two nuclei's regions is 23% on membrane, against
+  61 to 100% for the cell's other neighbours. Looking through the micrograph slices
+  between the two nuclei is the way to confirm there is no membrane there.
+- **1,611 mitochondria, 22% of cell volume.** Counted as segmented instances lying mostly
+  inside the cell. Touching mitochondria may be merged or split by the segmentation.
+- **ER at 13.9% of volume** is at 128 nm voxels and is not shown in the app as a number,
+  because thin sheets are over- or under-counted at that size.
+- The identifications in the micrograph caption (lipid droplets and lysosomes, glycogen,
+  rough ER, sinusoid) are by eye.
+- The statement that binucleate hepatocytes arise from failed cytokinesis is general
+  knowledge, not something this dataset shows.

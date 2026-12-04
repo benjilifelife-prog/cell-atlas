@@ -2023,3 +2023,34 @@ h4 {
   width: auto;
   padding: 5px 16px;
 }
+
+/* Measurements, each with a note on what to compare it with. */
+.measure-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.measure-list dt {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.measure-list dd {
+  display: grid;
+  margin: 0;
+}
+
+.measure-list strong {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.measure-list span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.view-panel .lab-note a {
+  color: var(--accent);
+}

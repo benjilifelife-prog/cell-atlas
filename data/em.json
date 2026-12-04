@@ -1,0 +1,110 @@
+{
+  "name": "A real hepatocyte",
+  "summary": "This is not a drawing. It is one liver cell from a mouse, reconstructed from about five thousand electron microscope images of a block of liver tissue. The surfaces follow what the microscope recorded: the cell's outline, its two nuclei, and every one of its mitochondria.",
+  "sample": "Liver of a wild-type C57BL/6 mouse, 8 weeks old. Imaged by focused ion beam scanning electron microscopy (FIB-SEM) at 8 nm in every direction: a block 102 × 102 × 72 µm holding about two hundred nuclei.",
+  "credits": "Sample provided by Wei-Ping Li, prepared by Song Pang, imaged by Song Pang and C. Shan Xu, post-processed by Eric Trautman and Stephan Preibisch (HHMI Janelia). Organelle segmentations by the CellMap project team at Janelia.",
+  "license": "CC BY 4.0",
+  "links": [
+    {
+      "label": "Dataset jrc_mus-liver on OpenOrganelle",
+      "url": "https://openorganelle.janelia.org/datasets/jrc_mus-liver"
+    },
+    {
+      "label": "Micrographs",
+      "url": "https://doi.org/10.25378/janelia.16913047"
+    },
+    {
+      "label": "Segmentations",
+      "url": "https://doi.org/10.25378/janelia.20133356"
+    }
+  ],
+  "layers": [
+    {
+      "id": "cell",
+      "name": "Cell surface",
+      "color": "#5ef2e6",
+      "default": true,
+      "description": "The plasma membrane of this one cell. Its flat faces are where it presses against neighbouring hepatocytes."
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei",
+      "color": "#6a5cff",
+      "default": true,
+      "description": "This cell has two. Many hepatocytes do, as the result of a division in which cytokinesis did not complete."
+    },
+    {
+      "id": "mitochondria",
+      "name": "Mitochondria",
+      "color": "#ff5a36",
+      "default": true,
+      "description": "Each is tinted a slightly different shade so that neighbours can be told apart."
+    },
+    {
+      "id": "er",
+      "name": "Endoplasmic reticulum",
+      "color": "#1ea7ff",
+      "default": false,
+      "description": "Only its thicker parts: the sheets and tubules of the ER are finer than the 128 nm grid these surfaces were built on."
+    },
+    {
+      "id": "sinusoid",
+      "name": "Blood sinusoid",
+      "color": "#c9506a",
+      "default": true,
+      "description": "The wall of the blood space the cell faces, within about 4 µm of the cell."
+    }
+  ],
+  "comparisons": [
+    {
+      "measure": "cellVolume",
+      "label": "Cell volume",
+      "unit": "µm³",
+      "note": "Large, as expected for a cell with two nuclei."
+    },
+    {
+      "measure": "cellSurfaceArea",
+      "label": "Surface area",
+      "unit": "µm²",
+      "note": "Of the smoothed outline; microvilli are not resolved."
+    },
+    {
+      "measure": "nuclei",
+      "label": "Nuclei",
+      "unit": "",
+      "note": "The drawn model has one."
+    },
+    {
+      "measure": "mitochondria",
+      "label": "Mitochondria",
+      "unit": "",
+      "note": "The drawn model shows about 240 so that the rest can be seen."
+    },
+    {
+      "measure": "mitochondriaVolumeFraction",
+      "label": "Share of the cell that is mitochondria",
+      "unit": "%",
+      "note": "Textbooks give about a fifth for hepatocytes."
+    },
+    {
+      "measure": "medianMitochondrionVolume",
+      "label": "Median mitochondrion",
+      "unit": "µm³",
+      "note": ""
+    }
+  ],
+  "micrograph": "The grey image is the electron micrograph itself, at 64 nm a pixel. Dark round bodies are lipid droplets and lysosomes, the clusters of black dots are glycogen, the stacked lines are rough ER, and the white areas are blood sinusoids. Move the section up and down to compare the picture with the surfaces built from it.",
+  "caveats": [
+    "It is a mouse cell. The rest of the atlas describes a human hepatocyte.",
+    "The organelle outlines were drawn by a neural network, not by hand, and contain errors. Neighbouring mitochondria are sometimes joined into one or split in two, so the count is approximate.",
+    "The outline of this particular cell was worked out for this atlas, by flooding outward from the nuclei until the published plasma membrane segmentation was met. It is not part of the published data. The judgement that the cell has two nuclei rests on it: only about a quarter of the surface between the two nuclei lies on membrane, against 60 to 100% for the cell's other neighbours.",
+    "Lipid droplets, lysosomes, peroxisomes, the Golgi and glycogen are visible in the micrograph but are not segmented in this dataset, so they have no surfaces here.",
+    "Surfaces were built on a 128 nm grid and then simplified. Cristae, ER sheets and microvilli are below that resolution."
+  ],
+  "labels": {
+    "nucleus": "Nucleus",
+    "secondNucleus": "Second nucleus",
+    "sinusoid": "Blood sinusoid"
+  },
+  "verified": false
+}

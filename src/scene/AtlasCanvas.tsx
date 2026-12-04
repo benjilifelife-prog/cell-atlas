@@ -11,6 +11,7 @@ import { LabelProjector } from './LabelProjector'
 import { MotionClock } from './motion'
 import { BACKGROUND } from './palette'
 import { showStats, StatsReporter } from './Stats'
+import { EmCellScene } from './views/EmCellScene'
 import { KinesinRide } from './views/KinesinRide'
 import { LobuleScene } from './views/LobuleScene'
 import { MitosisScene } from './views/MitosisScene'
@@ -78,6 +79,7 @@ export function AtlasCanvas() {
         <Lighting shadows={high && !microscope} />
         <CameraRig />
         {view === 'cell' && <CellOverview />}
+        {view === 'em' && <EmCellScene />}
         {view === 'mitosis' && <MitosisScene />}
         {view === 'lobule' && <LobuleScene />}
         {view === 'scales' && <ScalesScene />}

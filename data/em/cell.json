@@ -1,0 +1,295 @@
+{
+ "dataset": "jrc_mus-liver",
+ "unitMicrometres": 0.002,
+ "frame": "Micrometres from the centre of the cell. The tissue block's (x, y, z) is stored as (x, z, -y), so micrograph slices are horizontal.",
+ "boxOriginVoxels": [
+  42,
+  367,
+  158
+ ],
+ "voxelMicrometres": 0.128,
+ "measured": {
+  "cellVolume": 11465,
+  "cellSurfaceArea": 3940,
+  "nuclei": 2,
+  "nucleusVolumes": [
+   411,
+   428
+  ],
+  "mitochondria": 1611,
+  "mitochondriaVolume": 2526,
+  "mitochondriaVolumeFraction": 0.22,
+  "medianMitochondrionVolume": 1.19,
+  "erVolumeFraction": 0.139
+ },
+ "nucleusCentres": [
+  [
+   -3.53,
+   -3.93,
+   2.8
+  ],
+  [
+   4.59,
+   2.36,
+   -2.41
+  ]
+ ],
+ "sinusoidPoint": [
+  3.24,
+  -12.85,
+  9.03
+ ],
+ "meshes": {
+  "cell": {
+   "parts": [
+    {
+     "vertices": 24987,
+     "triangles": 50000,
+     "positions": 0,
+     "normals": 149924,
+     "indices": 224888
+    }
+   ],
+   "areaSquareMicrometres": 3940
+  },
+  "nuclei": {
+   "parts": [
+    {
+     "vertices": 8004,
+     "triangles": 16000,
+     "positions": 524888,
+     "normals": 572912,
+     "indices": 596924
+    }
+   ],
+   "areaSquareMicrometres": 560
+  },
+  "mitochondria": {
+   "parts": [
+    {
+     "vertices": 58898,
+     "triangles": 117000,
+     "positions": 692924,
+     "normals": 1046312,
+     "indices": 1223008,
+     "shades": 1925008
+    },
+    {
+     "vertices": 59462,
+     "triangles": 117000,
+     "positions": 1983908,
+     "normals": 2340680,
+     "indices": 2519068,
+     "shades": 3221068
+    },
+    {
+     "vertices": 33280,
+     "triangles": 66000,
+     "positions": 3280532,
+     "normals": 3480212,
+     "indices": 3580052,
+     "shades": 3976052
+    }
+   ],
+   "areaSquareMicrometres": 11898
+  },
+  "er": {
+   "parts": [
+    {
+     "vertices": 60742,
+     "triangles": 117000,
+     "positions": 4009332,
+     "normals": 4373784,
+     "indices": 4556012
+    },
+    {
+     "vertices": 7482,
+     "triangles": 13000,
+     "positions": 5258012,
+     "normals": 5302904,
+     "indices": 5325352
+    }
+   ],
+   "areaSquareMicrometres": 7641
+  },
+  "sinusoid": {
+   "parts": [
+    {
+     "vertices": 20102,
+     "triangles": 40000,
+     "positions": 5403352,
+     "normals": 5523964,
+     "indices": 5584272
+    }
+   ],
+   "areaSquareMicrometres": 3781
+  }
+ },
+ "slices": {
+  "pixelMicrometres": 0.064,
+  "extent": {
+   "x": [
+    -18.776,
+    22.696
+   ],
+   "z": [
+    -14.654,
+    12.738
+   ]
+  },
+  "planes": [
+   {
+    "file": "z00.jpg",
+    "height": -21.0
+   },
+   {
+    "file": "z01.jpg",
+    "height": -20.0
+   },
+   {
+    "file": "z02.jpg",
+    "height": -19.0
+   },
+   {
+    "file": "z03.jpg",
+    "height": -18.0
+   },
+   {
+    "file": "z04.jpg",
+    "height": -17.0
+   },
+   {
+    "file": "z05.jpg",
+    "height": -16.0
+   },
+   {
+    "file": "z06.jpg",
+    "height": -15.0
+   },
+   {
+    "file": "z07.jpg",
+    "height": -14.0
+   },
+   {
+    "file": "z08.jpg",
+    "height": -13.0
+   },
+   {
+    "file": "z09.jpg",
+    "height": -12.0
+   },
+   {
+    "file": "z10.jpg",
+    "height": -11.0
+   },
+   {
+    "file": "z11.jpg",
+    "height": -10.0
+   },
+   {
+    "file": "z12.jpg",
+    "height": -9.0
+   },
+   {
+    "file": "z13.jpg",
+    "height": -8.0
+   },
+   {
+    "file": "z14.jpg",
+    "height": -7.0
+   },
+   {
+    "file": "z15.jpg",
+    "height": -6.0
+   },
+   {
+    "file": "z16.jpg",
+    "height": -5.0
+   },
+   {
+    "file": "z17.jpg",
+    "height": -4.0
+   },
+   {
+    "file": "z18.jpg",
+    "height": -3.0
+   },
+   {
+    "file": "z19.jpg",
+    "height": -2.0
+   },
+   {
+    "file": "z20.jpg",
+    "height": -1.0
+   },
+   {
+    "file": "z21.jpg",
+    "height": 0.0
+   },
+   {
+    "file": "z22.jpg",
+    "height": 1.0
+   },
+   {
+    "file": "z23.jpg",
+    "height": 2.0
+   },
+   {
+    "file": "z24.jpg",
+    "height": 3.0
+   },
+   {
+    "file": "z25.jpg",
+    "height": 4.0
+   },
+   {
+    "file": "z26.jpg",
+    "height": 5.0
+   },
+   {
+    "file": "z27.jpg",
+    "height": 6.0
+   },
+   {
+    "file": "z28.jpg",
+    "height": 7.0
+   },
+   {
+    "file": "z29.jpg",
+    "height": 8.0
+   },
+   {
+    "file": "z30.jpg",
+    "height": 9.0
+   },
+   {
+    "file": "z31.jpg",
+    "height": 10.0
+   },
+   {
+    "file": "z32.jpg",
+    "height": 11.0
+   },
+   {
+    "file": "z33.jpg",
+    "height": 12.0
+   },
+   {
+    "file": "z34.jpg",
+    "height": 13.0
+   },
+   {
+    "file": "z35.jpg",
+    "height": 14.0
+   },
+   {
+    "file": "z36.jpg",
+    "height": 15.0
+   },
+   {
+    "file": "z37.jpg",
+    "height": 16.0
+   }
+  ]
+ }
+}
