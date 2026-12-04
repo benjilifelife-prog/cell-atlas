@@ -1,4 +1,5 @@
 import type { Evidence, Fact, ReviewItem } from '../../data/review'
+import { hasLocalServer } from '../../lib/hosting'
 import { reviewKey } from '../../data/review'
 import { goToReaction, goToStructure, visitStop } from '../../scene/navigation'
 import { study } from '../../data/study'
@@ -133,15 +134,25 @@ export function ReviewCard({ item, evidence, fetchedOn }: ReviewCardProps) {
         </>
       )}
       <p className="lab-note">
-        To correct anything, edit <code>{item.file}</code> (entry <code>{item.id}</code>); the page reloads when you save.
+        {hasLocalServer ? (
+          <>
+            To correct anything, edit <code>{item.file}</code> (entry <code>{item.id}</code>); the page reloads when you save.
+          </>
+        ) : (
+          <>
+            This entry is in <code>{item.file}</code>. Entries are corrected and marked as verified in a local copy of the atlas, not in this online one.
+          </>
+        )}
       </p>
       <div className="review-actions">
         <button type="button" className="step-button" onClick={() => show(item)}>
           Show in the atlas
         </button>
-        <button type="button" className={verified ? 'step-button' : 'step-button is-primary'} disabled={saving} onClick={() => void mark(item, !verified)}>
-          {saving ? 'Saving…' : verified ? 'Mark as not verified' : 'I have checked this: mark verified'}
-        </button>
+        {hasLocalServer && (
+          <button type="button" className={verified ? 'step-button' : 'step-button is-primary'} disabled={saving} onClick={() => void mark(item, !verified)}>
+            {saving ? 'Saving…' : verified ? 'Mark as not verified' : 'I have checked this: mark verified'}
+          </button>
+        )}
       </div>
     </div>
   )

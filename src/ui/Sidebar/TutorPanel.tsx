@@ -3,6 +3,7 @@ import { atlas } from '../../data/loader'
 import { structureIndex } from '../../data/structures'
 import { study } from '../../data/study'
 import { useLabStore } from '../../labs/useLabStore'
+import { hasLocalServer } from '../../lib/hosting'
 import { type Citable, type CitationKind, parseAnswer } from '../../lib/tutor'
 import { goToOrganelle, goToReaction, visitStop } from '../../scene/navigation'
 import { useAtlasStore } from '../../state/useAtlasStore'
@@ -141,6 +142,8 @@ function suggestions(): string[] {
  * "Ask": a tutor that answers from the atlas's own data and links its answers back into
  * the cell. It runs through the local server, which holds the API key.
  */
+const REPOSITORY = 'https://github.com/benjilifelife-prog/cell-atlas'
+
 export function TutorPanel() {
   const { turns, busy, keyFound, ask, stop, clear, checkKey } = useTutorStore()
   const [draft, setDraft] = useState('')
@@ -176,14 +179,20 @@ export function TutorPanel() {
         {turns.length === 0 && (
           <div className="tutor-welcome">
             <p>Ask about anything in the atlas. Answers come from its own data and link back to the place they describe.</p>
-            {keyFound === false && (
+            {!hasLocalServer && (
+              <p className="study-note">
+                The tutor is switched off in this online copy, because it needs an API key that only a local copy can hold. To use it, run the atlas
+                from its <a href={REPOSITORY} target="_blank" rel="noreferrer">source</a> with your own key.
+              </p>
+            )}
+            {hasLocalServer && keyFound === false && (
               <p className="study-note">
                 To switch the tutor on, copy <code>.env.example</code> to <code>.env.local</code>, put your Anthropic API key in it, and restart
                 <code> npm run dev</code>. The key stays on this computer.
               </p>
             )}
             {suggestions().map((question) => (
-              <button key={question} type="button" className="study-row" onClick={() => submit(question)}>
+              <button key={question} type="button" className="study-row" disabled={!hasLocalServer} onClick={() => submit(question)}>
                 <span>{question}</span>
               </button>
             ))}
@@ -208,8 +217,9 @@ export function TutorPanel() {
           value={draft}
           rows={2}
           maxLength={4000}
-          placeholder="Ask a question…"
+          placeholder={hasLocalServer ? 'Ask a question…' : 'Switched off in this online copy'}
           aria-label="Question for the tutor"
+          disabled={!hasLocalServer}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={onKeyDown}
         />

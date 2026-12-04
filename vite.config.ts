@@ -5,6 +5,8 @@ import { askPlugin } from './server/askPlugin.ts'
 import { reviewPlugin } from './server/reviewPlugin.ts'
 
 export default defineConfig({
+  // Relative asset paths, so the built site works wherever it is hosted (GitHub Pages serves it from /cell-atlas/).
+  base: './',
   plugins: [react(), askPlugin(), reviewPlugin()],
   resolve: {
     alias: {

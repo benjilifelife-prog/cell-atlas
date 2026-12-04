@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { useLabStore } from '../labs/useLabStore'
+import { hasLocalServer } from '../lib/hosting'
 import { askTutor, type TutorTurn, type ViewContext } from '../lib/tutor'
 import { useAtlasStore } from './useAtlasStore'
 import { useStudyStore } from './useStudyStore'
@@ -83,6 +84,7 @@ export const useTutorStore = create<TutorState>((set, get) => ({
     set({ turns: [], busy: false })
   },
   checkKey: () => {
+    if (!hasLocalServer) return set({ keyFound: false })
     void fetch('/api/ask')
       .then((response) => (response.ok ? (response.json() as Promise<{ keyFound: boolean }>) : { keyFound: false }))
       .then(({ keyFound }) => set({ keyFound }))

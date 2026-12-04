@@ -1,5 +1,10 @@
 # Cell Atlas
 
+**[Open the live atlas](https://benjilifelife-prog.github.io/cell-atlas/)** (a laptop or
+desktop with a recent browser works best; nothing to install).
+
+![The hepatocyte cut open, with every organelle labelled](docs/screenshots/overview.jpg)
+
 An interactive 3D atlas of a human liver cell (hepatocyte) and 135 of the reactions that
 keep it alive. Click an organelle to fly inside it, see which reactions happen in which
 compartment, and open any reaction for its equation, enzyme, regulators and a short
@@ -7,8 +12,14 @@ explanation. Then experiment: grow and poison microtubules, break a step and wat
 fails, switch between fed and fasted, ride a kinesin, stain the cell, watch it divide,
 zoom out to the liver lobule or in to a single GTP molecule.
 
+| | |
+| --- | --- |
+| ![Inside a mitochondrion, with ATP synthase open](docs/screenshots/reaction.jpg) Inside an organelle: every reaction in its compartment, with its equation, enzyme and database IDs. | ![A real hepatocyte reconstructed from electron micrographs](docs/screenshots/real-cell.jpg) A real hepatocyte, reconstructed from a published electron-microscopy volume, with the micrographs themselves. |
+| ![A nucleosome drawn from its atomic coordinates](docs/screenshots/nucleosome.jpg) Chromosome packing, through a real nucleosome (PDB 1KX5) drawn atom by atom. | ![A cell in metaphase](docs/screenshots/dividing-cell.jpg) The dividing cell: a spindle that can be broken to see what the checkpoint does. |
+| ![The cell cycle stopped at the restriction point by DNA damage](docs/screenshots/cell-cycle.jpg) Cell cycle control: damage the DNA, or take away p53, and see where the cell stops. | |
+
 It is an educational visualisation, not a physical simulation. Almost everything is drawn
-with procedural geometry. The exceptions are five protein structures from the Protein
+with procedural geometry. The exceptions are six structures from the Protein
 Data Bank and one real hepatocyte reconstructed from a published electron microscopy
 volume; both are saved in the repository. Nothing is downloaded at run time.
 
@@ -16,7 +27,25 @@ There is no backend. The dev server does two small jobs that a web page cannot: 
 passes the "Ask" tab's questions to Claude (only if you give it an API key), and it saves
 a `verified` flag to the data files when you press the button on the review screen.
 
+## Who made this, and how far to trust it
+
+I'm Brandon Cunningham, a molecular, cell and developmental biology student at UC Santa
+Cruz. I designed and directed this project and am checking its data; the code was written
+with an AI coding assistant (Claude Code), one milestone at a time, and the commit history
+records that.
+
+Every reaction, disease, journey and lecture starts with `verified: false`, and stays
+that way until I have checked it by hand against its sources. The review screen in the
+app shows how far that has got. Identifiers were looked up in UniProt, Rhea, KEGG and
+Reactome, never written from memory; where one could not be confirmed it is left empty
+and listed in [`data/NEEDS_REVIEW.md`](data/NEEDS_REVIEW.md). The explanations, equations
+and regulators were written from general knowledge and are drafts until checked. Treat
+anything unverified as a study aid, not a reference.
+
 ## Run it
+
+The live copy above needs nothing. To run your own, which also gives you the tutor and
+lets you mark entries as verified:
 
 Built and tested with Node 24.
 

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { hasLocalServer } from '../../lib/hosting'
 import { type EvidenceFile, evidenceFor, loadEvidence, reviewItems, reviewKey } from '../../data/review'
 import { useReviewStore } from '../../state/useReviewStore'
 import { ReviewCard } from './ReviewCard'
@@ -49,7 +50,7 @@ export function ReviewPanel() {
           <span style={{ width: `${(done / reviewItems.length) * 100}%` }} />
         </div>
         <p className="lab-note">
-          {done} of {reviewItems.length} entries verified. Open an entry, compare what the atlas says with its sources, correct the data file if needed, then mark it.
+          {done} of {reviewItems.length} entries verified. Open an entry and compare what the atlas says with its sources{hasLocalServer ? ', correct the data file if needed, then mark it' : ''}.
           The automatic comparisons only show whether identifiers agree with the databases; they do not check the explanations.
         </p>
         <div className="review-filters">
