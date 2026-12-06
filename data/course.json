@@ -217,7 +217,7 @@
         {
           "id": "13-broken-chromosome",
           "text": "Think through what goes wrong for a cell that enters division with a broken chromosome.",
-          "answer": "A piece that has broken off without a centromere has no kinetochore, so the spindle cannot attach to it and it may be left behind when the sisters separate, ending up outside both daughter nuclei. The broken ends also count as DNA damage, so the cell should have stopped at G1/S or G2/M to repair them; entering mitosis means a checkpoint failed or was overridden. Lost or misjoined pieces change gene dosage in the daughters.",
+          "answer": "A piece that has broken off without a centromere has no kinetochore, so the spindle cannot attach to it and it lags behind when the sisters separate. If it is shut out of both daughter nuclei it forms a micronucleus, where its DNA is badly damaged, and the daughters end up with the wrong gene dosage. But the piece is not always lost. Cells have ways of rescuing it: in fly neural stem cells, thin DNA threads that link chromosome ends in early anaphase are kept and coated with proteins (BubR1, Polo, Aurora B, BAF and histones) when a break is nearby, making a tether that draws the fragment into a daughter nucleus. The broken ends also count as DNA damage, so the cell should have stopped at G1/S or G2/M to repair them; entering mitosis with a break means a checkpoint failed or was overridden.",
           "see": [
             {
               "kind": "journey",
@@ -863,7 +863,7 @@
         {
           "id": "14-rhoa",
           "text": "Describe how RhoA controls the contractile ring.",
-          "answer": "RhoA is a small GTPase, active when it holds GTP. Its exchange factor (RhoGEF) is Ect2. Ect2 travels with centralspindlin on the microtubules of the spindle midzone, and the two activate RhoA on the cortex at the equator. Active RhoA promotes assembly of the actin filaments of the ring, and it activates Rho-activated kinase (ROCK), which stimulates myosin II to form filaments and contract. If the RhoGEF is not delivered to the right place, RhoA is not switched on at the equator, no working ring forms there, and the cell fails to divide: it is left with two nuclei.",
+          "answer": "RhoA is a small GTPase, active when it holds GTP. Its exchange factor (RhoGEF) is Ect2. Ect2 binds centralspindlin, a kinesin-6 motor paired with RacGAP, which carries it along microtubules to their plus ends and holds it there. Plus ends are densest where microtubules from the two poles overlap at the equator, so RhoGEF builds up in a narrow band and activates RhoA on the cortex there. Active RhoA promotes assembly of the actin filaments of the ring, and it activates Rho-activated kinase (ROCK), which stimulates myosin II to form filaments and contract. If the RhoGEF is not concentrated at the equator, RhoA is not switched on in a band: the cortex contracts weakly all over, no furrow forms, and the cell fails to divide and is left with two nuclei.",
           "see": [
             {
               "kind": "reaction",

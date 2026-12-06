@@ -389,3 +389,21 @@ descriptions and they have no EC number or Rhea reaction.
   RhoGEF is not localised"; and the explanation of syndactyly as a disrupted TAD boundary.
   The slide on the centromere describes it as "formed by the kinetochore"; the answer
   here uses the usual definition, that the kinetochore forms on the centromere.
+
+## Two course answers revised from the primary literature (2026-12-06)
+
+- **`13-broken-chromosome`** now says that a fragment without a centromere lags and can
+  form a micronucleus, but can also be rescued by a protein-coated DNA tether. Source:
+  Warecki, Bast, Tajima and Sullivan, Current Biology 2023,
+  [doi:10.1016/j.cub.2022.11.038](https://doi.org/10.1016/j.cub.2022.11.038) (fly
+  neuroblasts). The paper proposes, and does not prove, that the tether is what rescues
+  the fragment.
+- **`14-rhoa`** now says that centralspindlin carries RhoGEF to microtubule plus ends
+  and holds it there, and that without a concentrated band the whole cortex contracts
+  weakly and cytokinesis fails. Source: Warecki and Tao, Science Signaling 2023,
+  [doi:10.1126/scisignal.adh0601](https://doi.org/10.1126/scisignal.adh0601). The
+  transport was shown with purified fly proteins on stabilised microtubules; the failed
+  divisions were 3 of 23 fly neuroblasts expressing tagged RhoGEF.
+
+Both were written from the papers' text, not their figures, and should be checked
+against the papers by hand like everything else.
